@@ -1,0 +1,9 @@
+Inter font asset provenance
+
+Upstream project: https://github.com/rsms/inter
+Source package: preinstalled fonts-inter package in the build environment
+Source files: Inter Regular, Medium, SemiBold and Bold OTF files
+Source package metadata: /usr/share/doc/fonts-inter/copyright
+License: SIL Open Font License 1.1 (see OFL-1.1.txt)
+Conversion: OTF to WOFF2 using fontTools 4.63.0 with Brotli compression
+Acquisition note: external package hosts were not reachable from the build container during this revision; these assets were sourced from the preinstalled licensed package, not freshly downloaded from the upstream host.

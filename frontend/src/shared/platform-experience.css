@@ -1,0 +1,1012 @@
+/*
+ * Rev127.5 — Single shell / navigation / content-layout authority.
+ * This file is intentionally loaded LAST by every frontend entrypoint, including
+ * the non-React Sources page. It overrides legacy layout fragments without
+ * changing module data flows, business APIs, editor canvas sizing, or AI services.
+ */
+:root {
+  --dvp-experience-gutter: 16px;
+  --dvp-experience-sidebar: 272px;
+  --dvp-experience-sidebar-collapsed: 86px;
+  --dvp-experience-topbar-radius: 20px;
+  --dvp-experience-panel-radius: 22px;
+  --dvp-experience-focus: #286da9;
+}
+
+html, body, #root, #source-app { min-width: 320px; }
+body { overflow-x: hidden; }
+
+/* One persistent platform frame for Dashboard, Sources, Analysis, Trimmer,
+   Downloader and Compiler. */
+.dvp-platform-shell {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: var(--dvp-experience-gutter) !important;
+  width: 100% !important;
+  min-height: 100dvh !important;
+  padding: var(--dvp-experience-gutter) !important;
+  box-sizing: border-box !important;
+  background:
+    radial-gradient(ellipse at 7% 3%, rgba(193, 219, 247, .57), transparent 35rem),
+    radial-gradient(ellipse at 96% 2%, rgba(255, 255, 255, .78), transparent 37rem),
+    var(--dvp-clay-canvas) !important;
+}
+
+.dvp-platform-shell > .sidebar.admin-sidebar {
+  position: sticky !important;
+  inset: auto !important;
+  top: var(--dvp-experience-gutter) !important;
+  z-index: 30 !important;
+  display: flex !important;
+  flex: 0 0 var(--dvp-experience-sidebar) !important;
+  flex-direction: column !important;
+  width: var(--dvp-experience-sidebar) !important;
+  min-width: 0 !important;
+  height: calc(100dvh - (var(--dvp-experience-gutter) * 2)) !important;
+  min-height: 540px !important;
+  max-height: calc(100dvh - (var(--dvp-experience-gutter) * 2)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--dvp-clay-line) !important;
+  border-radius: 26px !important;
+  background: linear-gradient(148deg, var(--dvp-clay-surface-raised), var(--dvp-clay-surface)) !important;
+  box-shadow: 8px 10px 26px rgba(81, 108, 145, .15), -7px -7px 18px rgba(255,255,255,.9), inset 1px 1px 0 rgba(255,255,255,.92) !important;
+  transform: none;
+}
+
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar {
+  flex-basis: var(--dvp-experience-sidebar-collapsed) !important;
+  width: var(--dvp-experience-sidebar-collapsed) !important;
+}
+
+.dvp-platform-shell .admin-brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-height: 86px !important;
+  padding: 18px 16px !important;
+  border-bottom: 1px solid rgba(125, 151, 184, .18) !important;
+}
+.dvp-platform-shell .admin-brand .brand-logo {
+  display: grid !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  place-items: center !important;
+  overflow: visible !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #e6f1fc, #c8def5) !important;
+  box-shadow: 5px 6px 13px rgba(71,111,159,.19), -4px -4px 10px rgba(255,255,255,.96), inset 1px 1px 2px rgba(255,255,255,.98) !important;
+}
+.dvp-platform-shell .admin-brand .brand-logo img { display: block; width: 30px; height: 30px; object-fit: contain; }
+.dvp-platform-shell .admin-brand .brand-copy { min-width: 0; flex: 1 1 auto; }
+.dvp-platform-shell .admin-brand .brand-name { color: var(--dvp-clay-ink) !important; font-size: 13px !important; font-weight: 760 !important; line-height: 1.25 !important; letter-spacing: -.025em !important; white-space: normal; }
+.dvp-platform-shell .admin-brand .brand-sub { margin-top: 4px; color: var(--dvp-clay-subtle) !important; font-size: 10px !important; font-weight: 560 !important; line-height: 1.3; }
+
+.dvp-platform-shell .admin-collapse-toggle,
+.dvp-platform-shell .admin-nav-group-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border: 1px solid var(--dvp-clay-line) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, var(--dvp-clay-surface-raised), var(--dvp-clay-surface-inset)) !important;
+  color: var(--dvp-clay-muted) !important;
+  box-shadow: 3px 3px 7px rgba(117,139,170,.13), -3px -3px 7px rgba(255,255,255,.84) !important;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+.dvp-platform-shell .admin-collapse-toggle:hover,
+.dvp-platform-shell .admin-nav-group-toggle:hover {
+  color: var(--dvp-clay-primary-strong) !important;
+  background: var(--dvp-clay-primary-tint) !important;
+  box-shadow: 4px 5px 10px rgba(90,125,166,.16), -3px -3px 7px rgba(255,255,255,.9) !important;
+}
+.dvp-platform-shell .admin-collapse-toggle { margin-left: auto !important; }
+
+.dvp-platform-shell .admin-sidebar-nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 11px !important;
+  min-height: 0 !important;
+  padding: 15px 12px 14px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(117,144,179,.32) transparent;
+}
+.dvp-platform-shell .admin-nav-cluster {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+.dvp-platform-shell .admin-nav-caption,
+.dvp-platform-shell .admin-nav-group-label {
+  color: var(--dvp-clay-subtle) !important;
+  font-size: 9px !important;
+  font-weight: 780 !important;
+  letter-spacing: .13em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+}
+.dvp-platform-shell .admin-nav-caption { padding: 2px 11px 5px !important; }
+.dvp-platform-shell .admin-nav-divider {
+  flex: 0 0 1px !important;
+  height: 1px !important;
+  margin: 2px 7px 1px !important;
+  background: rgba(127, 151, 180, .2) !important;
+}
+.dvp-platform-shell .admin-nav-item {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 45px !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  overflow: visible !important;
+  border: 1px solid transparent !important;
+  border-radius: 15px !important;
+  background: transparent !important;
+  color: var(--dvp-clay-muted) !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transform: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+.dvp-platform-shell .admin-nav-item::before {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  width: 3px;
+  height: 0;
+  border-radius: 999px;
+  background: var(--dvp-clay-primary-strong);
+  content: "";
+  opacity: 0;
+  transform: translateY(-50%) scaleY(.45);
+  transition: height .22s ease, opacity .18s ease, transform .22s ease;
+}
+.dvp-platform-shell .admin-nav-item:hover {
+  border-color: rgba(113, 149, 190, .16) !important;
+  background: linear-gradient(145deg, var(--dvp-clay-surface-raised), var(--dvp-clay-primary-tint)) !important;
+  color: var(--dvp-clay-primary-strong) !important;
+  box-shadow: 3px 4px 9px rgba(105,133,169,.12), -3px -3px 7px rgba(255,255,255,.84) !important;
+  transform: translateX(2px) !important;
+}
+.dvp-platform-shell .admin-nav-item.active,
+.dvp-platform-shell .admin-nav-item[aria-current="page"] {
+  border-color: rgba(65, 126, 183, .2) !important;
+  background: linear-gradient(135deg, #e2eefb, #f2f7fd) !important;
+  color: #204f7d !important;
+  box-shadow: 5px 6px 12px rgba(87,124,166,.16), -4px -4px 9px rgba(255,255,255,.94), inset 1px 1px 0 rgba(255,255,255,.96) !important;
+  transform: none !important;
+}
+.dvp-platform-shell .admin-nav-item.active::before,
+.dvp-platform-shell .admin-nav-item[aria-current="page"]::before {
+  height: 20px;
+  opacity: 1;
+  transform: translateY(-50%) scaleY(1);
+}
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item.active,
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item[aria-current="page"] {
+  border-color: rgba(131,183,232,.2) !important;
+  background: linear-gradient(135deg, #203b56, #1a2c41) !important;
+  color: #d0e7fb !important;
+  box-shadow: 5px 6px 12px rgba(0,0,0,.2), -3px -3px 8px rgba(255,255,255,.035), inset 1px 1px 0 rgba(255,255,255,.04) !important;
+}
+.dvp-platform-shell .admin-nav-icon {
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  flex: 0 0 25px !important;
+  place-items: center !important;
+  width: 25px !important;
+  min-width: 25px !important;
+  height: 25px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--dvp-clay-subtle) !important;
+  line-height: 0 !important;
+  transition: color .2s ease, background .2s ease !important;
+}
+.dvp-platform-shell .admin-nav-icon svg {
+  display: block !important;
+  flex: none !important;
+  width: 19px !important;
+  height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
+  overflow: visible !important;
+  stroke-width: 1.85 !important;
+}
+.dvp-platform-shell .admin-nav-item.active .admin-nav-icon,
+.dvp-platform-shell .admin-nav-item[aria-current="page"] .admin-nav-icon {
+  color: var(--dvp-clay-primary-strong) !important;
+  background: rgba(255,255,255,.28) !important;
+}
+.dvp-platform-shell .admin-nav-label {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.dvp-platform-shell .admin-nav-active-dot { display: none !important; }
+
+.dvp-platform-shell .admin-nav-group { display: block !important; min-width: 0 !important; }
+.dvp-platform-shell .admin-nav-group-toggle {
+  display: flex !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 5px 10px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--dvp-clay-subtle) !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+.dvp-platform-shell .admin-nav-group-toggle:hover { background: var(--dvp-clay-primary-tint) !important; }
+.dvp-platform-shell .admin-nav-group.has-active > .admin-nav-group-toggle .admin-nav-group-label { color: var(--dvp-clay-primary-strong) !important; }
+.dvp-platform-shell .admin-group-chevron { flex: 0 0 auto; transition: transform .22s cubic-bezier(.2,.72,.25,1) !important; }
+.dvp-platform-shell .admin-nav-group.is-open .admin-group-chevron { transform: rotate(180deg); }
+.dvp-platform-shell .admin-nav-group-body {
+  display: grid !important;
+  grid-template-rows: 0fr;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: grid-template-rows .24s cubic-bezier(.2,.72,.25,1), opacity .2s ease, transform .2s ease !important;
+}
+.dvp-platform-shell .admin-nav-group.is-open .admin-nav-group-body { grid-template-rows: 1fr; opacity: 1; transform: translateY(0); }
+.dvp-platform-shell .admin-nav-group-inner {
+  display: flex !important;
+  min-height: 0 !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin: 0 0 0 5px !important;
+  padding: 2px 0 3px 8px !important;
+  overflow: visible !important;
+  border-left: 1px solid rgba(127,151,180,.2) !important;
+}
+.dvp-platform-shell .admin-nav-group-inner .admin-nav-item { min-height: 41px !important; padding: 8px 10px !important; }
+.dvp-platform-shell .admin-nav-group-inner .admin-nav-label { font-size: 11px !important; }
+
+.dvp-platform-shell .sidebar-foot.admin-sidebar-foot {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  min-height: 72px !important;
+  margin: auto 0 0 !important;
+  padding: 13px 15px !important;
+  border-top: 1px solid rgba(127,151,180,.18) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.18), transparent) !important;
+  color: var(--dvp-clay-subtle) !important;
+}
+.dvp-platform-shell .admin-health-line { display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0; font-size: 10.5px !important; font-weight: 700 !important; }
+.dvp-platform-shell .admin-health-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dvp-platform-shell .admin-health-detail { display: flex !important; align-items: center !important; gap: 6px !important; min-width: 0; color: var(--dvp-clay-subtle) !important; font-size: 9.5px !important; line-height: 1.35; }
+
+/* Collapsed navigation retains a true icon-only rail. Active icons stay centred
+   and no trailing marker participates in the flex row. */
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-brand { justify-content: center !important; gap: 0 !important; padding: 14px 8px !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-brand .brand-copy { display: none !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-collapse-toggle { margin: 6px 0 0 !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-sidebar-nav { padding-inline: 9px !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar :is(.admin-nav-caption, .admin-nav-group-label, .admin-group-chevron, .admin-nav-label, .admin-health-label, .admin-health-detail) { display: none !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-divider { margin-inline: 5px !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-group-toggle { min-height: 7px !important; margin: 0 !important; padding: 0 !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-group-body,
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-group:not(.is-open) .admin-nav-group-body { grid-template-rows: 1fr !important; opacity: 1 !important; transform: none !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-group-inner { gap: 4px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-item { justify-content: center !important; gap: 0 !important; min-height: 46px !important; padding: 9px 5px !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-icon { flex-basis: 26px !important; width: 26px !important; min-width: 26px !important; height: 26px !important; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-item::before { left: 1px; }
+.dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-sidebar-foot { align-items: center !important; padding: 12px 6px !important; }
+
+/* Main workspace and common top navigation use the same floating-surface frame. */
+.dvp-platform-shell .dvp-platform-main {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: calc(100dvh - (var(--dvp-experience-gutter) * 2)) !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+.dvp-platform-shell .dvp-platform-topbar {
+  position: sticky !important;
+  top: var(--dvp-experience-gutter) !important;
+  z-index: 45 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 74px !important;
+  margin: 0 0 13px !important;
+  padding: 11px 21px !important;
+  border: 1px solid var(--dvp-clay-line) !important;
+  border-radius: var(--dvp-experience-topbar-radius) !important;
+  background: linear-gradient(145deg, var(--dvp-clay-surface-raised), var(--dvp-clay-surface)) !important;
+  box-shadow: 5px 7px 17px rgba(100,126,161,.12), -5px -5px 13px rgba(255,255,255,.88), inset 1px 1px 0 rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(14px);
+}
+.dvp-platform-shell .dvp-platform-heading { flex: 1 1 auto !important; min-width: 0 !important; }
+.dvp-platform-shell .dvp-platform-eyebrow { margin: 0 0 4px !important; color: var(--dvp-clay-subtle) !important; font-size: 9px !important; font-weight: 760 !important; letter-spacing: .13em !important; }
+.dvp-platform-shell .dvp-platform-heading h1 { margin: 0 !important; color: var(--dvp-clay-ink) !important; font-size: 18px !important; font-weight: 760 !important; line-height: 1.25 !important; letter-spacing: -.035em !important; }
+.dvp-platform-shell .dvp-platform-topbar-actions { display: flex !important; align-items: center !important; justify-content: flex-end !important; flex: 0 0 auto !important; gap: 9px !important; min-width: 0; }
+.dvp-platform-shell .dvp-platform-status,
+.dvp-platform-shell .dvp-platform-runtime {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 31px !important;
+  padding: 6px 10px !important;
+  border: 1px solid var(--dvp-clay-line) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, var(--dvp-clay-surface-raised), var(--dvp-clay-surface-inset)) !important;
+  color: var(--dvp-clay-muted) !important;
+  box-shadow: 2px 3px 6px rgba(120,143,174,.11), -2px -2px 6px rgba(255,255,255,.82) !important;
+  font-size: 10px !important;
+  font-weight: 680 !important;
+  white-space: nowrap !important;
+}
+.dvp-platform-shell .dvp-platform-status.is-ok { color: var(--dvp-clay-green) !important; }
+.dvp-platform-shell .dvp-platform-status.is-error { color: var(--dvp-clay-danger) !important; background: var(--dvp-clay-danger-soft) !important; }
+.dvp-platform-shell .dvp-platform-icon-button,
+.dvp-platform-shell .dvp-platform-mobile-menu {
+  display: inline-grid !important;
+  flex: 0 0 39px !important;
+  place-items: center !important;
+  width: 39px !important;
+  min-width: 39px !important;
+  height: 39px !important;
+  min-height: 39px !important;
+  padding: 0 !important;
+  border: 1px solid var(--dvp-clay-line) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, var(--dvp-clay-surface-raised), var(--dvp-clay-surface-inset)) !important;
+  color: var(--dvp-clay-primary-strong) !important;
+  box-shadow: 3px 4px 8px rgba(112,137,171,.14), -3px -3px 7px rgba(255,255,255,.9), inset 1px 1px 1px rgba(255,255,255,.8) !important;
+  transition: transform .18s ease, box-shadow .18s ease, color .18s ease !important;
+}
+.dvp-platform-shell .dvp-platform-icon-button:hover,
+.dvp-platform-shell .dvp-platform-mobile-menu:hover { transform: translateY(-1px) !important; box-shadow: 4px 5px 10px rgba(112,137,171,.18), -3px -3px 7px rgba(255,255,255,.94) !important; }
+.dvp-platform-shell .dvp-platform-icon-button:active,
+.dvp-platform-shell .dvp-platform-mobile-menu:active { transform: translateY(1px) scale(.97) !important; }
+.dvp-platform-shell .dvp-platform-mobile-menu,
+.dvp-platform-shell .dvp-platform-topbar .src-icon-btn { display: none !important; }
+.dvp-platform-shell .dvp-platform-content {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  background: transparent !important;
+}
+.dvp-platform-shell .dvp-platform-content > :is(.home, .analysis-page, .src-shell, .page),
+.dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page {
+  width: 100% !important;
+  max-width: 1660px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-content > .min-h-full { width: 100% !important; min-width: 0 !important; background: transparent !important; }
+.dvp-platform-shell .dvp-platform-content > .min-h-full > main[class*="max-w-"] {
+  width: 100% !important;
+  max-width: 1660px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-content.is-full { min-height: calc(100dvh - 104px) !important; overflow-y: auto !important; scrollbar-gutter: stable; }
+
+/* Lift the shared content cards, but leave editors, timelines and media canvases
+   in charge of their own internal geometry and scroll regions. */
+.dvp-platform-shell .dvp-platform-content :is(.src-card, .analysis-panel, .analysis-card, .analysis-intro, .analysis-stat, .home-top, .home-hero, .home-metric, .home-module-card, .home-service-card, .home-list, .home-new, .project-card, .module-card, .settings-card, .section-card, .download-card, .download-panel, .queue-card, .batch-card, .workflow-card, .review-card) {
+  border-radius: 19px !important;
+  box-shadow: 5px 7px 17px rgba(104,130,163,.12), -4px -4px 12px rgba(255,255,255,.82), inset 1px 1px 0 rgba(255,255,255,.72) !important;
+}
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-content :is(.src-card, .analysis-panel, .analysis-card, .analysis-intro, .analysis-stat, .home-top, .home-hero, .home-metric, .home-module-card, .home-service-card, .home-list, .home-new, .project-card, .module-card, .settings-card, .section-card, .download-card, .download-panel, .queue-card, .batch-card, .workflow-card, .review-card) {
+  box-shadow: 5px 7px 17px rgba(0,0,0,.22), -3px -3px 10px rgba(255,255,255,.025), inset 1px 1px 0 rgba(255,255,255,.025) !important;
+}
+.dvp-platform-shell .dvp-platform-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-radius: 12px !important;
+}
+.dvp-platform-shell :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--dvp-experience-focus) 75%, transparent) !important;
+  outline-offset: 3px !important;
+}
+
+/* Scrims and drawer share exactly the same mobile interaction contract for the
+   React modules and the legacy/static Sources module. */
+.dvp-platform-shell .dvp-platform-nav-scrim,
+.dvp-platform-shell .src-mobile-scrim {
+  display: none !important;
+}
+@media (max-width: 1120px) and (min-width: 901px) {
+  :root { --dvp-experience-sidebar: 238px; }
+  .dvp-platform-shell .dvp-platform-topbar { padding-inline: 17px !important; }
+  .dvp-platform-shell .dvp-platform-status,
+  .dvp-platform-shell .dvp-platform-runtime { font-size: 9px !important; }
+}
+@media (max-width: 900px) {
+  .dvp-platform-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    min-height: 100dvh !important;
+    padding: 10px !important;
+  }
+  .dvp-platform-shell > .sidebar.admin-sidebar,
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1001 !important;
+    display: flex !important;
+    flex: none !important;
+    width: min(88vw, 316px) !important;
+    min-width: 0 !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 24px 24px 0 !important;
+    transform: translateX(-106%) !important;
+    transition: transform .28s cubic-bezier(.2,.72,.25,1) !important;
+    box-shadow: 13px 0 34px rgba(24,43,68,.22), 3px 0 10px rgba(255,255,255,.1) !important;
+  }
+  .dvp-platform-shell.is-mobile-nav-open > .sidebar.admin-sidebar,
+  .dvp-platform-shell.src-mobile-open > .sidebar.admin-sidebar {
+    transform: translateX(0) !important;
+  }
+  .dvp-platform-shell .admin-brand { min-height: 82px !important; }
+  .dvp-platform-shell .admin-sidebar-nav { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; overflow-x: hidden !important; overflow-y: auto !important; padding: 14px 12px 17px !important; white-space: normal !important; }
+  .dvp-platform-shell .admin-nav-cluster { flex-direction: column !important; align-items: stretch !important; gap: 4px !important; }
+  .dvp-platform-shell :is(.admin-nav-caption, .admin-nav-group-toggle, .admin-sidebar-foot, .admin-nav-divider) { display: flex !important; }
+  .dvp-platform-shell .admin-nav-divider { display: block !important; }
+  .dvp-platform-shell .admin-nav-group { display: block !important; }
+  .dvp-platform-shell .admin-nav-group-body { display: grid !important; }
+  .dvp-platform-shell .admin-nav-group:not(.is-open) .admin-nav-group-body { display: none !important; }
+  .dvp-platform-shell .admin-nav-group-inner { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 4px !important; margin-left: 5px !important; padding: 2px 0 3px 8px !important; overflow: visible !important; }
+  .dvp-platform-shell .admin-nav-item,
+  .dvp-platform-shell .admin-nav-group-inner .admin-nav-item { flex: 0 0 auto !important; justify-content: flex-start !important; min-height: 45px !important; padding: 9px 12px !important; }
+  .dvp-platform-shell .admin-nav-label { display: block !important; }
+  .dvp-platform-shell .admin-nav-icon { flex-basis: 25px !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar :is(.admin-nav-caption, .admin-nav-group-label, .admin-group-chevron, .admin-nav-label, .admin-health-label, .admin-health-detail) { display: initial !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-brand .brand-copy { display: block !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-brand { justify-content: flex-start !important; gap: 11px !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-collapse-toggle { margin-left: auto !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-item { justify-content: flex-start !important; gap: 12px !important; }
+  .dvp-platform-shell > .sidebar-collapsed.admin-sidebar .admin-nav-group-toggle { min-height: 34px !important; margin: 0 !important; padding: 5px 10px !important; }
+  .dvp-platform-shell .dvp-platform-main { width: 100% !important; min-width: 0 !important; min-height: calc(100dvh - 20px) !important; margin: 0 !important; }
+  .dvp-platform-shell .dvp-platform-topbar { position: sticky !important; top: 10px !important; z-index: 60 !important; min-height: 66px !important; margin-bottom: 10px !important; padding: 9px 13px !important; border-radius: 17px !important; }
+  .dvp-platform-shell .dvp-platform-mobile-menu,
+  .dvp-platform-shell .dvp-platform-topbar .src-icon-btn { display: inline-grid !important; }
+  .dvp-platform-shell .dvp-platform-heading h1 { font-size: 16px !important; }
+  .dvp-platform-shell .dvp-platform-eyebrow { display: none !important; }
+  .dvp-platform-shell .dvp-platform-topbar-actions { gap: 7px !important; }
+  .dvp-platform-shell .dvp-platform-icon-button { flex-basis: 36px !important; width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; }
+  .dvp-platform-shell .dvp-platform-nav-scrim,
+  .dvp-platform-shell .src-mobile-scrim {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1000 !important;
+    display: block !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: rgba(16, 29, 47, .46) !important;
+    backdrop-filter: blur(4px) !important;
+    cursor: pointer !important;
+  }
+  .dvp-platform-shell .dvp-platform-nav-scrim[hidden],
+  .dvp-platform-shell .src-mobile-scrim[hidden] { display: none !important; }
+  .dvp-platform-shell.is-mobile-nav-open .dvp-platform-nav-scrim:not([hidden]),
+  .dvp-platform-shell.src-mobile-open .src-mobile-scrim:not([hidden]) { display: block !important; }
+  .dvp-platform-shell .dvp-platform-content.is-full { min-height: calc(100dvh - 88px) !important; }
+}
+@media (max-width: 640px) {
+  .dvp-platform-shell { gap: 8px !important; padding: 8px !important; }
+  .dvp-platform-shell .dvp-platform-topbar { gap: 8px !important; padding-inline: 10px !important; }
+  .dvp-platform-shell .dvp-platform-heading h1 { font-size: 14.5px !important; }
+  .dvp-platform-shell .dvp-platform-status { display: none !important; }
+  .dvp-platform-shell .dvp-platform-topbar-actions { gap: 5px !important; }
+  .dvp-platform-shell .dvp-platform-icon-button { flex-basis: 34px !important; width: 34px !important; min-width: 34px !important; height: 34px !important; min-height: 34px !important; }
+}
+
+/* Motion language: active marker and icon animate independently. The icon
+   remains inside a fixed 25px slot, never covering its own glyph or label. */
+@keyframes dvp-nav-indicator-enter {
+  0% { opacity: 0; transform: translateY(-50%) scaleY(.35); }
+  70% { opacity: 1; transform: translateY(-50%) scaleY(1.12); }
+  100% { opacity: 1; transform: translateY(-50%) scaleY(1); }
+}
+@keyframes dvp-nav-icon-enter {
+  0% { opacity: .68; }
+  100% { opacity: 1; }
+}
+@keyframes dvp-module-surface-enter {
+  from { opacity: 0; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.dvp-platform-shell .admin-nav-item.active::before,
+.dvp-platform-shell .admin-nav-item[aria-current="page"]::before { animation: dvp-nav-indicator-enter .34s cubic-bezier(.2,.72,.25,1) both; }
+.dvp-platform-shell .admin-nav-item.active .admin-nav-icon,
+.dvp-platform-shell .admin-nav-item[aria-current="page"] .admin-nav-icon { animation: dvp-nav-icon-enter .22s ease-out both; }
+.dvp-platform-shell .dvp-platform-content > .src-shell,
+.dvp-platform-shell .dvp-platform-content > .home,
+.dvp-platform-shell .dvp-platform-content > .analysis-page { animation: dvp-module-surface-enter .42s cubic-bezier(.2,.72,.25,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .dvp-platform-shell .admin-nav-item.active::before,
+  .dvp-platform-shell .admin-nav-item[aria-current="page"]::before,
+  .dvp-platform-shell .admin-nav-item.active .admin-nav-icon,
+  .dvp-platform-shell .admin-nav-item[aria-current="page"] .admin-nav-icon,
+  .dvp-platform-shell .dvp-platform-content > .src-shell,
+  .dvp-platform-shell .dvp-platform-content > .home,
+  .dvp-platform-shell .dvp-platform-content > .analysis-page { animation: none !important; }
+}
+@media (forced-colors: active) {
+  .dvp-platform-shell .admin-nav-item.active,
+  .dvp-platform-shell .admin-nav-item[aria-current="page"] { outline: 2px solid Highlight !important; }
+  .dvp-platform-shell .admin-nav-item.active::before,
+  .dvp-platform-shell .admin-nav-item[aria-current="page"]::before { background: Highlight !important; }
+}
+
+/* -------------------------------------------------------------------------
+   Rev127.5 — canonical content canvas, page rhythm and responsive surfaces.
+   This is deliberately the final layout authority for every PlatformShell
+   entrypoint. It aligns the topbar's inner edge with page content gutters and
+   prevents module-specific legacy padding from leaking into sibling modules.
+   ------------------------------------------------------------------------- */
+:root {
+  --dvp-layout-content-max: 1512px;
+  --dvp-layout-wide-max: 1740px;
+  --dvp-layout-gutter: clamp(18px, 2.15vw, 34px);
+  --dvp-layout-top: clamp(22px, 2.1vw, 30px);
+  --dvp-layout-bottom: 48px;
+  --dvp-layout-section-gap: 20px;
+}
+
+.dvp-platform-shell { min-width: 0 !important; overflow-x: clip !important; }
+.dvp-platform-shell .dvp-platform-main {
+  width: 0 !important;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  align-items: stretch !important;
+}
+.dvp-platform-shell .dvp-platform-topbar {
+  width: 100% !important;
+  max-width: var(--dvp-layout-content-max) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--dvp-layout-gutter) !important;
+}
+.dvp-platform-shell .dvp-platform-content {
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+.dvp-platform-shell .dvp-platform-content > :is(.home, .analysis-page, .src-shell, .page),
+.dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page,
+.dvp-platform-shell .dvp-platform-content > .min-h-full > main[class*="max-w-"] {
+  width: 100% !important;
+  max-width: var(--dvp-layout-content-max) !important;
+  margin: 0 auto !important;
+  padding: var(--dvp-layout-top) var(--dvp-layout-gutter) var(--dvp-layout-bottom) !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page.page-wide {
+  max-width: var(--dvp-layout-wide-max) !important;
+}
+.dvp-platform-shell .dvp-platform-content > .min-h-full { width: 100% !important; min-width: 0 !important; }
+.dvp-platform-shell .trimmer-workspace-content { width: 100% !important; min-width: 0 !important; margin: 0 auto !important; }
+.dvp-platform-shell .dvp-platform-content > .home { min-height: 0 !important; }
+
+/* Repeatable page header: title, supporting sentence and page actions share
+   the same baseline, spacing and wrapping rules in every standard module. */
+.dvp-platform-shell .dvp-platform-content .page > .page-head {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  min-width: 0 !important;
+  margin: 0 0 2px !important;
+}
+.dvp-platform-shell .dvp-platform-content .page > .page-head > div:first-child { min-width: 0 !important; }
+.dvp-platform-shell .dvp-platform-content .page > .page-head h1 {
+  margin: 0 0 6px !important;
+  color: var(--dvp-clay-ink, #24364b) !important;
+  font-size: clamp(22px, 1.9vw, 27px) !important;
+  font-weight: 760 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -.035em !important;
+}
+.dvp-platform-shell .dvp-platform-content .page > .page-head p {
+  max-width: 72ch !important;
+  margin: 0 !important;
+  color: var(--dvp-clay-muted, #687d95) !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+.dvp-platform-shell .dvp-platform-content .page > .page-head > :last-child { flex: 0 0 auto; }
+.dvp-platform-shell .dvp-platform-content .page > .page-head .btn { min-height: 38px; }
+.dvp-platform-shell .dvp-platform-content .page > .page-head + * { margin-top: 0; }
+.dvp-platform-shell .dvp-platform-content .page > .page-head ~ * { min-width: 0; }
+.dvp-platform-shell .dvp-platform-content .page:not(.page-wide) { gap: var(--dvp-layout-section-gap) !important; }
+.dvp-platform-shell .dvp-platform-content .page.page-wide { gap: 18px !important; }
+
+/* Standard Trimmer cards should use the same raised surface rather than the
+   flat Rev-era defaults. Media canvases, timelines and nested inset controls
+   are intentionally not included in this selector. */
+.dvp-platform-shell .dvp-platform-content .page > .card,
+.dvp-platform-shell .dvp-platform-content .page > .section-card {
+  min-width: 0 !important;
+  border: 1px solid var(--dvp-clay-line, rgba(128,151,180,.2)) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(148deg, var(--dvp-clay-surface-raised, #fafdff), var(--dvp-clay-surface, #edf3fa)) !important;
+  box-shadow: 7px 9px 21px rgba(91,116,150,.12), -6px -6px 16px rgba(255,255,255,.82), inset 1px 1px 0 rgba(255,255,255,.78) !important;
+}
+.dvp-platform-shell .dvp-platform-content .page > .card > .card-head {
+  min-height: 54px !important;
+  padding: 15px 20px !important;
+  border-bottom: 1px solid rgba(126,149,178,.16) !important;
+  background: transparent !important;
+}
+.dvp-platform-shell .dvp-platform-content .page > .card > .card-body { padding: 19px 20px !important; }
+.dvp-platform-shell .dvp-platform-content .page :is(.notice, .error-box) { border-radius: 15px !important; }
+.dvp-platform-shell .dvp-platform-content .page :is(.grid-2, .grid-3, .cards, .stats) { gap: 14px !important; }
+.dvp-platform-shell .dvp-platform-content .page :is(.table-wrap, .table-scroll, .table-container) { max-width: 100%; border-radius: 14px; }
+.dvp-platform-shell .dvp-platform-content .page :is(.table-wrap, .table-scroll) { overflow-x: auto; overscroll-behavior-inline: contain; }
+
+/* Page content enters as a surface, without scaling the workspace or canvas. */
+@keyframes dvp-page-layout-enter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page,
+.dvp-platform-shell .dvp-platform-content > .analysis-page,
+.dvp-platform-shell .dvp-platform-content > .src-shell,
+.dvp-platform-shell .dvp-platform-content > .home { animation: dvp-page-layout-enter .32s cubic-bezier(.2,.72,.25,1) both; }
+
+@media (max-width: 1120px) {
+  :root { --dvp-layout-gutter: 22px; --dvp-layout-top: 22px; --dvp-layout-bottom: 38px; }
+}
+@media (max-width: 900px) {
+  :root { --dvp-layout-gutter: 19px; --dvp-layout-top: 20px; --dvp-layout-bottom: 34px; }
+  .dvp-platform-shell .dvp-platform-topbar { max-width: none !important; }
+  .dvp-platform-shell .dvp-platform-content > :is(.home, .analysis-page, .src-shell, .page),
+  .dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page,
+  .dvp-platform-shell .dvp-platform-content > .min-h-full > main[class*="max-w-"] { max-width: 100% !important; }
+}
+@media (max-width: 640px) {
+  :root { --dvp-layout-gutter: 16px; --dvp-layout-top: 18px; --dvp-layout-bottom: 30px; --dvp-layout-section-gap: 16px; }
+  .dvp-platform-shell .dvp-platform-topbar { padding-inline: var(--dvp-layout-gutter) !important; }
+  .dvp-platform-shell .dvp-platform-content .page > .page-head { align-items: stretch !important; flex-direction: column !important; gap: 12px !important; }
+  .dvp-platform-shell .dvp-platform-content .page > .page-head > :last-child { width: 100%; }
+  .dvp-platform-shell .dvp-platform-content .page > .page-head > :last-child .btn { justify-content: center; }
+  .dvp-platform-shell .dvp-platform-content .page > .card > .card-head { padding: 13px 15px !important; }
+  .dvp-platform-shell .dvp-platform-content .page > .card > .card-body { padding: 15px !important; }
+}
+@media (max-width: 380px) {
+  :root { --dvp-layout-gutter: 13px; --dvp-layout-top: 16px; --dvp-layout-bottom: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvp-platform-shell .dvp-platform-content .trimmer-workspace-content > .dvp-trimmer-route > .page,
+  .dvp-platform-shell .dvp-platform-content > .analysis-page,
+  .dvp-platform-shell .dvp-platform-content > .src-shell,
+  .dvp-platform-shell .dvp-platform-content > .home { animation: none !important; }
+}
+
+
+/* -------------------------------------------------------------------------
+   Rev127.5 — universal page frame for EVERY module and sub-page.
+   One outer frame owns content width, horizontal gutters and vertical rhythm.
+   Legacy module roots become layout-neutral children; component-specific
+   spacing stays internal. The video compiler editor is explicitly full-bleed.
+   ------------------------------------------------------------------------- */
+:root {
+  --dvp-layout-frame-max: 1680px;
+  --dvp-layout-frame-gutter: clamp(20px, 2.25vw, 36px);
+  --dvp-layout-frame-top: clamp(22px, 2.2vw, 32px);
+  --dvp-layout-frame-bottom: 52px;
+  --dvp-layout-frame-gap: clamp(17px, 1.45vw, 23px);
+}
+
+.dvp-platform-shell .dvp-platform-main { min-width: 0 !important; }
+.dvp-platform-shell .dvp-platform-topbar {
+  width: 100% !important;
+  max-width: var(--dvp-layout-frame-max) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--dvp-layout-frame-gutter) !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-content {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  max-width: var(--dvp-layout-frame-max) !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: var(--dvp-layout-frame-top) var(--dvp-layout-frame-gutter) var(--dvp-layout-frame-bottom) !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > :is(.home-dashboard, .analysis-page, .min-h-full, .home, .trimmer-workspace-content, .src-shell, .loading, .ed) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Dashboard: the shared frame, not the module root, owns the outer margins. */
+.dvp-platform-shell .dvp-platform-page-frame > .home-dashboard {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+}
+
+/* AI Analysis: normalize its 1800px/28px legacy root into the shared frame. */
+.dvp-platform-shell .dvp-platform-page-frame > .analysis-page {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Downloader: remove the old nested max-width and duplicate px-6/py-6.
+   The alert and all business panels now align to the same page-frame edges. */
+.dvp-platform-shell .dvp-platform-page-frame > .min-h-full {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .min-h-full > .mx-auto.mt-4.max-w-7xl.px-6 {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .min-h-full > main[class*="max-w-"] {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .min-h-full > main[class*="max-w-"] > * + * {
+  margin-block-start: 0 !important;
+}
+
+/* Compiler project list is a normal page; the timeline editor remains full bleed. */
+.dvp-platform-shell .dvp-platform-page-frame > .home {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .home > :is(.home-top, .home-new, .home-list, .home-foot) { margin-block: 0 !important; }
+.dvp-platform-shell .dvp-platform-page-frame:has(> .ed) {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+}
+.dvp-platform-shell .dvp-platform-content.is-full:has(> .dvp-platform-page-frame > .ed) {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Trimmer: all hash-routed pages inherit one shared frame, including AI Studio,
+   batches, review, settings, operations, intelligence and export history. */
+.dvp-platform-shell .dvp-platform-page-frame > .trimmer-workspace-content {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .trimmer-workspace-content > .dvp-trimmer-route {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .trimmer-workspace-content > .dvp-trimmer-route > .page {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: var(--dvp-layout-section-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame > .trimmer-workspace-content > .dvp-trimmer-route > .page.page-wide { max-width: none !important; }
+.dvp-platform-shell .dvp-trimmer-route > .page > * { min-width: 0; }
+.dvp-platform-shell .dvp-trimmer-route > .page > :is(.stats, .grid-2, .grid-3, .cards, .tmpl-grid, .review-grid, .final-layout, .ai-status-grid, .ops-check-grid, .settings-grid, .table-wrap, .table-scroll) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dvp-platform-shell .dvp-trimmer-route :is(.table-wrap, .table-scroll) { overflow-x: auto; overscroll-behavior-inline: contain; }
+.dvp-platform-shell .dvp-trimmer-route .page-head { align-items: flex-start; gap: 14px 20px; }
+.dvp-platform-shell .dvp-trimmer-route .page-head > :first-child { flex: 1 1 420px; min-width: min(100%, 280px); }
+.dvp-platform-shell .dvp-trimmer-route .page-head > .row { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; }
+.dvp-platform-shell .dvp-trimmer-route .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.dvp-platform-shell .dvp-trimmer-route .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dvp-platform-shell .dvp-trimmer-route .stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 14px; }
+.dvp-platform-shell .dvp-trimmer-route .card { min-width: 0; border-radius: 18px; }
+.dvp-platform-shell .dvp-trimmer-route .card-head { gap: 12px; padding: 15px 18px; }
+.dvp-platform-shell .dvp-trimmer-route .card-body { min-width: 0; padding: 18px; }
+.dvp-platform-shell .dvp-trimmer-route .stat { min-width: 0; padding: 15px 16px; border-radius: 16px; }
+.dvp-platform-shell .dvp-trimmer-route .project-card { min-width: 0; padding: 18px; border-radius: 18px; }
+@media (max-width: 1080px) {
+  .dvp-platform-shell .dvp-trimmer-route .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .dvp-platform-shell .dvp-trimmer-route .grid-2,
+  .dvp-platform-shell .dvp-trimmer-route .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .dvp-platform-shell .dvp-trimmer-route .page-head > .row { flex-basis: 100%; }
+}
+@media (max-width: 640px) {
+  .dvp-platform-shell .dvp-trimmer-route .card-head,
+  .dvp-platform-shell .dvp-trimmer-route .card-body { padding-inline: 14px; }
+  .dvp-platform-shell .dvp-trimmer-route .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 420px) {
+  .dvp-platform-shell .dvp-trimmer-route .stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Sources uses the same frame despite its standalone FastAPI/vanilla-JS entry. */
+.dvp-platform-shell .dvp-platform-page-frame > .src-shell {
+  display: flex !important;
+  flex: 1 0 auto !important;
+  flex-direction: column !important;
+  gap: var(--dvp-layout-frame-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.dvp-platform-shell .dvp-platform-page-frame :is(.src-card, .analysis-panel, .analysis-intro, .home-panel, .home-hero, .home-metric, .pcard, .home-new, .home-list) { min-width: 0; }
+
+/* Responsive gutters are owned once, at the frame. Nested pages cannot shrink
+   back to 10–13px gutters or stack duplicate page-level padding. */
+@media (max-width: 1120px) {
+  :root { --dvp-layout-frame-gutter: 24px; --dvp-layout-frame-top: 23px; --dvp-layout-frame-bottom: 42px; }
+}
+@media (max-width: 900px) {
+  :root { --dvp-layout-frame-gutter: 20px; --dvp-layout-frame-top: 21px; --dvp-layout-frame-bottom: 36px; }
+}
+@media (max-width: 640px) {
+  :root { --dvp-layout-frame-gutter: 15px; --dvp-layout-frame-top: 18px; --dvp-layout-frame-bottom: 30px; --dvp-layout-frame-gap: 16px; }
+  .dvp-platform-shell .dvp-platform-topbar { padding-inline: var(--dvp-layout-frame-gutter) !important; }
+}
+@media (max-width: 380px) {
+  :root { --dvp-layout-frame-gutter: 12px; --dvp-layout-frame-top: 16px; --dvp-layout-frame-bottom: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvp-platform-shell .dvp-platform-page-frame { scroll-behavior: auto !important; }
+}
+
+.dvp-platform-shell .dvp-platform-page-frame:not(:has(> .ed)) { animation: dvp-page-layout-enter .34s cubic-bezier(.2,.72,.25,1) both; }
+@media (prefers-reduced-motion: reduce) { .dvp-platform-shell .dvp-platform-page-frame { animation: none !important; } }
+
+
+/* Rev127.8 — immutable shared navigation glyphs across React and static Sources. */
+.dvp-platform-shell .admin-nav-icon > .dvp-navigation-glyph {
+  display: block !important;
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  min-width: 19px !important;
+  height: 19px !important;
+  max-width: 19px !important;
+  max-height: 19px !important;
+  overflow: visible !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  stroke: currentColor;
+}
+.dvp-platform-shell .admin-nav-item:hover .admin-nav-icon > .dvp-navigation-glyph,
+.dvp-platform-shell .admin-nav-item.active .admin-nav-icon > .dvp-navigation-glyph,
+.dvp-platform-shell .admin-nav-item[aria-current="page"] .admin-nav-icon > .dvp-navigation-glyph { transform: none !important; animation: none !important; }
+.dvp-platform-shell .admin-nav-icon { contain: layout paint; }

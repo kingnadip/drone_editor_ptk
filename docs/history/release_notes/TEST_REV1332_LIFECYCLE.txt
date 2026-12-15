@@ -1,0 +1,25 @@
+Focused regression: 118 passed, 1 failed (119 selected).
+Failure predates this revision: test_startup_repairs_outdated_ytdlp_even_when_other_imports_are_healthy; old ZIP also lacks hardcoded version assertion. Existing healthy import probe does not enforce minimum yt-dlp. Test retained, no claim of all-pass.
+One historical menu test updated to inspect actual delegated OPERATIONS_MENU.bat, retaining cleanup assertions.
+........................................................F............... [ 60%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+___ test_startup_repairs_outdated_ytdlp_even_when_other_imports_are_healthy ____
+
+    def test_startup_repairs_outdated_ytdlp_even_when_other_imports_are_healthy():
+        startup = (ROOT / "scripts/ops/startup.py").read_text(encoding="utf-8")
+        requirements = (ROOT / "backend/requirements.txt").read_text(encoding="utf-8")
+>       assert "Version(__version__) >= Version('2026.11.23')" in startup
+E       assert "Version(__version__) >= Version('2026.11.23')" in '"""Reliable Windows launcher for Drone Video Platform.\n\nThe launcher repairs partial Python/npm installations, pres...__main__":\n    try:\n        raise SystemExit(main())\n    except KeyboardInterrupt:\n        raise SystemExit(130)\n'
+
+backend/tests/test_rev80_launcher_youtube_reliability.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_rev80_launcher_youtube_reliability.py::test_startup_repairs_outdated_ytdlp_even_when_other_imports_are_healthy - assert "Version(__version__) >= Version('2026.11.23')" in '"""Reliable Windows launcher for Drone Video Platform.\n\nThe launcher repairs partial Python/npm installations, pres...__main__":\n    try:\n        raise SystemExit(main())\n    except KeyboardInterrupt:\n        raise SystemExit(130)\n'
+1 failed, 118 passed in 7.67s
+
+PASS run 1: actual HTTP health -> STOP marker -> cooperative exit in 1.37s
+PASS run 2: actual HTTP health -> STOP marker -> cooperative exit in 1.22s
+PASS same SQLite data root opened after cooperative STOP; no user data involved.
+
+Frontend UAIP static contract: PASS. Python compileall: PASS. Architecture inventory: 420 source files, 0 Python parse errors, 5/5 CSS mirror checks identical.
+Scope: Linux tests and actual ASGI HTTP/cooperative shutdown with isolated data; Windows PowerShell/C# compilation, WinGet, Task Scheduler, process-tree termination, frontend full build/browser, production model accuracy and 24/7 throughput NOT tested.

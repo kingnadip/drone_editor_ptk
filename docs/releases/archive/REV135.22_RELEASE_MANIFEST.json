@@ -1,0 +1,68 @@
+{
+  "revision": "135.22",
+  "name": "DroneVideoPlatform Rev135.22 — Dark Compiler Workspace & Automatic Export Dispatch",
+  "base": "Rev135.21",
+  "implementation": [
+    "compiler_dark_high_contrast_workspace_skin",
+    "portal_safe_dark_production_studio",
+    "save_project_auto_export_toggle_enabled_by_default",
+    "template_apply_auto_export_when_enabled",
+    "save_to_file_auto_export_when_enabled",
+    "automatic_export_wait_reason_and_resource_slot_telemetry",
+    "compiler_render_dispatch_pool_three_workers_guarded_by_shared_admission",
+    "rolling_edit_multi_track_ripple_linked_audio_video_copy_paste_attributes_toolbar_wiring",
+    "briefing_project_redirect_even_when_auto_export_enqueue_fails"
+  ],
+  "storage": {
+    "compiler_render_queue": "SQLite",
+    "project_store": "existing local JSON/SQLite architecture retained",
+    "external_strategy_connector": "unchanged; not used as compiler job registry"
+  },
+  "validation": {
+    "python_compileall": "pass",
+    "jsx_syntax_parse": "pass",
+    "rev13521_editor_contract": "pass",
+    "rev13518_adaptive_concurrency_contract": "pass",
+    "rev13515_layout_contract": "12/12 pass",
+    "windows_e2e": "not_run",
+    "full_vite_build": "not_run_missing_local_node_modules",
+    "live_ffmpeg_render": "not_run",
+    "multi_pc_failover_e2e": "not_run",
+    "rev13522_auto_export_contract": "11/11 pass",
+    "compiler_css_parse": "pass",
+    "python_ast_parse": "292/292 pass",
+    "compiler_render_module_import": "pass",
+    "compiler_render_worker_pool": "3 workers guarded by admission"
+  },
+  "file_integrity": {
+    "base_revision": "135.21",
+    "baseline_files": 817,
+    "release_files": 820,
+    "removed_files": [],
+    "added_files": [
+      "REV135.22_IMPLEMENTATION.md",
+      "REV135.22_RELEASE_MANIFEST.json",
+      "frontend/scripts_test_rev13522_compiler_auto_export.mjs"
+    ],
+    "changed_files": [
+      "REVNOTE.md",
+      "backend/app/compiler/render.py",
+      "frontend/package.json",
+      "frontend/src/compiler/App.jsx",
+      "frontend/src/compiler/components/ExportDialog.jsx",
+      "frontend/src/compiler/styles/compiler-workbench.css",
+      "frontend/src/shared/BriefingStudio.jsx"
+    ],
+    "sha256_changed_and_added": {
+      "REVNOTE.md": "9b7df0ec53848eb8ba9c51326053944f2cbc6ffe84797bad276b8424c8a835e9",
+      "backend/app/compiler/render.py": "149383a165142ed7665cf2541a346a31ae6d1421dfd4fc205e9cf4cf10c859f5",
+      "frontend/package.json": "15cd3b81ed4a58ac92ce283190736ef3691f859ce7f2831998bc65a4f8c7a113",
+      "frontend/src/compiler/App.jsx": "fc6ccff6730028997eca404770417f6c70930fbf89e478b627f64c642b2b02b1",
+      "frontend/src/compiler/components/ExportDialog.jsx": "125072b758fda0d789292940a784a7f15e2b3a942c8b19287b65d8f28a2ad034",
+      "frontend/src/compiler/styles/compiler-workbench.css": "be41120a1d0e25db4b4dfa67f5236147a488aee294d3a09111d02b50d66a5653",
+      "frontend/src/shared/BriefingStudio.jsx": "f02bc288cf315a60625d3e89c5e8ae8ff018fc6b18632baa949b73b0f4838d3b",
+      "REV135.22_IMPLEMENTATION.md": "ada4636a012d91509f2d21ebe273dc02126cca303a947d177c46fd8f4dc8d93e",
+      "frontend/scripts_test_rev13522_compiler_auto_export.mjs": "81c06868c51dbaea60195ec150411e985f6c0a867e3e83b521ffde40fe5fba01"
+    }
+  }
+}

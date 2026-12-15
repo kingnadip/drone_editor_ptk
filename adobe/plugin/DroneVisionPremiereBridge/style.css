@@ -1,0 +1,20 @@
+:root { color-scheme: dark; font-family: Arial, sans-serif; background: #202124; color: #f1f3f4; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: #202124; }
+main { max-width: 680px; margin: 0 auto; }
+header { margin-bottom: 16px; }
+.eyebrow { color: #9aa0a6; font-size: 10px; letter-spacing: 1.4px; font-weight: bold; }
+h1 { font-size: 22px; margin: 7px 0; }
+p, footer { color: #bdc1c6; font-size: 12px; line-height: 1.5; }
+.status-card, .log-card { padding: 12px; border: 1px solid #3c4043; border-radius: 9px; background: #292a2d; margin-bottom: 12px; }
+.status-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 12px; border-bottom: 1px solid #3c4043; }
+.status-row:last-child { border-bottom: 0; }
+.status-row span { color: #bdc1c6; }
+.status-row strong { color: #8ab4f8; text-align: right; overflow-wrap: anywhere; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+button { border: 0; border-radius: 6px; padding: 10px 13px; background: #8ab4f8; color: #17202b; font-weight: bold; cursor: pointer; }
+button.secondary { background: #3c4043; color: #f1f3f4; }
+button:disabled { opacity: .5; }
+h2 { margin: 0 0 8px; font-size: 13px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 110px; max-height: 250px; overflow: auto; color: #d7e3fc; font-size: 11px; line-height: 1.5; margin: 0; }
+footer { margin-top: 10px; }

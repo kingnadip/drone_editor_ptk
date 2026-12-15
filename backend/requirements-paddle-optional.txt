@@ -1,0 +1,3 @@
+# Isolated Paddle worker only. Install into runtimes/paddle, never into core venv.
+paddlepaddle>=3.0,<4.0
+paddleocr>=2.9,<4.0

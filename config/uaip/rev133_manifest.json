@@ -1,0 +1,248 @@
+{
+  "architecture": "UAIP — Unified AI Processing Platform",
+  "release": "DroneVideoPlatform Rev133.10",
+  "architecture_version": "uaip.rev133.10",
+  "application_version": "2.91.6",
+  "baseline": "Rev132.1",
+  "compatibility": {
+    "preserve_existing_routes": true,
+    "preserve_existing_queues": true,
+    "preserve_existing_database": true,
+    "additive_control_plane_database": "data/database/uaip_control_plane.sqlite3",
+    "retired_modules": [
+      "gis",
+      "osm",
+      "aerial_takeout",
+      "photogrammetry"
+    ]
+  },
+  "control_plane": [
+    "global_orchestrator",
+    "workflow_registry",
+    "persistent_job_registry",
+    "worker_pool_manager",
+    "artifact_registry",
+    "model_registry",
+    "dataset_registry",
+    "license_registry",
+    "resource_manager",
+    "recovery_manager",
+    "audit_events"
+  ],
+  "worker_pools": {
+    "cpu": 2,
+    "gpu": 1,
+    "io": 4,
+    "training": 1,
+    "render": 1
+  },
+  "inference_policy": {
+    "local_only": true,
+    "cloud_ai_api": false,
+    "login_bypass": false,
+    "model_selection": "benchmark_and_hardware_routed",
+    "non_road_transport_supported": true,
+    "rare_classes_must_not_be_disabled": true,
+    "non_road_transport_traffic_metrics": false,
+    "non_road_transport_overlay_and_tracking": true
+  },
+  "subsystems": [
+    {
+      "id": "source_ingestion",
+      "status": "existing_rev1321_extended",
+      "integrations": [
+        "youtube",
+        "playlists",
+        "channels",
+        "streams",
+        "whatsapp",
+        "local_video",
+        "csv"
+      ]
+    },
+    {
+      "id": "source_media_intelligence",
+      "status": "existing_rev1321_extended",
+      "integrations": [
+        "discovery",
+        "normalization",
+        "classification",
+        "deduplication",
+        "relevance_scoring"
+      ]
+    },
+    {
+      "id": "automated_bootstrap",
+      "status": "implemented_bootstrap_scripts",
+      "integrations": [
+        "python_win_get_fallback",
+        "node_win_get_existing",
+        "ollama_win_get",
+        "moondream_auto_pull",
+        "checksum_manifest",
+        "runtime_preflight"
+      ]
+    },
+    {
+      "id": "media_decoder",
+      "status": "existing_rev1321_shared_frame_broker",
+      "integrations": [
+        "ffmpeg",
+        "ffprobe",
+        "frame_broker",
+        "bounded_evidence_store"
+      ]
+    },
+    {
+      "id": "visual_perception",
+      "status": "existing_baseline_plus_model_catalog",
+      "integrations": [
+        "yolox",
+        "dfine_adapter",
+        "model_registry",
+        "overlay_nonroad_classes"
+      ]
+    },
+    {
+      "id": "temporal_intelligence",
+      "status": "existing_tracker_plus_ontology_extension",
+      "integrations": [
+        "bytetrack",
+        "iou_fallback",
+        "context_transport_tracking"
+      ]
+    },
+    {
+      "id": "transport_intelligence",
+      "status": "existing_rev1321_extended",
+      "integrations": [
+        "road_user_counts",
+        "vehicle_metrics",
+        "calibration",
+        "queue_evidence"
+      ]
+    },
+    {
+      "id": "video_intelligence_trimmer",
+      "status": "existing_rev1321_extended",
+      "integrations": [
+        "shared_evidence",
+        "multi_pass_candidates",
+        "quality_audit"
+      ]
+    },
+    {
+      "id": "visual_renderer_compiler",
+      "status": "existing_rev1321_extended",
+      "integrations": [
+        "ffmpeg",
+        "bounding_boxes",
+        "context_class_overlay",
+        "timeline"
+      ]
+    },
+    {
+      "id": "reporting_analytics",
+      "status": "existing_plus_artifact_registry",
+      "integrations": [
+        "json",
+        "csv",
+        "html",
+        "pdf",
+        "otio"
+      ]
+    },
+    {
+      "id": "dataset_training",
+      "status": "existing_training_routes_plus_dataset_registry",
+      "integrations": [
+        "yolox_training",
+        "dataset_manifest",
+        "license_provenance"
+      ]
+    },
+    {
+      "id": "model_lifecycle_optimization",
+      "status": "model_catalog_and_install_preflight",
+      "integrations": [
+        "model_versions",
+        "license_gate",
+        "preflight",
+        "validation_state"
+      ]
+    },
+    {
+      "id": "system_intelligence",
+      "status": "implemented_control_plane",
+      "integrations": [
+        "persistent_jobs",
+        "retry",
+        "cancel",
+        "restart_recovery",
+        "artifact_integrity",
+        "resource_snapshot"
+      ]
+    }
+  ],
+  "non_road_transport": {
+    "classes": [
+      "train",
+      "airplane",
+      "boat",
+      "ship"
+    ],
+    "detector_output": "retained",
+    "overlay": "enabled_context_style",
+    "tracking": "enabled_context_group",
+    "road_vehicle_count": "excluded",
+    "road_occupancy": "excluded",
+    "road_congestion": "excluded",
+    "low_frequency_policy": "no_class_suppression; confidence and temporal evidence are reported separately"
+  },
+  "model_download_policy": {
+    "automatic": "only for public, ungated, pinned, hash-verifiable artifacts with a separately reviewed checkpoint license",
+    "unverified": "catalogue_only",
+    "noncommercial": "do_not_promote_for_commercial_profile",
+    "agpl_gpl": "available_in_compliance_profile",
+    "no_login_or_api_key": true
+  },
+  "datasets": [
+    "COCO"
+  ],
+  "apis": [
+    "/api/v2/uaip/status",
+    "/api/v2/workflows",
+    "/api/v2/jobs",
+    "/api/v2/resources",
+    "/api/v2/models",
+    "/api/v2/datasets",
+    "/api/v2/artifacts",
+    "/api/v2/ontology/transport",
+    "/api/v2/bootstrap/status",
+    "/api/v2/multipc/manifest/draft",
+    "/api/v2/monitoring/hourly?year=2025"
+  ],
+  "frontend": {
+    "route": "/trimmer/#/uaip",
+    "page": "UAIP Control Plane Rev133",
+    "features": [
+      "job_monitor",
+      "worker_pool_status",
+      "resource_dashboard",
+      "model_registry",
+      "dataset_registry",
+      "bootstrap_status",
+      "transport_ontology",
+      "persistent_manifest_draft",
+      "hourly_monitoring_year_selector_2025_2029",
+      "strategy_parser_downloader_pipeline_status"
+    ]
+  },
+  "validation": {
+    "status": "rev133.10_focused_backend_and_frontend_source_contracts_pending_full_vite_build",
+    "requires_windows_acceptance_test": true,
+    "requires_postgresql_live_readonly_test": true,
+    "requires_full_frontend_build": true,
+    "requires_yearly_monitoring_validation": true
+  }
+}

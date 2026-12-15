@@ -1,0 +1,8 @@
+/* Automatic visual monitoring panel */
+.analysis-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.analysis-preview-grid figure{margin:0;min-width:0}
+.analysis-preview-grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b1220;border-radius:10px}
+.analysis-queue-table tr[aria-selected="true"]{outline:1px solid var(--accent,#38bdf8)}
+@media(max-width:760px){.page-wide .grid-2{grid-template-columns:minmax(0,1fr)!important}.page-wide .table-wrap{max-width:100%;overflow-x:auto}.page-wide .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.monitoring-manual-tools{margin-top:10px;border:1px solid var(--border,rgba(148,163,184,.24));border-radius:10px;padding:12px}
+.monitoring-manual-tools>summary{cursor:pointer;font-weight:650;list-style-position:inside}

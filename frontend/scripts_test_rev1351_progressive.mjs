@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {slipSource,replaceClipMedia} from './src/compiler/lib/model.js';
+const p={tracks:[{id:'V1',kind:'video'}],media:[{id:'a',kind:'video',duration:20},{id:'b',kind:'video',duration:25},{id:'short',kind:'video',duration:2}],clips:[{id:'c',track:'V1',media_id:'a',start:5,in:2,duration:5,keyframes:{x:[{time:0,value:.5}]}}],settings:{}};
+const q=slipSource(p,'c',18).project;assert.equal(q.clips[0].in,15);assert.equal(q.clips[0].duration,5);assert.equal(q.clips[0].start,5);assert.equal(q.clips[0].keyframes,p.clips[0].keyframes);
+assert.ok(slipSource({...p,tracks:[{id:'V1',kind:'video',locked:true}]},'c',1).error);assert.equal(p.clips[0].in,2);
+assert.equal(replaceClipMedia(p,'c','b').project.clips[0].media_id,'b');assert.ok(replaceClipMedia(p,'c','short').error);assert.ok(replaceClipMedia({...p,settings:{daily_snapshot:{slots:[]}}},'c','b').error);
+const monitored={...p,settings:{daily_snapshot:{slots:[{hour:8,source_offset:2,quality:.8}]}},clips:[{...p.clips[0],slot_hour:8}]};assert.equal(slipSource(monitored,'c',3).project.settings.daily_snapshot.slots[0].source_offset,3);
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+for(const needle of ['progressive:progressive&&!strict','Otomasi progresif','schedule.minimum_clips','master_clips'])assert.ok(read('./src/shared/DailyMonitoring.jsx').includes(needle),needle);
+for(const needle of ['Heartbeat dan urutan PC cadangan','Transfer proyek Compiler terverifikasi','/transfers/'])assert.ok(read('./src/trimmer/pages/MultiPcOperations.jsx').includes(needle),needle);
+console.log('PASS progressive source controls, ordered heartbeat/verified transfer UI, slip and replace-media editing guards');

@@ -1,0 +1,4471 @@
+{
+  "schema": "uaip-traceability-v1",
+  "note": "Static source inventory; runtime availability and dynamic routes not proven.",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/adobe/health",
+      "file": "backend/app/api/routes_adobe.py",
+      "line": 54,
+      "handler": "adobe_health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/adobe/heartbeat",
+      "file": "backend/app/api/routes_adobe.py",
+      "line": 70,
+      "handler": "plugin_heartbeat"
+    },
+    {
+      "method": "GET",
+      "path": "/api/adobe/jobs/{job_id}",
+      "file": "backend/app/api/routes_adobe.py",
+      "line": 132,
+      "handler": "get_job_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/adobe/jobs/{job_id}/status",
+      "file": "backend/app/api/routes_adobe.py",
+      "line": 99,
+      "handler": "update_job_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/adobe/next",
+      "file": "backend/app/api/routes_adobe.py",
+      "line": 78,
+      "handler": "next_job"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/connectors",
+      "file": "backend/app/api/routes_ai_connectors.py",
+      "line": 24,
+      "handler": "status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ai/connectors/models",
+      "file": "backend/app/api/routes_ai_connectors.py",
+      "line": 46,
+      "handler": "list_local_vision_models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/connectors/repair",
+      "file": "backend/app/api/routes_ai_connectors.py",
+      "line": 38,
+      "handler": "repair_connector"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/ai/connectors/settings",
+      "file": "backend/app/api/routes_ai_connectors.py",
+      "line": 29,
+      "handler": "update_settings"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/connectors/test",
+      "file": "backend/app/api/routes_ai_connectors.py",
+      "line": 54,
+      "handler": "test_connector"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/health",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 25,
+      "handler": "get_health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/previews/{filename}",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 58,
+      "handler": "get_preview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/queue",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 42,
+      "handler": "get_queue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/analysis/reports/{key}",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 52,
+      "handler": "get_report"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis/scan",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 46,
+      "handler": "scan_library"
+    },
+    {
+      "method": "POST",
+      "path": "/api/analysis/worker/start",
+      "file": "backend/app/api/routes_ai_analysis.py",
+      "line": 38,
+      "handler": "start_analysis_worker"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 28,
+      "handler": "list_batches"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 22,
+      "handler": "create_batch"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/batches/{batch_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 56,
+      "handler": "delete_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 46,
+      "handler": "get_batch"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/batches/{batch_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 51,
+      "handler": "update_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/cancel",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 108,
+      "handler": "cancel_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/export-all",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 169,
+      "handler": "export_all"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}/final-videos",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 183,
+      "handler": "batch_finals"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/final-videos",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 153,
+      "handler": "build_finals"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}/items",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 118,
+      "handler": "batch_items"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/mark-reviewed",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 113,
+      "handler": "mark_reviewed"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/pause",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 98,
+      "handler": "pause_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}/report",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 123,
+      "handler": "batch_report"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/resume",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 103,
+      "handler": "resume_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/start",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 93,
+      "handler": "start_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/verify-all",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 292,
+      "handler": "verify_all_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/videos",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 128,
+      "handler": "upload_videos"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/videos/paths",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 136,
+      "handler": "add_paths"
+    },
+    {
+      "method": "POST",
+      "path": "/api/batches/{batch_id}/videos/reorder",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 148,
+      "handler": "reorder_videos"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/batches/{batch_id}/videos/{video_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 142,
+      "handler": "remove_video"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}/zip",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 68,
+      "handler": "batch_zip"
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches/{batch_id}/zip/summary",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 62,
+      "handler": "batch_zip_summary"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/candidates/{candidate_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 279,
+      "handler": "delete_candidate"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/candidates/{candidate_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 251,
+      "handler": "update_candidate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/candidates/{candidate_id}/approve",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 256,
+      "handler": "approve_candidate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/candidates/{candidate_id}/reject",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 268,
+      "handler": "reject_candidate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/candidates/{candidate_id}/reset",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 274,
+      "handler": "reset_candidate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/candidates/{candidate_id}/restore",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 262,
+      "handler": "restore_candidate"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/assets",
+      "file": "backend/app/compiler/router.py",
+      "line": 273,
+      "handler": "assets_list"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/assets/save",
+      "file": "backend/app/compiler/router.py",
+      "line": 295,
+      "handler": "asset_save"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/assets/{asset_id}/file",
+      "file": "backend/app/compiler/router.py",
+      "line": 281,
+      "handler": "asset_file"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/assets/{asset_id}/import",
+      "file": "backend/app/compiler/router.py",
+      "line": 289,
+      "handler": "asset_import"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/cluster/digest",
+      "file": "backend/app/compiler/router.py",
+      "line": 690,
+      "handler": "compiler_cluster_digest"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/layouts",
+      "file": "backend/app/compiler/router.py",
+      "line": 345,
+      "handler": "layout_templates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/layouts/custom",
+      "file": "backend/app/compiler/router.py",
+      "line": 362,
+      "handler": "capture_layout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/layouts/custom/{ident}",
+      "file": "backend/app/compiler/router.py",
+      "line": 351,
+      "handler": "export_scene"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/layouts/import",
+      "file": "backend/app/compiler/router.py",
+      "line": 357,
+      "handler": "import_scene"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/media",
+      "file": "backend/app/compiler/router.py",
+      "line": 109,
+      "handler": "media_list"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/check",
+      "file": "backend/app/compiler/router.py",
+      "line": 224,
+      "handler": "media_check"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/find",
+      "file": "backend/app/compiler/router.py",
+      "line": 238,
+      "handler": "media_find"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/register",
+      "file": "backend/app/compiler/router.py",
+      "line": 137,
+      "handler": "media_register"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/relink",
+      "file": "backend/app/compiler/router.py",
+      "line": 230,
+      "handler": "media_relink"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/status",
+      "file": "backend/app/compiler/router.py",
+      "line": 143,
+      "handler": "media_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/media/upload",
+      "file": "backend/app/compiler/router.py",
+      "line": 114,
+      "handler": "media_upload"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/compiler/media/{mid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 185,
+      "handler": "media_forget"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/media/{mid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 149,
+      "handler": "media_get"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/media/{mid}/file",
+      "file": "backend/app/compiler/router.py",
+      "line": 157,
+      "handler": "media_file"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/media/{mid}/thumb",
+      "file": "backend/app/compiler/router.py",
+      "line": 169,
+      "handler": "media_thumb"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/media/{mid}/wave",
+      "file": "backend/app/compiler/router.py",
+      "line": 177,
+      "handler": "media_wave"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/open-location",
+      "file": "backend/app/compiler/router.py",
+      "line": 262,
+      "handler": "open_location"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/pick-file",
+      "file": "backend/app/compiler/router.py",
+      "line": 246,
+      "handler": "pick_file"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/pick-folder",
+      "file": "backend/app/compiler/router.py",
+      "line": 254,
+      "handler": "pick_folder"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/projects",
+      "file": "backend/app/compiler/router.py",
+      "line": 421,
+      "handler": "projects"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects",
+      "file": "backend/app/compiler/router.py",
+      "line": 434,
+      "handler": "project_new"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/import",
+      "file": "backend/app/compiler/router.py",
+      "line": 439,
+      "handler": "project_import"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/compiler/projects/{pid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 484,
+      "handler": "project_delete"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/projects/{pid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 447,
+      "handler": "project_get"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/compiler/projects/{pid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 455,
+      "handler": "project_save"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/adjustment-layers",
+      "file": "backend/app/compiler/router.py",
+      "line": 656,
+      "handler": "project_adjustment"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/compiler/projects/{pid}/adjustment-layers/{adjustment_id}",
+      "file": "backend/app/compiler/router.py",
+      "line": 676,
+      "handler": "project_adjustment_delete"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/apply-layout",
+      "file": "backend/app/compiler/router.py",
+      "line": 368,
+      "handler": "project_apply_layout"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/duplicate",
+      "file": "backend/app/compiler/router.py",
+      "line": 476,
+      "handler": "project_duplicate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/estimate",
+      "file": "backend/app/compiler/router.py",
+      "line": 703,
+      "handler": "project_estimate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/nest",
+      "file": "backend/app/compiler/router.py",
+      "line": 604,
+      "handler": "project_nest"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/compiler/projects/{pid}/nest/{nested_id}",
+      "file": "backend/app/compiler/router.py",
+      "line": 641,
+      "handler": "project_unnest"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/rename",
+      "file": "backend/app/compiler/router.py",
+      "line": 468,
+      "handler": "project_rename"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/projects/{pid}/render",
+      "file": "backend/app/compiler/router.py",
+      "line": 712,
+      "handler": "project_render"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/projects/{pid}/renders",
+      "file": "backend/app/compiler/router.py",
+      "line": 720,
+      "handler": "project_renders"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/renders/{jid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 725,
+      "handler": "render_get"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/renders/{jid}/cancel",
+      "file": "backend/app/compiler/router.py",
+      "line": 733,
+      "handler": "render_cancel"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/renders/{jid}/download",
+      "file": "backend/app/compiler/router.py",
+      "line": 741,
+      "handler": "render_download"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/renders/{jid}/stream",
+      "file": "backend/app/compiler/router.py",
+      "line": 750,
+      "handler": "render_stream"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/system",
+      "file": "backend/app/compiler/router.py",
+      "line": 101,
+      "handler": "system"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/compiler/workspace/revision-requests/{request_id}",
+      "file": "backend/app/compiler/router.py",
+      "line": 588,
+      "handler": "workspace_revision_update"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/workspace/templates",
+      "file": "backend/app/compiler/router.py",
+      "line": 504,
+      "handler": "workspace_templates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/templates",
+      "file": "backend/app/compiler/router.py",
+      "line": 518,
+      "handler": "workspace_template_capture"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/templates/{template_id}/rollout",
+      "file": "backend/app/compiler/router.py",
+      "line": 534,
+      "handler": "workspace_template_rollout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/compiler/workspace/{pid}",
+      "file": "backend/app/compiler/router.py",
+      "line": 508,
+      "handler": "workspace_get"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/{pid}/alternates",
+      "file": "backend/app/compiler/router.py",
+      "line": 572,
+      "handler": "workspace_alternate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/{pid}/protect",
+      "file": "backend/app/compiler/router.py",
+      "line": 593,
+      "handler": "workspace_protect"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/{pid}/revision-requests",
+      "file": "backend/app/compiler/router.py",
+      "line": 582,
+      "handler": "workspace_revision_add"
+    },
+    {
+      "method": "POST",
+      "path": "/api/compiler/workspace/{pid}/unprotect",
+      "file": "backend/app/compiler/router.py",
+      "line": 598,
+      "handler": "workspace_unprotect"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "file": "backend/app/api/routes_core.py",
+      "line": 108,
+      "handler": "dashboard"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dataset/export",
+      "file": "backend/app/api/routes_core.py",
+      "line": 467,
+      "handler": "export_dataset"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/batches",
+      "file": "backend/app/downloader/router.py",
+      "line": 316,
+      "handler": "list_batches"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/batches",
+      "file": "backend/app/downloader/router.py",
+      "line": 296,
+      "handler": "create_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/batches/{batch_id}",
+      "file": "backend/app/downloader/router.py",
+      "line": 457,
+      "handler": "get_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/batches/{batch_id}/cancel",
+      "file": "backend/app/downloader/router.py",
+      "line": 464,
+      "handler": "cancel_batch"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/batches/{batch_id}/jobs/{job_id}/cancel",
+      "file": "backend/app/downloader/router.py",
+      "line": 479,
+      "handler": "cancel_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/batches/{batch_id}/jobs/{job_id}/retry",
+      "file": "backend/app/downloader/router.py",
+      "line": 486,
+      "handler": "retry_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/batches/{batch_id}/retry",
+      "file": "backend/app/downloader/router.py",
+      "line": 471,
+      "handler": "retry_batch"
+    },
+    {
+      "method": "WEBSOCKET",
+      "path": "/api/downloader/batches/{batch_id}/ws",
+      "file": "backend/app/downloader/router.py",
+      "line": 494,
+      "handler": "batch_ws"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/downloader/files",
+      "file": "backend/app/downloader/router.py",
+      "line": 376,
+      "handler": "permanently_delete_downloaded_files"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/files",
+      "file": "backend/app/downloader/router.py",
+      "line": 320,
+      "handler": "list_downloaded_files"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/health",
+      "file": "backend/app/downloader/router.py",
+      "line": 219,
+      "handler": "health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/local/folders",
+      "file": "backend/app/downloader/router.py",
+      "line": 256,
+      "handler": "local_folders"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/local/folders",
+      "file": "backend/app/downloader/router.py",
+      "line": 263,
+      "handler": "local_create_folder"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/local/open",
+      "file": "backend/app/downloader/router.py",
+      "line": 287,
+      "handler": "local_open"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/local/pick",
+      "file": "backend/app/downloader/router.py",
+      "line": 278,
+      "handler": "local_pick"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/local/roots",
+      "file": "backend/app/downloader/router.py",
+      "line": 251,
+      "handler": "local_roots"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/local/validate",
+      "file": "backend/app/downloader/router.py",
+      "line": 270,
+      "handler": "local_validate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/naming/preview",
+      "file": "backend/app/downloader/router.py",
+      "line": 238,
+      "handler": "naming_preview"
+    },
+    {
+      "method": "POST",
+      "path": "/api/downloader/parse",
+      "file": "backend/app/downloader/router.py",
+      "line": 234,
+      "handler": "parse"
+    },
+    {
+      "method": "GET",
+      "path": "/api/downloader/validate-url",
+      "file": "backend/app/downloader/router.py",
+      "line": 245,
+      "handler": "validate_url"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/plans",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 127,
+      "handler": "plans"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/plans",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 132,
+      "handler": "create_plan"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/plans/{plan_id}",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 137,
+      "handler": "plan"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/plans/{plan_id}/compiler-project",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 156,
+      "handler": "compiler_project"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/plans/{plan_id}/download",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 142,
+      "handler": "automatic_render_download"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/plans/{plan_id}/otio",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 161,
+      "handler": "export_otio"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/plans/{plan_id}/quality-check",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 167,
+      "handler": "quality_check"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/plans/{plan_id}/selection",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 151,
+      "handler": "plan_selection"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/presets",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 67,
+      "handler": "presets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/templates",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 112,
+      "handler": "templates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/templates/{kind}",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 117,
+      "handler": "save_template"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/editorial/templates/{kind}/{template_id}",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 122,
+      "handler": "remove_template"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/videos",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 72,
+      "handler": "videos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/videos/{video_id}/auto-status",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 82,
+      "handler": "automatic_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/videos/{video_id}/evidence",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 77,
+      "handler": "evidence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/videos/{video_id}/retry-selection",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 87,
+      "handler": "retry_automatic_selection"
+    },
+    {
+      "method": "POST",
+      "path": "/api/editorial/videos/{video_id}/trimmer-export",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 93,
+      "handler": "direct_trimmer_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/editorial/videos/{video_id}/trimmer-export-status",
+      "file": "backend/app/api/routes_editorial.py",
+      "line": 103,
+      "handler": "direct_trimmer_export_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/enhancement/previews/{preview_id}/{kind}",
+      "file": "backend/app/api/routes_enhancement.py",
+      "line": 30,
+      "handler": "stream_preview"
+    },
+    {
+      "method": "POST",
+      "path": "/api/enhancement/videos/{video_id}/preview",
+      "file": "backend/app/api/routes_enhancement.py",
+      "line": 20,
+      "handler": "create_preview"
+    },
+    {
+      "method": "POST",
+      "path": "/api/enhancement/videos/{video_id}/selection",
+      "file": "backend/app/api/routes_enhancement.py",
+      "line": 39,
+      "handler": "select_preview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exports",
+      "file": "backend/app/api/routes_final.py",
+      "line": 128,
+      "handler": "list_exports"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exports/{export_id}",
+      "file": "backend/app/api/routes_final.py",
+      "line": 137,
+      "handler": "get_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exports/{export_id}/download",
+      "file": "backend/app/api/routes_final.py",
+      "line": 146,
+      "handler": "download_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exports/{export_id}/stream",
+      "file": "backend/app/api/routes_final.py",
+      "line": 162,
+      "handler": "stream_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/final-videos",
+      "file": "backend/app/api/routes_final.py",
+      "line": 27,
+      "handler": "list_finals"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos",
+      "file": "backend/app/api/routes_final.py",
+      "line": 19,
+      "handler": "create_final"
+    },
+    {
+      "method": "GET",
+      "path": "/api/final-videos/{final_video_id}",
+      "file": "backend/app/api/routes_final.py",
+      "line": 32,
+      "handler": "get_final"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/final-videos/{final_video_id}",
+      "file": "backend/app/api/routes_final.py",
+      "line": 37,
+      "handler": "update_final"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/allocations",
+      "file": "backend/app/api/routes_final.py",
+      "line": 91,
+      "handler": "allocations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/export",
+      "file": "backend/app/api/routes_final.py",
+      "line": 96,
+      "handler": "export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/final-videos/{final_video_id}/export-info",
+      "file": "backend/app/api/routes_final.py",
+      "line": 105,
+      "handler": "export_info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/final-videos/{final_video_id}/metadata",
+      "file": "backend/app/api/routes_final.py",
+      "line": 42,
+      "handler": "final_metadata"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/preview",
+      "file": "backend/app/api/routes_final.py",
+      "line": 113,
+      "handler": "preview"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/reorder",
+      "file": "backend/app/api/routes_final.py",
+      "line": 86,
+      "handler": "reorder"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/segments",
+      "file": "backend/app/api/routes_final.py",
+      "line": 56,
+      "handler": "add_segment"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}",
+      "file": "backend/app/api/routes_final.py",
+      "line": 68,
+      "handler": "delete_segment"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}",
+      "file": "backend/app/api/routes_final.py",
+      "line": 62,
+      "handler": "update_segment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}/replace",
+      "file": "backend/app/api/routes_final.py",
+      "line": 80,
+      "handler": "replace_segment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}/reset",
+      "file": "backend/app/api/routes_final.py",
+      "line": 74,
+      "handler": "reset_segment"
+    },
+    {
+      "method": "POST",
+      "path": "/api/final-videos/{final_video_id}/select-segments",
+      "file": "backend/app/api/routes_final.py",
+      "line": 51,
+      "handler": "select_segments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/hardware",
+      "file": "backend/app/api/routes_core.py",
+      "line": 129,
+      "handler": "hardware"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "file": "backend/app/api/routes_core.py",
+      "line": 30,
+      "handler": "health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/batch-from-download",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 59,
+      "handler": "batch_from_download"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/batches/{batch_id}/import",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 52,
+      "handler": "import_into_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/downloads",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 18,
+      "handler": "downloads"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/downloads/{dl_batch_id}",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 31,
+      "handler": "download_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/folder",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 36,
+      "handler": "folder"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/library",
+      "file": "backend/app/api/routes_integration.py",
+      "line": 24,
+      "handler": "media_library"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/ai-runtime",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 106,
+      "handler": "get_ai_runtime_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/ai-runtime/prepare",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 117,
+      "handler": "prepare_ai_runtime"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/ai-runtime/prepare-yolox-evaluation",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 123,
+      "handler": "prepare_yolox_evaluation_runtime"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/calibrations",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 232,
+      "handler": "list_calibrations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/calibrations",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 237,
+      "handler": "save_calibration"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/intelligence/calibrations/{node_key}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 256,
+      "handler": "delete_calibration"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/calibrations/{node_key}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 245,
+      "handler": "get_calibration"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/fingerprint-scan",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 704,
+      "handler": "scan_visual_duplicates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/duplicates/preanalysis-review",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 639,
+      "handler": "get_preanalysis_duplicate_reviews"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/preanalysis-review/{review_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 645,
+      "handler": "decide_preanalysis_duplicate_review"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/duplicates/queue",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 656,
+      "handler": "get_duplicate_queue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/queue",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 662,
+      "handler": "enqueue_duplicate_library"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/duplicates/reports",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 669,
+      "handler": "list_duplicate_reports"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/duplicates/reports/{video_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 675,
+      "handler": "get_duplicate_report"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/retry-failed",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 697,
+      "handler": "retry_failed_duplicate_scans"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/retry/{video_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 687,
+      "handler": "retry_duplicate_video"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/duplicates/strategy-review",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 618,
+      "handler": "get_strategy_duplicate_reviews"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/duplicates/strategy-review/{review_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 624,
+      "handler": "decide_strategy_duplicate_review"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/health",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 93,
+      "handler": "get_intelligence_health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/metadata/compare",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 184,
+      "handler": "compare_metadata"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/metadata/normalize",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 176,
+      "handler": "normalize_metadata"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/metadata/queue",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 588,
+      "handler": "get_monitoring_metadata_queue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/metadata/queue",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 594,
+      "handler": "enqueue_monitoring_metadata_library"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/metadata/retry-failed",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 611,
+      "handler": "retry_failed_monitoring_metadata"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/metadata/retry/{video_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 601,
+      "handler": "retry_monitoring_metadata_video"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/road-references",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 196,
+      "handler": "list_road_references"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/road-references",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 202,
+      "handler": "create_road_reference"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/intelligence/road-references/{node_key}/{scene_key}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 223,
+      "handler": "delete_road_reference"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/road-references/{node_key}/{scene_key}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 211,
+      "handler": "get_road_reference"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/traffic/analyze",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 434,
+      "handler": "submit_traffic_analysis"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/autonomous/{job_id}/{kind}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 482,
+      "handler": "autonomous_transport_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/jobs/{job_id}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 558,
+      "handler": "get_traffic_job"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/jobs/{job_id}/export.xlsx",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 734,
+      "handler": "export_traffic_report"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intelligence/traffic/jobs/{job_id}/feedback",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 718,
+      "handler": "save_traffic_feedback"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/jobs/{job_id}/report",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 550,
+      "handler": "get_traffic_job_report"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/jobs/{job_id}/snapshots/{filename}",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 580,
+      "handler": "get_traffic_snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/jobs/{job_id}/status",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 542,
+      "handler": "get_traffic_job_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/reports",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 495,
+      "handler": "list_traffic_reports"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/sessions",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 500,
+      "handler": "list_traffic_sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/sessions/{job_id}/events",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 528,
+      "handler": "get_traffic_events"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/traffic/sessions/{job_id}/windows",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 522,
+      "handler": "get_traffic_windows"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/transport/architecture",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 189,
+      "handler": "get_transport_architecture"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/videos",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 267,
+      "handler": "list_intelligence_videos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intelligence/videos/{video_id}/frame",
+      "file": "backend/app/api/routes_intelligence.py",
+      "line": 395,
+      "handler": "get_intelligence_video_frame"
+    },
+    {
+      "method": "GET",
+      "path": "/api/live",
+      "file": "backend/app/main.py",
+      "line": 567,
+      "handler": "liveness"
+    },
+    {
+      "method": "POST",
+      "path": "/api/location-groups",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 310,
+      "handler": "create_group"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/location-groups/{group_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 341,
+      "handler": "delete_group"
+    },
+    {
+      "method": "GET",
+      "path": "/api/location-groups/{group_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 316,
+      "handler": "get_group"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/location-groups/{group_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 321,
+      "handler": "update_group"
+    },
+    {
+      "method": "GET",
+      "path": "/api/meta",
+      "file": "backend/app/api/routes_core.py",
+      "line": 57,
+      "handler": "meta"
+    },
+    {
+      "method": "GET",
+      "path": "/api/models",
+      "file": "backend/app/api/routes_core.py",
+      "line": 182,
+      "handler": "models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models",
+      "file": "backend/app/api/routes_core.py",
+      "line": 438,
+      "handler": "add_model"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models/detector/retry",
+      "file": "backend/app/api/routes_core.py",
+      "line": 280,
+      "handler": "retry_detector_models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models/install-default",
+      "file": "backend/app/api/routes_core.py",
+      "line": 360,
+      "handler": "install_default_onnx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models/pretrained/retry-install",
+      "file": "backend/app/api/routes_core.py",
+      "line": 269,
+      "handler": "retry_pretrained_install"
+    },
+    {
+      "method": "GET",
+      "path": "/api/models/temporal-video",
+      "file": "backend/app/api/routes_core.py",
+      "line": 291,
+      "handler": "temporal_video_models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models/temporal-video/retry",
+      "file": "backend/app/api/routes_core.py",
+      "line": 299,
+      "handler": "retry_temporal_video_models"
+    },
+    {
+      "method": "POST",
+      "path": "/api/models/upload",
+      "file": "backend/app/api/routes_core.py",
+      "line": 306,
+      "handler": "upload_onnx_model"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/models/{model_id}",
+      "file": "backend/app/api/routes_core.py",
+      "line": 451,
+      "handler": "update_model"
+    },
+    {
+      "method": "POST",
+      "path": "/api/open-folder",
+      "file": "backend/app/api/routes_core.py",
+      "line": 482,
+      "handler": "open_folder"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "file": "backend/app/api/routes_core.py",
+      "line": 91,
+      "handler": "list_projects"
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "file": "backend/app/api/routes_core.py",
+      "line": 86,
+      "handler": "create_project"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/{project_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 75,
+      "handler": "delete_project"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}",
+      "file": "backend/app/api/routes_core.py",
+      "line": 96,
+      "handler": "get_project"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/projects/{project_id}",
+      "file": "backend/app/api/routes_core.py",
+      "line": 103,
+      "handler": "update_project"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/zip",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 86,
+      "handler": "project_zip"
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/{project_id}/zip/summary",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 81,
+      "handler": "project_zip_summary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "file": "backend/app/api/routes_core.py",
+      "line": 136,
+      "handler": "get_settings"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/settings",
+      "file": "backend/app/api/routes_core.py",
+      "line": 145,
+      "handler": "update_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 1381,
+      "handler": "get_sources"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/cloud/import",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7393,
+      "handler": "start_cloud_source_import"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/cloud/jobs",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7445,
+      "handler": "list_cloud_source_jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/cloud/jobs/{job_id}",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7459,
+      "handler": "get_cloud_source_job"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/folder",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7172,
+      "handler": "save_folder"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/institution",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7059,
+      "handler": "save_institution"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sources/institution/pending",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7161,
+      "handler": "clear_institution_pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/institution/pending",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7156,
+      "handler": "institution_pending"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/institution/poll",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7125,
+      "handler": "poll_institution"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/institution/test",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7119,
+      "handler": "test_institution"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/monitor/status",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 7167,
+      "handler": "monitor_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/alerts",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 3887,
+      "handler": "get_youtube_alerts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/alerts/{alert_id}/ack",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 3893,
+      "handler": "acknowledge_youtube_alert"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/channels",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6771,
+      "handler": "add_channel"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sources/youtube/channels/{channel_id}",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6794,
+      "handler": "remove_channel"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/decisions",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 4066,
+      "handler": "list_youtube_video_decisions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/discover",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 1494,
+      "handler": "discover_youtube"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/health",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 3853,
+      "handler": "youtube_connector_health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/inspect",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6903,
+      "handler": "inspect_video"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/youtube/key",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6747,
+      "handler": "set_youtube_key"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/manager/export",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6804,
+      "handler": "export_youtube_source_manager"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/youtube/node-keywords",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 1399,
+      "handler": "save_youtube_node_keywords"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/refresh",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6918,
+      "handler": "refresh_channels"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/report-intake",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 4555,
+      "handler": "register_youtube_sources_from_report"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/report-video-jobs",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 4735,
+      "handler": "list_youtube_report_video_jobs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/report-video-jobs/{job_id}/authorize",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6682,
+      "handler": "authorize_one_shot_download"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/resolve-channel",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 1485,
+      "handler": "resolve_youtube_channel"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/youtube/settings",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6762,
+      "handler": "save_youtube_settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/sources",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 4078,
+      "handler": "list_youtube_sources"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 4819,
+      "handler": "save_youtube_source"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/import-list",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5006,
+      "handler": "import_youtube_source_list"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/run-due",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6704,
+      "handler": "run_due_youtube_sources"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sources/youtube/sources/{source_id}",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5391,
+      "handler": "delete_youtube_source"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/{source_id}/authorize-download",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5281,
+      "handler": "authorize_youtube_source_download"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sources/youtube/sources/{source_id}/enabled",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5325,
+      "handler": "set_youtube_source_enabled"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/{source_id}/identify",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5259,
+      "handler": "identify_youtube_source"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/{source_id}/retry",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 5345,
+      "handler": "retry_youtube_source"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/sources/{source_id}/run",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6699,
+      "handler": "run_youtube_source"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/summary",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 3814,
+      "handler": "youtube_inventory_summary"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sources/youtube/test-key",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6753,
+      "handler": "test_youtube_key"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sources/youtube/videos",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6894,
+      "handler": "clear_youtube_metadata"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/youtube/videos/export",
+      "file": "backend/app/api/routes_sources.py",
+      "line": 6844,
+      "handler": "export_youtube_inventory"
+    },
+    {
+      "method": "POST",
+      "path": "/api/storage/cleanup",
+      "file": "backend/app/api/routes_storage.py",
+      "line": 104,
+      "handler": "cleanup"
+    },
+    {
+      "method": "GET",
+      "path": "/api/storage/cleanup-preview",
+      "file": "backend/app/api/routes_storage.py",
+      "line": 79,
+      "handler": "cleanup_preview"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/batches/{batch_id}/retry-failed",
+      "file": "backend/app/api/routes_system.py",
+      "line": 205,
+      "handler": "retry_failed_batch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/diagnostics",
+      "file": "backend/app/api/routes_system.py",
+      "line": 26,
+      "handler": "diagnostics"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/exports/{export_id}/retry",
+      "file": "backend/app/api/routes_system.py",
+      "line": 215,
+      "handler": "retry_export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/frontend-status",
+      "file": "backend/app/main.py",
+      "line": 732,
+      "handler": "frontend_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/jobs",
+      "file": "backend/app/api/routes_system.py",
+      "line": 145,
+      "handler": "jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/operations-health",
+      "file": "backend/app/api/routes_system.py",
+      "line": 228,
+      "handler": "operations_health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/process-control",
+      "file": "backend/app/api/routes_system.py",
+      "line": 471,
+      "handler": "process_control_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/process-control/{action}",
+      "file": "backend/app/api/routes_system.py",
+      "line": 532,
+      "handler": "process_control_action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/runtime-capabilities",
+      "file": "backend/app/api/routes_system.py",
+      "line": 135,
+      "handler": "runtime_capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/storage-integrity",
+      "file": "backend/app/api/routes_system.py",
+      "line": 464,
+      "handler": "storage_integrity_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/templates",
+      "file": "backend/app/api/routes_core.py",
+      "line": 72,
+      "handler": "templates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/templates/{code}",
+      "file": "backend/app/api/routes_core.py",
+      "line": 77,
+      "handler": "template"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training",
+      "file": "backend/app/api/routes_training.py",
+      "line": 198,
+      "handler": "training_summary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/annotation-workspace",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2193,
+      "handler": "annotation_workspace"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/annotations",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2305,
+      "handler": "list_annotations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/annotations",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2313,
+      "handler": "save_annotation"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/annotations/auto-label",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2236,
+      "handler": "auto_label_frame"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/datasets/versions",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2354,
+      "handler": "list_dataset_versions"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/datasets/versions",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2780,
+      "handler": "create_dataset_version"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/datasets/versions/{version_id}/activate",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2822,
+      "handler": "activate_dataset_version"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/datasets/versions/{version_id}/export",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2840,
+      "handler": "export_dataset_version"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/datasets/versions/{version_id}/train-rtdetrv4",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3034,
+      "handler": "start_rtdetrv4_training"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/datasets/versions/{version_id}/train-yolox",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3272,
+      "handler": "start_yolox_training"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/evaluation/runs",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2524,
+      "handler": "list_drone_evaluation_runs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/evaluation/runs",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2492,
+      "handler": "start_drone_evaluation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/evaluation/runs/{run_id}",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2538,
+      "handler": "get_drone_evaluation_run"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/evaluation/runs/{run_id}/set-baseline",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2547,
+      "handler": "set_drone_evaluation_baseline"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/examples",
+      "file": "backend/app/api/routes_training.py",
+      "line": 215,
+      "handler": "upload_example"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/examples/from-platform",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1979,
+      "handler": "register_platform_output_reference"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/training/examples/{example_id}",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2037,
+      "handler": "delete_example"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/export",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3412,
+      "handler": "export_reference_dataset"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/external-datasets/{dataset_id}/{version}/train-rtdetrv4",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3139,
+      "handler": "start_external_dataset_rtdetrv4_training"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/pipeline/status",
+      "file": "backend/app/api/routes_training.py",
+      "line": 921,
+      "handler": "training_pipeline_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/reference-imports",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1077,
+      "handler": "list_reference_imports"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/reference-imports",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1086,
+      "handler": "create_reference_import"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/reference-imports/{job_id}/frames/{video_id}/{filename}",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1190,
+      "handler": "get_reference_import_frame"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/reference-imports/{job_id}/items",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1170,
+      "handler": "list_reference_import_items"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/reference-imports/{job_id}/items/{video_id}/review",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1205,
+      "handler": "review_reference_import_item"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/reference-imports/{job_id}/items/{video_id}/shot-quality-label",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1258,
+      "handler": "label_reference_for_shot_quality"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/reference-imports/{job_id}/retry",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1146,
+      "handler": "retry_reference_import"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/reindex",
+      "file": "backend/app/api/routes_training.py",
+      "line": 2062,
+      "handler": "reindex_missing_features"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/rtdetrv4/training/status",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3013,
+      "handler": "rtdetrv4_training_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/shot-quality",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1425,
+      "handler": "shot_quality_summary"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/shot-quality/examples",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1462,
+      "handler": "upload_shot_quality_example"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/shot-quality/train",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1957,
+      "handler": "start_shot_quality_training"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/shot-quality/training/status",
+      "file": "backend/app/api/routes_training.py",
+      "line": 1907,
+      "handler": "shot_quality_training_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/training/yolox/jobs/{job_id}/promote",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3356,
+      "handler": "promote_yolox_model"
+    },
+    {
+      "method": "GET",
+      "path": "/api/training/yolox/training/status",
+      "file": "backend/app/api/routes_training.py",
+      "line": 3244,
+      "handler": "yolox_training_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trimmer/queue-live",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 40,
+      "handler": "trimmer_queue_live"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trimmer/queue-status",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 34,
+      "handler": "trimmer_queue_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/artifacts",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 246,
+      "handler": "list_artifacts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/artifacts/dependencies",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 270,
+      "handler": "add_artifact_dependency"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/artifacts/register",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 251,
+      "handler": "register_artifact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/artifacts/{artifact_id}/dependencies",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 280,
+      "handler": "get_artifact_dependencies"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/bootstrap/ollama",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 210,
+      "handler": "launch_ollama_bootstrap"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/bootstrap/status",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 181,
+      "handler": "bootstrap_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 51,
+      "handler": "status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/catalog",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 156,
+      "handler": "dataset_download_catalog"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/catalog/{dataset_id}/download",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 174,
+      "handler": "dataset_download_start"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/datasets/{dataset_id}/{version}",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 99,
+      "handler": "dataset_detail"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/datasets/{dataset_id}/{version}/extract",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 117,
+      "handler": "dataset_extract"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/datasets/{dataset_id}/{version}/license",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 130,
+      "handler": "dataset_license"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/datasets/{dataset_id}/{version}/prepare",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 143,
+      "handler": "dataset_prepare"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/datasets/{dataset_id}/{version}/verify",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 104,
+      "handler": "dataset_verify"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/download-jobs",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 161,
+      "handler": "dataset_download_jobs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/download-jobs/{job_id}",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 166,
+      "handler": "dataset_download_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/download-jobs/{job_id}/resume",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 185,
+      "handler": "dataset_download_resume"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/uploads",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 56,
+      "handler": "uploads"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/uploads/init",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 61,
+      "handler": "upload_init"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/dataset-manager/uploads/{upload_id}",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 67,
+      "handler": "upload_status"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/dataset-manager/uploads/{upload_id}/chunks/{index}",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 72,
+      "handler": "upload_chunk"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/dataset-manager/uploads/{upload_id}/complete",
+      "file": "backend/app/api/routes_dataset_manager.py",
+      "line": 91,
+      "handler": "upload_complete"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/datasets",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 234,
+      "handler": "list_datasets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/datasets",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 238,
+      "handler": "add_dataset"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/jobs",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 140,
+      "handler": "list_jobs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/jobs/artifact-integrity",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 156,
+      "handler": "create_artifact_audit_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/jobs/system-diagnostics",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 151,
+      "handler": "create_diagnostics_job"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/jobs/{job_id}",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 145,
+      "handler": "get_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/jobs/{job_id}/cancel",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 164,
+      "handler": "cancel_job"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/jobs/{job_id}/retry",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 170,
+      "handler": "retry_job"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/models",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 224,
+      "handler": "list_models"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/models/{model_id}/preflight",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 228,
+      "handler": "model_preflight"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 171,
+      "handler": "daily_monitoring"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/assets",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 372,
+      "handler": "daily_assets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/assets/{asset_id}",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 377,
+      "handler": "daily_asset"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/briefing-project",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 260,
+      "handler": "briefing_project"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/comparison-project",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 219,
+      "handler": "comparison_project"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/compiler-project",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 198,
+      "handler": "daily_compiler_project"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/official-statistics",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 284,
+      "handler": "daily_statistics"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/monitoring/daily/official-statistics",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 290,
+      "handler": "daily_statistics_save"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/output",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 296,
+      "handler": "daily_output"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/preview",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 274,
+      "handler": "daily_preview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/production-status",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 236,
+      "handler": "production_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/protect-master",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 327,
+      "handler": "protect_master"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/monitoring/daily/render",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 192,
+      "handler": "daily_render"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/schedule",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 343,
+      "handler": "daily_schedule"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/monitoring/daily/schedule",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 348,
+      "handler": "daily_schedule_save"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/source-options",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 228,
+      "handler": "source_options"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/template",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 304,
+      "handler": "daily_template"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/monitoring/daily/template",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 310,
+      "handler": "daily_template_save"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/templates",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 316,
+      "handler": "daily_templates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/daily/versions",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 321,
+      "handler": "daily_versions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/hourly",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 79,
+      "handler": "hourly_monitoring"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/hourly-ui",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 71,
+      "handler": "hourly_ui"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/hourly.csv",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 87,
+      "handler": "hourly_monitoring_csv"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/registry",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 66,
+      "handler": "monitoring_registry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/monitoring/telegram/status",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 107,
+      "handler": "telegram_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/catalog",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 79,
+      "handler": "catalog"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/configure",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 228,
+      "handler": "configure"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/coordinator",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 53,
+      "handler": "coordinator_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/coordinator/provision-shadow",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 58,
+      "handler": "coordinator_provision_shadow"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/import",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 238,
+      "handler": "ingest"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/maintenance-digest",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 290,
+      "handler": "maintenance_digest"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/manifest/assign",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 219,
+      "handler": "assign"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/manifest/draft",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 68,
+      "handler": "manifest_draft"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/manifest/draft",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 73,
+      "handler": "save_manifest_draft"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/manifest/new",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 211,
+      "handler": "new"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/manifest/progress-suggestion",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 244,
+      "handler": "progress_suggestion"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/nodes",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 85,
+      "handler": "node_registry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/nodes/add",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 111,
+      "handler": "node_add"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/nodes/alias",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 192,
+      "handler": "node_alias"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/nodes/critical",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 171,
+      "handler": "node_critical"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/nodes/import",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 203,
+      "handler": "node_registry_import"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/nodes/priority",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 121,
+      "handler": "node_priority"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/registry",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 285,
+      "handler": "registry_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/registry/claim-transfer",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 341,
+      "handler": "registry_claim_transfer"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/registry/register-transfer",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 331,
+      "handler": "registry_register_transfer"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/replication",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 351,
+      "handler": "replication_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/replication",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 356,
+      "handler": "replication_config"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/snapshot",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 233,
+      "handler": "snapshot"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/status",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 50,
+      "handler": "status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/summary",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 65,
+      "handler": "summary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/multipc/transfers",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 253,
+      "handler": "transfer_list"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/transfers/cleanup",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 277,
+      "handler": "transfer_cleanup"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/transfers/restore",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 268,
+      "handler": "transfer_restore"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/multipc/transfers/stage",
+      "file": "backend/app/api/routes_multipc.py",
+      "line": 259,
+      "handler": "transfer_stage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/ontology/transport",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 287,
+      "handler": "transport_ontology"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/doctor",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 354,
+      "handler": "doctor"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/hourly-production",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 33,
+      "handler": "hourly_production_status"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/operations/hourly-production",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 38,
+      "handler": "hourly_production_config"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/maintenance",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 62,
+      "handler": "maintenance"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/maintenance/cleanup",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 448,
+      "handler": "cleanup_scratch"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/maintenance/policy",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 392,
+      "handler": "maintenance_policy_get"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/operations/maintenance/policy",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 397,
+      "handler": "maintenance_policy_put"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/network",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 102,
+      "handler": "network_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/reporting/status",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 403,
+      "handler": "reporting_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/rolling-compilation",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 44,
+      "handler": "rolling_compilation_status"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/operations/rolling-compilation",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 49,
+      "handler": "rolling_compilation_config"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/rolling-compilation/run",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 55,
+      "handler": "rolling_compilation_run"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/status",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 11,
+      "handler": "operation_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/telegram",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 409,
+      "handler": "telegram_config_get"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/operations/telegram",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 415,
+      "handler": "telegram_config_put"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/telegram/diagnose",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 452,
+      "handler": "telegram_diagnose"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/telegram/disconnect",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 434,
+      "handler": "telegram_disconnect"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/operations/telegram/test",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 441,
+      "handler": "telegram_test"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/operations/throughput",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 28,
+      "handler": "operation_throughput"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/preferences/{namespace}",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 468,
+      "handler": "persistent_preferences_get"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/preferences/{namespace}",
+      "file": "backend/app/api/routes_uaip_operations.py",
+      "line": 474,
+      "handler": "persistent_preferences_put"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/provisioning/items/{item_id}/retry",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 125,
+      "handler": "retry_provisioning_item"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/provisioning/operator-setup",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 88,
+      "handler": "start_operator_provisioning"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/provisioning/profiles",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 82,
+      "handler": "provisioning_profiles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/provisioning/start",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 105,
+      "handler": "start_provisioning"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/provisioning/status",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 77,
+      "handler": "provisioning_status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/reporting/bundle/hourly",
+      "file": "backend/app/api/routes_reporting.py",
+      "line": 14,
+      "handler": "hourly"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/reporting/bundle/status",
+      "file": "backend/app/api/routes_reporting.py",
+      "line": 20,
+      "handler": "status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/reporting/bundle/{kind}",
+      "file": "backend/app/api/routes_reporting.py",
+      "line": 8,
+      "handler": "bundle"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/resources",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 177,
+      "handler": "resource_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/social/telegram/files",
+      "file": "backend/app/api/routes_social.py",
+      "line": 20,
+      "handler": "files"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/social/telegram/jobs",
+      "file": "backend/app/api/routes_social.py",
+      "line": 24,
+      "handler": "jobs"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/social/telegram/send",
+      "file": "backend/app/api/routes_social.py",
+      "line": 28,
+      "handler": "send"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/social/telegram/status",
+      "file": "backend/app/api/routes_social.py",
+      "line": 16,
+      "handler": "status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/strategy/configure",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 19,
+      "handler": "configure"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/strategy/disconnect",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 29,
+      "handler": "disconnect"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/strategy/driver",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 39,
+      "handler": "driver"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/strategy/status",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 12,
+      "handler": "status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/strategy/sync",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 35,
+      "handler": "sync"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/strategy/test",
+      "file": "backend/app/api/routes_strategy.py",
+      "line": 15,
+      "handler": "test"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/uaip/status",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 48,
+      "handler": "uaip_status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/workflows",
+      "file": "backend/app/api/routes_uaip.py",
+      "line": 63,
+      "handler": "workflows"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/{video_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 189,
+      "handler": "get_video"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/videos/{video_id}",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 194,
+      "handler": "update_video"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/{video_id}/analyze",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 207,
+      "handler": "analyze_video"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/{video_id}/candidates",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 216,
+      "handler": "candidates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/{video_id}/candidates",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 222,
+      "handler": "add_candidate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/{video_id}/reviewed",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 199,
+      "handler": "video_reviewed"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/{video_id}/stream",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 228,
+      "handler": "stream_video"
+    },
+    {
+      "method": "GET",
+      "path": "/api/videos/{video_id}/thumbnail",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 237,
+      "handler": "video_thumbnail"
+    },
+    {
+      "method": "POST",
+      "path": "/api/videos/{video_id}/verify-all",
+      "file": "backend/app/api/routes_batch.py",
+      "line": 285,
+      "handler": "verify_all_video"
+    },
+    {
+      "method": "GET",
+      "path": "/multi-pc/",
+      "file": "backend/app/main.py",
+      "line": 653,
+      "handler": "multipc_page"
+    },
+    {
+      "method": "GET",
+      "path": "/sources",
+      "file": "backend/app/main.py",
+      "line": 771,
+      "handler": "sources_redirect"
+    },
+    {
+      "method": "GET",
+      "path": "/sources/",
+      "file": "backend/app/main.py",
+      "line": 776,
+      "handler": "sources_page"
+    },
+    {
+      "method": "GET",
+      "path": "/strategy/",
+      "file": "backend/app/main.py",
+      "line": 648,
+      "handler": "strategy_page"
+    },
+    {
+      "method": "GET",
+      "path": "/{full_path:path}",
+      "file": "backend/app/main.py",
+      "line": 785,
+      "handler": "spa"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "libre_rtdetrv4_s_coco",
+      "name": "RT-DETRv4-S COCO (LibreYOLO ONNX)",
+      "family": "RT-DETRv4",
+      "role": "preferred_general_object_detection",
+      "runtime": "onnxruntime_cpu",
+      "code_license": "Apache-2.0 (RT-DETRv4 upstream)",
+      "checkpoint_license": "Apache-2.0 (LibreYOLO model bundle)",
+      "source_url": "https://huggingface.co/LibreYOLO/LibreRTDETRv4s/resolve/33df78ccfd11fd5109cde6100672e55eedd7fcbb/LibreRTDETRv4s.onnx",
+      "sha256": "92a1acc12c7e137a38e22d4895436ac0b628859fb408288e5cfa60fadf978078",
+      "size_bytes": 42192126,
+      "input_contract": "RGB 640x640 stretch; float32 /255; no letterbox or mean/std normalization",
+      "output_contract": "pred_logits [1,300,80] and pred_boxes [1,300,4] normalized cxcywh; sigmoid + top-300 decode; no NMS",
+      "dataset": "COCO 2017",
+      "drone_domain_validated": false,
+      "status": "catalogued",
+      "auto_install": true,
+      "commercial_permission_note": "Checkpoint bundle Apache-2.0; underlying COCO image/data rights are separate.",
+      "fallback_model_id": "opencv_zoo_yolox_s",
+      "source_revision": "33df78ccfd11fd5109cde6100672e55eedd7fcbb",
+      "preprocessing": "Pillow BILINEAR; RGB 640x640 stretch; float32 /255; no letterbox or mean/std normalization",
+      "benchmark": {
+        "dataset": "COCO val2017 subset",
+        "images": 500,
+        "mAP50_95": 0.528,
+        "parameters_millions": 10.32,
+        "source": "LibreYOLO RT-DETR documentation; not an independent DVP/drone validation"
+      },
+      "model_card_validation": {
+        "dataset": "COCO128",
+        "mAP50_95": 0.6105,
+        "mAP50": 0.7821,
+        "source": "LibreYOLO Hugging Face model card; separate subset/methodology"
+      }
+    },
+    {
+      "model_id": "opencv_zoo_yolox_s",
+      "name": "YOLOX-S OpenCV Zoo COCO",
+      "family": "YOLOX",
+      "role": "fallback_general_object_detection",
+      "runtime": "opencv_dnn",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "Apache-2.0 (pinned OpenCV Zoo package notice; verify hash at install)",
+      "source_url": "https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx",
+      "status": "fallback_existing_or_bootstrap_managed",
+      "auto_install": true,
+      "sha256_source": "config/ai_model_manifest.json",
+      "provisioning_item": "yolox_s_baseline"
+    },
+    {
+      "model_id": "yolox_tiny",
+      "name": "YOLOX-Tiny",
+      "family": "YOLOX",
+      "role": "low_resource_detection",
+      "runtime": "onnx_or_opencv_dnn",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "checkpoint-specific review required",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "yolox_m_l",
+      "name": "YOLOX-M/L",
+      "family": "YOLOX",
+      "role": "higher_compute_detection",
+      "runtime": "onnx_or_pytorch",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "checkpoint-specific review required",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "yolo11",
+      "name": "YOLO11",
+      "family": "Ultralytics YOLO",
+      "role": "detection_obb_segmentation_training",
+      "runtime": "training_tools_cpu_pytorch",
+      "code_license": "AGPL-3.0",
+      "checkpoint_license": "AGPL-3.0 official YOLO11 pretrained asset",
+      "status": "provisioning_managed_agpl_candidate",
+      "auto_install": true,
+      "license_profile": "agpl_compatible",
+      "source_url": "https://github.com/ultralytics/ultralytics",
+      "provisioning_item": "yolo11n_agpl"
+    },
+    {
+      "model_id": "dfine_s",
+      "name": "D-FINE-S COCO",
+      "family": "D-FINE",
+      "role": "detection_comparison",
+      "runtime": "pytorch",
+      "code_license": "Apache-2.0 (repository; verify release)",
+      "checkpoint_license": "COCO checkpoint terms require verification",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "rt_detr_r18",
+      "name": "RT-DETR-R18",
+      "family": "RT-DETR",
+      "role": "lightweight_transformer_detection",
+      "runtime": "pytorch_or_onnx",
+      "code_license": "Apache-2.0 (repository; verify release)",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "pp_yoloe",
+      "name": "PP-YOLOE",
+      "family": "PaddleDetection",
+      "role": "alternative_detection_runtime",
+      "runtime": "paddle",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "groundingdino",
+      "name": "GroundingDINO",
+      "family": "GroundingDINO",
+      "role": "open_vocabulary_detection_review",
+      "runtime": "pytorch",
+      "code_license": "Apache-2.0 (repository)",
+      "checkpoint_license": "unverified until exact release selected",
+      "status": "catalogued_license_review",
+      "auto_install": false,
+      "installation_policy": "license_review",
+      "install_note": "Public repository code alone does not establish checkpoint provenance/license. No model weights are downloaded until a specific public checkpoint passes review."
+    },
+    {
+      "model_id": "pp_liteseg",
+      "name": "PP-LiteSeg",
+      "family": "PaddleSeg",
+      "role": "lightweight_semantic_segmentation",
+      "runtime": "paddle",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false,
+      "installation_policy": "checkpoint_review",
+      "install_note": "PaddleSeg framework may be added to the isolated Paddle runtime after a public checkpoint and inference contract are pinned."
+    },
+    {
+      "model_id": "bisenetv2",
+      "name": "BiSeNetV2",
+      "family": "Semantic Segmentation",
+      "role": "lightweight_semantic_segmentation",
+      "runtime": "pytorch",
+      "code_license": "repository-specific",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "mmsegmentation_mask2former",
+      "name": "MMSegmentation / Mask2Former",
+      "family": "MMSegmentation",
+      "role": "advanced_semantic_instance_segmentation",
+      "runtime": "pytorch",
+      "code_license": "Apache-2.0 (framework)",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false,
+      "installation_policy": "checkpoint_review",
+      "install_note": "Framework may be used in an isolated runtime; only exact model/checkpoint combinations with compatible dependency and license manifests can be installed."
+    },
+    {
+      "model_id": "sam2",
+      "name": "SAM2",
+      "family": "SAM2",
+      "role": "prompted_video_instance_segmentation",
+      "runtime": "pytorch",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "release-specific checkpoint verification required",
+      "status": "catalogued",
+      "auto_install": false,
+      "installation_policy": "platform_conditional",
+      "install_note": "Keep registered but do not install into native Windows runtime. Official upstream recommends WSL for Windows; enable a WSL-specific runtime only when present and validated."
+    },
+    {
+      "model_id": "s3d_kinetics400",
+      "name": "S3D Kinetics-400",
+      "family": "TorchVision",
+      "role": "temporal_scene_context",
+      "runtime": "pytorch",
+      "code_license": "BSD-3-Clause",
+      "checkpoint_license": "dataset/upstream terms review required",
+      "status": "existing_optional_suite",
+      "auto_install": false
+    },
+    {
+      "model_id": "swin3d_t",
+      "name": "Swin3D-T",
+      "family": "TorchVision",
+      "role": "advanced_temporal_context",
+      "runtime": "pytorch",
+      "code_license": "BSD-3-Clause",
+      "checkpoint_license": "dataset/upstream terms review required",
+      "status": "existing_optional_suite",
+      "auto_install": false
+    },
+    {
+      "model_id": "raft",
+      "name": "RAFT",
+      "family": "Optical Flow",
+      "role": "dense_optical_flow",
+      "runtime": "pytorch",
+      "code_license": "BSD-3-Clause",
+      "checkpoint_license": "verify official checkpoint and upstream training data",
+      "status": "catalogued",
+      "auto_install": false,
+      "installation_policy": "checkpoint_review",
+      "install_note": "Open-source implementation is catalogued; checkpoint and training-data provenance must be verified before automatic model download."
+    },
+    {
+      "model_id": "moondream_vision",
+      "name": "Moondream Vision",
+      "family": "Moondream",
+      "role": "local_vision_language_review",
+      "runtime": "ollama",
+      "code_license": "Apache-2.0 model card (verify exact tag/digest)",
+      "checkpoint_license": "verify exact pulled model digest",
+      "source_url": "ollama://moondream:latest",
+      "status": "managed_by_bootstrap",
+      "auto_install": true,
+      "provisioning_item": "ollama_moondream_vision"
+    },
+    {
+      "model_id": "paddleocr",
+      "name": "PaddleOCR / PP-OCR",
+      "family": "PaddleOCR",
+      "role": "local_ocr",
+      "runtime": "paddle",
+      "code_license": "Apache-2.0 (repository)",
+      "checkpoint_license": "model-asset-specific notice must be retained and reviewed for redistribution",
+      "status": "provisioning_managed",
+      "auto_install": true,
+      "provisioning_item": "paddle_ocr_runtime",
+      "source_url": "https://github.com/PaddlePaddle/PaddleOCR"
+    },
+    {
+      "model_id": "tesseract",
+      "name": "Tesseract OCR",
+      "family": "Tesseract",
+      "role": "ocr_fallback",
+      "runtime": "native",
+      "code_license": "Apache-2.0",
+      "checkpoint_license": "not_applicable",
+      "status": "catalogued",
+      "auto_install": false
+    },
+    {
+      "model_id": "realesrgan",
+      "name": "Real-ESRGAN",
+      "family": "Real-ESRGAN",
+      "role": "image_super_resolution_advisory",
+      "runtime": "pytorch",
+      "code_license": "BSD-3-Clause (repository)",
+      "checkpoint_license": "verify exact checkpoint",
+      "status": "catalogued",
+      "auto_install": false
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "coco",
+      "name": "COCO 2017 annotations (metadata only)",
+      "version": "2017",
+      "license": "Annotations: CC BY 4.0; images excluded from automatic download",
+      "status": "manual_optional",
+      "purpose": [
+        "general_detection",
+        "person",
+        "car",
+        "bus",
+        "truck",
+        "train",
+        "airplane",
+        "boat"
+      ],
+      "source_url": "https://cocodataset.org/#home",
+      "metadata": {
+        "provisioning_item": "coco_val2017_dataset",
+        "download_urls": [
+          "https://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+        ],
+        "scope": "annotation_metadata_only",
+        "image_rights": "Image copyright remains with individual owners and subject to Flickr terms.",
+        "annotation_license": "CC BY 4.0",
+        "domain_note": "General objects, not aerial/drone-domain ground truth.",
+        "images_included": false,
+        "images_policy": "Image archive excluded; COCO Consortium does not own image copyrights and Flickr/image-owner terms apply.",
+        "automatic_download": false,
+        "limitation": "Annotations only; matching images are not included. Not needed for aerial/drone transport detection.",
+        "ingestion_policy": "Manual optional import only; not included in all-safe provisioning."
+      }
+    },
+    {
+      "dataset_id": "songdo_vision_2026_v2",
+      "name": "Songdo Vision v2 — 4K drone traffic vehicle detection",
+      "version": "2026-v2",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "aerial_vehicle_detection",
+        "car",
+        "bus",
+        "truck",
+        "motorcycle",
+        "small_object_detection"
+      ],
+      "source_url": "https://zenodo.org/records/21728430",
+      "metadata": {
+        "data_type": "annotated_rgb_frames",
+        "frames": 5419,
+        "resolution": "4K 3840x2160",
+        "instances": 274190,
+        "classes": [
+          "car",
+          "bus",
+          "truck",
+          "motorcycle"
+        ],
+        "formats": [
+          "COCO",
+          "YOLO",
+          "Pascal VOC"
+        ],
+        "download_size_gb": 16.1,
+        "commercial_use": "permitted_with_attribution",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Manual download and checksum/format validation; keep source split and citation.",
+        "notes": "Excellent high-altitude bird's-eye vehicle detector data. Frames, not full raw video; do not treat as temporal motion labels.",
+        "citation": "Fonod et al., Songdo Vision v2, Zenodo 10.5281/zenodo.13828407; CC BY 4.0.",
+        "download_policy": "Manual download and upload only; complete dataset exceeds 10 GB."
+      }
+    },
+    {
+      "dataset_id": "au_air_ccby4",
+      "name": "AU-AIR — Multi-modal UAV Low-Altitude Traffic Surveillance",
+      "version": "2019",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "aerial_vehicle_detection",
+        "traffic_surveillance",
+        "uav_metadata",
+        "gps_imu",
+        "vehicle_classes"
+      ],
+      "source_url": "https://bozcani.github.io/auairdataset/",
+      "metadata": {
+        "data_type": "raw_video_and_annotated_frames",
+        "video_hours": 2,
+        "labelled_frames": 32823,
+        "object_instances": 132034,
+        "classes": [
+          "car",
+          "truck",
+          "van",
+          "bus",
+          "motorcycle",
+          "bicycle",
+          "pedestrian",
+          "tricycle"
+        ],
+        "commercial_use": "permitted_with_attribution",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Manual download; preserve video/frame-level metadata and original train/test split.",
+        "notes": "Best direct match for drone traffic video, with time/GPS/IMU/attitude/altitude metadata.",
+        "download_size_gb_estimate": 2.2,
+        "download_provider": "Google Drive public author links",
+        "download_policy": "Automatic only while the complete selected package is <=10 GB; resumes partial files."
+      }
+    },
+    {
+      "dataset_id": "mobdrone_ccby",
+      "name": "MOBDrone — Drone-view Man Overboard Dataset",
+      "version": "1.0.0",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "aerial_person_detection",
+        "boat_detection",
+        "small_object_detection",
+        "rescue"
+      ],
+      "source_url": "https://zenodo.org/records/5996890",
+      "metadata": {
+        "data_type": "full_hd_video_and_annotated_frames",
+        "video_clips": 66,
+        "video_size_gb": 5.5,
+        "frames": 126170,
+        "bounding_boxes_over": 180000,
+        "image_archive_size_gb": 243,
+        "classes": [
+          "person",
+          "boat",
+          "lifebuoy",
+          "surfboard",
+          "wood"
+        ],
+        "commercial_use": "permitted_with_attribution",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Prefer the 5.5 GB video archive for temporal quality training; images archive is very large.",
+        "notes": "Drone video and frame annotations; maritime rather than road traffic.",
+        "download_provider": "Zenodo REST API",
+        "download_scope": "MOBDrone_videos.zip plus 3 COCO annotation JSON files",
+        "excluded_assets": [
+          "images.zip (243 GB)"
+        ],
+        "download_policy": "Automatic package <=10 GB; excludes the 243 GB extracted-frame image archive.",
+        "download_size_gb_estimate": 5.66
+      }
+    },
+    {
+      "dataset_id": "m3ot_ccby4",
+      "name": "M3OT — Multi-Drone Multi-Modality Vehicle Tracking",
+      "version": "2025",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "aerial_vehicle_detection",
+        "multi_object_tracking",
+        "rgb_thermal_fusion",
+        "night_traffic"
+      ],
+      "source_url": "https://figshare.com/articles/dataset/M3OT_A_Multi-Drone_Multi-Modality_dataset_for_Multi-Object_Tracking/28308887",
+      "metadata": {
+        "data_type": "annotated_rgb_ir_frame_sequences_extracted_from_8h_video",
+        "video_hours": 8,
+        "frames": 21580,
+        "paired_rgb_ir_frames": 10790,
+        "bounding_boxes": 220000,
+        "drone_altitude_m": [
+          100,
+          120
+        ],
+        "commercial_use": "permitted_with_attribution",
+        "automatic_download": "dynamic_if_under_10_gib",
+        "production_eligible": false,
+        "ingestion_policy": "Use the official Figshare record and its CC BY 4.0 dataset license; keep RGB/IR pair identity.",
+        "notes": "21,580 annotated RGB/IR frames extracted from eight hours of drone recordings; the public record is frame-based rather than a guaranteed downloadable continuous-video archive. Strong for vehicle detection/tracking and dusk/night robustness.",
+        "download_provider": "Figshare public API",
+        "download_policy": "Resolve exact file inventory and aggregate size at runtime; automatic only <=10 GB.",
+        "download_size_gb_estimate": 9.51
+      }
+    },
+    {
+      "dataset_id": "songdo_traffic_ccby4",
+      "name": "Songdo Traffic — Georeferenced Drone Vehicle Trajectories",
+      "version": "2025-v2",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "aerial_traffic_trajectories",
+        "vehicle_tracking",
+        "speed_estimation",
+        "acceleration",
+        "lane_analysis"
+      ],
+      "source_url": "https://zenodo.org/records/17924857",
+      "metadata": {
+        "data_type": "georeferenced_vehicle_trajectories",
+        "trajectory_count_approx": 700000,
+        "sampling_hz": 29.97,
+        "commercial_use": "permitted_with_attribution",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Trajectory/metadata validation only unless separate raw video rights are obtained.",
+        "notes": "Trajectory CSVs and georeferenced traffic metadata are the core record; the companion Hugging Face release lists sample videos and orthophotos. Verify the exact video-file inventory in the chosen release before treating it as a complete raw-video training set.",
+        "download_size_gb_estimate": 41.0,
+        "download_provider": "Zenodo REST API",
+        "download_scope": "Trajectory ZIPs, segmentations, license and README only; no sample videos or orthophotos by default.",
+        "download_policy": "Full 41.0 GB record is manual-only; do not download all trajectory archives automatically."
+      }
+    },
+    {
+      "dataset_id": "uavid_ncsa4",
+      "name": "UAVid — Urban UAV Semantic Segmentation",
+      "version": "2020",
+      "license": "CC BY-NC-SA 4.0",
+      "status": "catalogued_research_only",
+      "purpose": [
+        "aerial_semantic_segmentation",
+        "road_scene",
+        "building",
+        "car",
+        "vegetation"
+      ],
+      "source_url": "https://research.utwente.nl/en/datasets/uavid-dataset/",
+      "metadata": {
+        "data_type": "uav_video_sequences_and_pixel_masks",
+        "sequence_count": 42,
+        "commercial_use": "not_permitted",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Research-only sandbox; do not merge into commercial production model.",
+        "notes": "42 urban UAV sequences; annotated frames/masks are public, while original video files are provided upon request. Research-only due to NC-SA 4.0."
+      }
+    },
+    {
+      "dataset_id": "midair_ncsa4",
+      "name": "Mid-Air — Multi-modal Low-Altitude Drone Flight Dataset",
+      "version": "2019",
+      "license": "CC BY-NC-SA 4.0",
+      "status": "catalogued_research_only",
+      "purpose": [
+        "camera_motion",
+        "visual_inertial",
+        "depth",
+        "semantic_segmentation",
+        "weather_robustness"
+      ],
+      "source_url": "https://midair.ulg.ac.be/",
+      "metadata": {
+        "data_type": "synthetic_drone_flight_rgb_depth_imu_gnss",
+        "frames_over": 420000,
+        "commercial_use": "not_permitted",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Research-only; synthetic domain, keep separate from real traffic footage.",
+        "notes": "Strong source for camera motion/IMU and weather robustness, not real road-traffic appearance."
+      }
+    },
+    {
+      "dataset_id": "webuav3m_ncsa4",
+      "name": "WebUAV-3M — Large-Scale UAV Multi-Object Tracking",
+      "version": "2023",
+      "license": "CC BY-NC-SA 4.0",
+      "status": "catalogued_research_only",
+      "purpose": [
+        "aerial_multi_object_tracking",
+        "vehicle_tracking",
+        "night_tracking",
+        "motion_attributes"
+      ],
+      "source_url": "https://github.com/983632847/WebUAV-3M",
+      "metadata": {
+        "data_type": "large_scale_uav_tracking_video_and_annotations",
+        "frames_over": 3000000,
+        "commercial_use": "not_permitted",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Research-only; preserve the non-commercial share-alike license and official split.",
+        "notes": "Good for tracking diversity and motion attributes, but not cleared for commercial production training."
+      }
+    },
+    {
+      "dataset_id": "okutama_action_nc",
+      "name": "Okutama-Action — Aerial View Action Video Dataset",
+      "version": "2017",
+      "license": "CC BY-NC-SA 3.0",
+      "status": "catalogued_research_only",
+      "purpose": [
+        "aerial_action_recognition",
+        "camera_motion",
+        "temporal_context",
+        "pedestrian"
+      ],
+      "source_url": "https://okutama-action.org/",
+      "metadata": {
+        "data_type": "annotated_aerial_video_sequences",
+        "sequence_count": 43,
+        "average_sequence_minutes": 1,
+        "commercial_use": "not_permitted",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Research-only; do not include in commercial model training without separate permission.",
+        "notes": "Includes abrupt camera movement and 4K footage; useful to evaluate temporal robustness."
+      }
+    },
+    {
+      "dataset_id": "visdrone_release_rights_pending",
+      "name": "VisDrone Benchmark — Aerial Detection/Tracking",
+      "version": "2019-2021",
+      "license": "Release-specific terms; commercial rights not established",
+      "status": "manual_rights_review_required",
+      "purpose": [
+        "aerial_vehicle_detection",
+        "pedestrian_detection",
+        "single_object_tracking",
+        "multi_object_tracking",
+        "crowd_counting"
+      ],
+      "source_url": "https://aiskyeye.com/",
+      "metadata": {
+        "data_type": "aerial_images_and_video_sequences",
+        "video_clips": 288,
+        "commercial_use": "unverified_or_academic_only",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Do not import into production training until the exact release's copyright/license is confirmed with the authors.",
+        "notes": "Widely used benchmark; free download is not equivalent to commercial reuse permission.",
+        "download_size_gb_estimate": 1.79,
+        "download_provider": "Official VisDrone repository Google Drive links",
+        "download_scope": "DET trainset, valset, test-dev only",
+        "download_policy": "Research staging only; exact release license remains unconfirmed and production training stays blocked."
+      }
+    },
+    {
+      "dataset_id": "uavdt_rights_pending",
+      "name": "UAVDT — UAV Benchmark for Vehicle Detection and Tracking",
+      "version": "2018",
+      "license": "CC BY 4.0 (Zenodo record 14575517)",
+      "status": "manual_rights_review_required",
+      "purpose": [
+        "aerial_vehicle_detection",
+        "vehicle_tracking",
+        "weather_variation",
+        "altitude_variation"
+      ],
+      "source_url": "https://zenodo.org/records/14575517",
+      "metadata": {
+        "data_type": "uav_video_and_annotated_frames",
+        "video_hours_approx": 10,
+        "annotated_frames_approx": 80000,
+        "commercial_use": "CC BY 4.0 with attribution; operator review required",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Manual rights review required before training any production model.",
+        "notes": "Useful benchmark but do not classify as 100% commercially free without written license confirmation.",
+        "zenodo_record": "14575517",
+        "zenodo_record_license": "CC BY 4.0",
+        "download_size_gb": 4.0,
+        "download_provider": "Zenodo REST API",
+        "download_policy": "Downloads the 4.0 GB UAVDT.zip from the public Zenodo record; license and upstream provenance must be reviewed before training.",
+        "download_size_gb_estimate": 4.0
+      }
+    },
+    {
+      "dataset_id": "uav123_rights_pending",
+      "name": "UAV123 — UAV Single-Object Tracking Benchmark",
+      "version": "2016",
+      "license": "License terms not clearly stated on public benchmark page",
+      "status": "manual_rights_review_required",
+      "purpose": [
+        "uav_single_object_tracking",
+        "camera_motion",
+        "scale_change"
+      ],
+      "source_url": "https://www.robots.ox.ac.uk/~joao/cir/",
+      "metadata": {
+        "data_type": "uav_video_sequences",
+        "sequence_count": 123,
+        "commercial_use": "unverified",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Manual rights review required before training any production model.",
+        "notes": "Useful tracking benchmark; not a clearly licensed commercial dataset."
+      }
+    },
+    {
+      "dataset_id": "dronecrowd_research",
+      "name": "DroneCrowd — ECCV2020 UAV Crowd Counting Challenge",
+      "version": "eccv2020-challenge",
+      "license": "Benchmark/research terms; confirm exact rights before production use",
+      "status": "manual_rights_review_required",
+      "purpose": [
+        "aerial_crowd_counting",
+        "pedestrian_detection",
+        "multi_object_tracking"
+      ],
+      "source_url": "https://github.com/VisDrone/VisDrone-Dataset",
+      "metadata": {
+        "data_type": "drone_video_frames_and_head_annotations",
+        "video_clips": 112,
+        "frames": 33600,
+        "trajectories": 20800,
+        "download_size_gb": 1.03,
+        "commercial_use": "unverified",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Challenge subset download is available from the official VisDrone repository; exact data license must be confirmed before training.",
+        "download_size_gb_estimate": 1.03
+      }
+    },
+    {
+      "dataset_id": "dewil_rights_pending",
+      "name": "DEWIL — Stabilized Drone Video Dataset",
+      "version": "2024-v1",
+      "license": "CC BY 4.0 (Zenodo record 15736122)",
+      "status": "catalogued_open",
+      "purpose": [
+        "camera_motion",
+        "video_stabilization",
+        "temporal_consistency"
+      ],
+      "source_url": "https://zenodo.org/records/15736122",
+      "metadata": {
+        "data_type": "stabilized_drone_video",
+        "video_count": 14,
+        "download_size_gb": 0.483,
+        "commercial_use": "CC BY 4.0 with attribution; operator review required",
+        "automatic_download": true,
+        "production_eligible": false,
+        "ingestion_policy": "Public Zenodo archive; retain rights as permission_required until record license is reviewed.",
+        "download_size_gb_estimate": 0.483
+      }
+    },
+    {
+      "dataset_id": "dut_vtuav_rights_pending",
+      "name": "DUT-VTUAV — Visible-Thermal UAV Tracking",
+      "version": "2022",
+      "license": "License requires author/source confirmation",
+      "status": "manual_rights_review_required",
+      "purpose": [
+        "visible_thermal_tracking",
+        "multi_object_tracking",
+        "rgb_thermal_fusion"
+      ],
+      "source_url": "https://zhang-pengyu.github.io/DUT-VTUAV/",
+      "metadata": {
+        "data_type": "paired_rgb_thermal_video_sequences",
+        "sequence_count": 500,
+        "rgb_thermal_pairs_approx": 1700000,
+        "commercial_use": "unverified",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "Large multi-file Google Drive release; manual selection and rights confirmation required."
+      }
+    },
+    {
+      "dataset_id": "mini_drone_epfl_research",
+      "name": "EPFL Mini-drone Video Dataset",
+      "version": "2015",
+      "license": "EPFL research-purpose only; no commercial distribution",
+      "status": "catalogued_research_only",
+      "purpose": [
+        "parking_behavior",
+        "aerial_surveillance",
+        "privacy_roi",
+        "vehicle_activity"
+      ],
+      "source_url": "https://www.epfl.ch/labs/mmspg/downloads/mini-drone/",
+      "metadata": {
+        "data_type": "full_hd_video_and_xml_roi_annotations",
+        "video_count": 38,
+        "commercial_use": "not_permitted",
+        "automatic_download": false,
+        "production_eligible": false,
+        "ingestion_policy": "FTP access documented by EPFL; use dedicated FTP client and preserve privacy-sensitive ROI metadata."
+      }
+    },
+    {
+      "dataset_id": "songdo_traffic_sample_ccby4",
+      "name": "Songdo Traffic — one-day sample (2022-10-04)",
+      "version": "2025-v2-day-2022-10-04",
+      "license": "CC BY 4.0",
+      "status": "catalogued_open",
+      "purpose": [
+        "vehicle_trajectory",
+        "speed_acceleration_analysis",
+        "lane_mapping",
+        "traffic_flow"
+      ],
+      "source_url": "https://zenodo.org/records/17924857",
+      "metadata": {
+        "data_type": "georeferenced_vehicle_trajectories_and_orthophoto_metadata",
+        "trajectory_archive_count": 20,
+        "scope": "One day (2022-10-04), not the complete 4-day record",
+        "download_size_gb_estimate": 4.7,
+        "automatic_download": true,
+        "download_provider": "Zenodo REST API",
+        "download_policy": "One-day 20-intersection subset plus orthophotos, master frames, segmentations and license/README; exact aggregate size checked before download; maximum 10 GB."
+      }
+    }
+  ],
+  "provisioning": [
+    {
+      "item_id": "yolox_s_baseline",
+      "title": "YOLOX-S OpenCV Zoo detector fallback",
+      "kind": "yolox_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx",
+      "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "note": "Uses the already-integrated OpenCV DNN bootstrap and CPU detector.",
+      "min_free_disk_gb": 2.0,
+      "priority": 10,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "onnx_runtime_cpu",
+      "title": "ONNX Runtime CPU and ONNX tooling",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "environment": {
+        "runtime_id": "onnx",
+        "packages": [
+          "onnxruntime==1.32.0",
+          "onnx>=1.16,<2"
+        ],
+        "imports": [
+          "onnxruntime",
+          "onnx"
+        ],
+        "timeout_seconds": 7200
+      },
+      "priority": 20,
+      "min_free_disk_gb": 2.0,
+      "min_ram_gb": 2.0,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "rtdetrv4_s_primary",
+      "title": "RT-DETRv4-S COCO primary ONNX checkpoint",
+      "kind": "rtdetrv4_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/LibreYOLO/LibreRTDETRv4s/resolve/33df78ccfd11fd5109cde6100672e55eedd7fcbb/LibreRTDETRv4s.onnx",
+      "sha256": "92a1acc12c7e137a38e22d4895436ac0b628859fb408288e5cfa60fadf978078",
+      "size_bytes": 42192126,
+      "requires_items": [
+        "onnx_runtime_cpu"
+      ],
+      "min_free_disk_gb": 2.0,
+      "min_ram_gb": 2.0,
+      "priority": 27,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "note": "Pinned LibreYOLO RT-DETRv4-S COCO ONNX checkpoint; HTTPS + SHA-256 + ONNX checker + ONNX Runtime CPU forward self-test. COCO pretrained, not drone-domain validated."
+    },
+    {
+      "item_id": "openvino_cpu_runtime",
+      "title": "OpenVINO CPU runtime for compatible Intel processors",
+      "kind": "python_environment",
+      "automatic": true,
+      "priority": 25,
+      "worker_pool": "io",
+      "resource_profile": "cpu_first",
+      "background_priority": "below_normal",
+      "requires_windows": true,
+      "requires_cpu_vendor": [
+        "GenuineIntel"
+      ],
+      "min_ram_gb": 3.0,
+      "min_free_disk_gb": 3.0,
+      "max_cpu_percent_before_start": 80,
+      "license": "Apache-2.0",
+      "source_url": "https://docs.openvino.ai/2026/about-openvino/release-notes-openvino/system-requirements.html",
+      "environment": {
+        "runtime_id": "openvino",
+        "packages": [
+          "openvino>=2026,<2027"
+        ],
+        "imports": [
+          "openvino"
+        ],
+        "timeout_seconds": 7200
+      },
+      "note": "CPU plugin only. Compatible Intel CPU and Windows support are checked at runtime; this is not CUDA and is not an NVIDIA requirement. OpenVINO is used as the preferred YOLOX-S CPU backend only after an actual model compile/forward test; otherwise ONNX Runtime CPU/OpenCV DNN remain active."
+    },
+    {
+      "item_id": "classical_ml_runtime",
+      "title": "Scikit-learn, XGBoost, LightGBM, CatBoost and columnar data",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "min_free_disk_gb": 4.0,
+      "environment": {
+        "runtime_id": "classical_ml",
+        "packages": [
+          "scikit-learn>=1.6,<2",
+          "xgboost>=2.1,<4",
+          "lightgbm>=4.5,<5",
+          "catboost>=1.2,<2",
+          "polars>=1.20,<2",
+          "pyarrow>=19,<25"
+        ],
+        "imports": [
+          "sklearn",
+          "xgboost",
+          "lightgbm",
+          "catboost",
+          "polars",
+          "pyarrow"
+        ],
+        "timeout_seconds": 10800
+      },
+      "priority": 60,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "torch_mobile_s3d",
+      "title": "PyTorch CPU, TorchVision, MobileNetV3 and S3D",
+      "kind": "torch_suites",
+      "automatic": false,
+      "worker_pool": "io",
+      "note": "Installs official CPU-only PyTorch/TorchVision and pretrained MobileNetV3-Small. S3D temporal checkpoint is prefetched separately; S3D is not loaded at startup and remains on-demand.",
+      "min_free_disk_gb": 8.0,
+      "priority": 30,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "s3d_temporal_checkpoint",
+      "title": "S3D Kinetics-400 temporal checkpoint (download-only cache)",
+      "kind": "torch_checkpoint",
+      "automatic": false,
+      "priority": 35,
+      "worker_pool": "io",
+      "resource_profile": "cpu_first",
+      "background_priority": "below_normal",
+      "min_ram_gb": 3.0,
+      "min_free_disk_gb": 2.0,
+      "max_cpu_percent_before_start": 70,
+      "license": "TorchVision official checkpoint; model/data terms remain attached to upstream metadata",
+      "source_url": "https://download.pytorch.org/models/s3d-d76dad2f.pth",
+      "filename": "s3d-d76dad2f.pth",
+      "minimum_bytes": 10000000,
+      "maximum_bytes": 600000000,
+      "note": "Prefetches only the public checkpoint to the persistent Torch Hub cache. Does not import/load S3D during first-run provisioning; actual temporal inference is on-demand and resource-gated. The S3D checkpoint is queued only after the shared Torch/TorchVision runtime passes validation.",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives.",
+      "requires_item": "torch_mobile_s3d"
+    },
+    {
+      "item_id": "training_tools",
+      "title": "Training, augmentation and Hugging Face local tooling",
+      "kind": "python_environment",
+      "automatic": false,
+      "worker_pool": "io",
+      "environment": {
+        "runtime_id": "training_tools",
+        "packages": [
+          "transformers>=4.50,<5",
+          "huggingface_hub>=0.28,<2",
+          "safetensors>=0.4,<1",
+          "timm>=1,<2",
+          "kornia>=0.7,<1",
+          "albumentations>=1.4,<3",
+          "Pillow>=10,<13"
+        ],
+        "imports": [
+          "transformers",
+          "huggingface_hub",
+          "safetensors",
+          "timm",
+          "kornia",
+          "albumentations",
+          "PIL"
+        ],
+        "timeout_seconds": 10800,
+        "use_shared_torch": true,
+        "system_site_packages": true
+      },
+      "note": "Installs local Transformers, Hugging Face Hub (anonymous-only), safetensors, timm, Kornia and Albumentations for local feature extraction/training utilities.",
+      "priority": 65,
+      "min_free_disk_gb": 4.0,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "requires_item": "torch_mobile_s3d",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "yolo11_runtime",
+      "title": "YOLO11 isolated adapter runtime (shared local PyTorch)",
+      "kind": "python_environment",
+      "automatic": false,
+      "worker_pool": "io",
+      "requires_item": "torch_mobile_s3d",
+      "min_ram_gb": 3.5,
+      "min_free_disk_gb": 3.0,
+      "environment": {
+        "runtime_id": "yolo11",
+        "system_site_packages": true,
+        "use_shared_torch": true,
+        "packages": [
+          "matplotlib>=3.8,<4",
+          "opencv-python>=4.10,<5",
+          "Pillow>=10,<13",
+          "PyYAML>=6,<7",
+          "requests>=2.31,<3",
+          "scipy>=1.13,<2",
+          "psutil>=5.9,<8",
+          "ultralytics-thop>=2.0.18,<3",
+          "numpy>=1.26,<3",
+          "polars>=1.20,<2",
+          "py-cpuinfo>=9,<10"
+        ],
+        "no_deps_packages": [
+          "ultralytics==8.4.220"
+        ],
+        "imports": [
+          "torch",
+          "torchvision",
+          "ultralytics",
+          "cv2",
+          "PIL",
+          "yaml",
+          "scipy",
+          "psutil",
+          "cpuinfo"
+        ],
+        "timeout_seconds": 7200
+      },
+      "license": "AGPL-3.0 for Ultralytics runtime; comply with copyleft/network-use terms",
+      "source_url": "https://github.com/ultralytics/ultralytics",
+      "license_profile": "agpl_compatible",
+      "note": "Reuses the existing shared Torch/TorchVision installation to avoid a second multi-GB PyTorch download. Ultralytics is installed without dependencies; its required non-Torch dependencies are installed into this isolated environment.",
+      "priority": 80,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "yolo11n_agpl",
+      "title": "YOLO11n detector and public pretrained weights (AGPL-3.0)",
+      "kind": "yolo11_model",
+      "automatic": false,
+      "worker_pool": "io",
+      "min_ram_gb": 4.0,
+      "min_free_disk_gb": 5.0,
+      "license": "AGPL-3.0; copyleft/source obligations apply to covered distribution and network use",
+      "source_url": "https://github.com/ultralytics/ultralytics",
+      "license_profile": "agpl_compatible",
+      "requires_item": "yolo11_runtime",
+      "note": "Installs Ultralytics 8.4.220 and downloads public YOLO11n pretrained weights; only a CPU synthetic-image self-test is run. This model is registered as a candidate, not automatically promoted to production.",
+      "runtime_id": "yolo11",
+      "priority": 85,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "paddle_ocr_runtime",
+      "title": "PaddlePaddle and PaddleOCR isolated runtime",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "min_ram_gb": 4.5,
+      "min_free_disk_gb": 6.0,
+      "environment": {
+        "runtime_id": "paddle",
+        "packages": [
+          "paddleocr==3.7.0"
+        ],
+        "imports": [
+          "paddle",
+          "paddleocr"
+        ],
+        "timeout_seconds": 14400,
+        "preinstall": [
+          {
+            "index_url": "https://www.paddlepaddle.org.cn/packages/stable/cpu/",
+            "packages": [
+              "paddlepaddle==3.2.0"
+            ]
+          }
+        ]
+      },
+      "note": "Pins PaddlePaddle CPU 3.2.0 and PaddleOCR 3.7.0 in an isolated runtime; English PP-OCRv6 assets and CPU forward self-test run in a serialized low-priority lane with 4.5 GiB free RAM, 6 GiB disk and CPU below 75%. Cached assets resume without reinstall. Self-test remains mandatory.",
+      "priority": 95,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "ollama_moondream_vision",
+      "title": "Ollama local runtime and Moondream vision model",
+      "kind": "ollama_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Check exact pulled model digest/model card at install time",
+      "source_url": "https://ollama.com/library/moondream",
+      "note": "Uses official Ollama and Moondream local vision self-test in a serialized low-priority lane with 5.5 GiB free RAM, 5 GiB disk and CPU below 75%. Model is loaded one-at-a-time and released after self-test; cached assets resume without reinstall. Self-test remains mandatory.",
+      "priority": 100,
+      "min_free_disk_gb": 5.0,
+      "min_ram_gb": 5.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "coco_val2017_dataset",
+      "title": "COCO 2017 public annotation metadata (images excluded)",
+      "kind": "coco_dataset",
+      "automatic": false,
+      "worker_pool": "io",
+      "min_free_disk_gb": 2.0,
+      "archives": [
+        {
+          "filename": "annotations_trainval2017.zip",
+          "url": "https://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+          "minimum_bytes": 200000000,
+          "maximum_bytes": 400000000,
+          "max_unpacked_bytes": 700000000,
+          "extract_dir": "annotations"
+        }
+      ],
+      "license": "Annotations and website: CC BY 4.0. Images remain subject to individual image-owner/Flickr terms.",
+      "source_url": "https://cocodataset.org/#home",
+      "note": "Manual optional import only. The COCO image archive is excluded for copyright reasons; annotations alone are not a self-contained detection benchmark. Automatic download is disabled to avoid a nonessential TLS endpoint failure during first-run setup.",
+      "priority": 42,
+      "min_ram_gb": 1.0,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "all_safe": false,
+      "first_run_excluded_reason": "Metadata-only COCO annotations; not a drone dataset and no matching images are included. Manual opt-in/import only; do not block first-run AI setup on the COCO CDN TLS endpoint."
+    }
+  ]
+}

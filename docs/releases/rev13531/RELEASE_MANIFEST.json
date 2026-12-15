@@ -1,0 +1,46 @@
+{
+  "release": "Rev135.31",
+  "application_version": "2.93.1",
+  "recovery_revision": "133.11",
+  "baseline": "Rev135.30",
+  "database_schema_version": 15,
+  "database_migration_required": false,
+  "features": [
+    "windows_system_required_power_guard_with_unsigned_dword_signature",
+    "operations_health_power_guard_observability",
+    "one_minute_wake_to_run_and_wake_recovery",
+    "chrome_dashboard_app_mode_with_dedicated_profile",
+    "backend_jobs_independent_of_browser_lifecycle",
+    "unique_transport_node_project_batch_parallel_scheduler",
+    "one_active_analysis_video_per_batch_project_transport_node",
+    "global_trimmer_concurrency_target_1_to_3"
+  ],
+  "validation": {
+    "focused_backend_regression_tests": 80,
+    "focused_backend_regression_status": "PASS",
+    "python_compileall": "PASS",
+    "frontend_source_contract_tests": 4,
+    "frontend_source_contract_status": "PASS",
+    "full_frontend_build": "NOT_RUN_NODE_MODULES_ABSENT",
+    "windows_power_sleep_lock_and_wake_e2e": "PENDING_TARGET_PC"
+  },
+  "operational_limits": {
+    "automatic_idle_sleep_prevented_while_backend_power_request_active": true,
+    "lock_screen_allowed": true,
+    "manual_sleep_or_hibernate_suspends_cpu_until_resume": true,
+    "pc_shutdown_or_power_off_runs_no_local_jobs": true,
+    "wake_to_run_depends_on_firmware_and_windows_policy": true
+  },
+  "compatibility": {
+    "database_schema_changed": false,
+    "user_data_deleted": false,
+    "features_removed": [],
+    "legacy_batch_concurrency_fields_retained": true,
+    "effective_batch_analysis_concurrency": 1
+  },
+  "package_files": 893,
+  "baseline_files_preserved": 887,
+  "added_files": 6,
+  "removed_files": 0,
+  "release_package": "DroneVideoPlatform_Rev135.31_UAIP_Unattended_Unique_Project_Scheduler.zip"
+}

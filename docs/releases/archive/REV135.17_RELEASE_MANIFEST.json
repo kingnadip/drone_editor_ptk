@@ -1,0 +1,18 @@
+{
+  "release": "Rev135.17",
+  "base": "Rev135.16_UAIP_Hourly_AutoProduction",
+  "date": "2026-12-02",
+  "changes": [
+    "Remove artificial 30-minute editorial pipeline delay",
+    "Set bounded automatic Trimmer batch concurrency to 2",
+    "Add WakeToRun repeating Task Scheduler trigger and lock-screen/sleep guidance",
+    "Add operational audit and validation report"
+  ],
+  "validation": {
+    "targeted_tests": "22 passed",
+    "full_suite": "not fully validated; timed out after initial failures",
+    "windows_scheduler": "not executable in Linux validation environment",
+    "postgresql_office": "not tested against live credentials/network",
+    "premiere_uxp_render": "not tested end-to-end"
+  }
+}

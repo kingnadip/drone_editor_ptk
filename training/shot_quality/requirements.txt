@@ -1,0 +1,6 @@
+# Opsional; terpisah dari dependensi runtime aplikasi.
+torch>=2.2
+torchvision>=0.17
+Pillow>=10.0
+onnx>=1.15
+onnxscript>=0.3

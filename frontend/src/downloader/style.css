@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Drone Video Downloader — Tailwind utilities bound to the shared DVP Claymorphism tokens. */
+@theme {
+  --color-navy-50: var(--dvp-primary-soft, #dcefeb);
+  --color-navy-100: color-mix(in srgb, var(--dvp-primary, #347f7b) 16%, white);
+  --color-navy-200: color-mix(in srgb, var(--dvp-primary, #347f7b) 28%, white);
+  --color-navy-500: var(--dvp-primary, #347f7b);
+  --color-navy-600: var(--dvp-primary, #347f7b);
+  --color-navy-700: var(--dvp-primary-strong, #236965);
+  --color-navy-800: color-mix(in srgb, var(--dvp-primary-strong, #236965) 82%, black);
+  --color-navy-900: var(--dvp-text, #1d344a);
+  --color-navy-950: color-mix(in srgb, var(--dvp-text, #1d344a) 86%, black);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--dvp-font-mono, ui-monospace, "Cascadia Mono", Consolas, monospace);
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.375rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply text-slate-800 antialiased;
+    letter-spacing: -0.01em;
+    background: var(--dvp-page-bg, #e8eef4);
+    background-attachment: fixed;
+  }
+  input[type="checkbox"] {
+    accent-color: var(--dvp-primary, #347f7b);
+  }
+}
+
+/* Clay surface utility — shared with the other platform workspaces. */
+@utility glass {
+  background: linear-gradient(145deg, var(--dvp-surface-solid, #f9fbfe), var(--dvp-surface-raised, #edf3f9));
+  border: 1px solid var(--dvp-border, rgba(255,255,255,.96));
+  box-shadow: var(--dvp-shadow-card, 10px 12px 26px rgba(65,89,119,.12), -8px -8px 22px rgba(255,255,255,.93), inset 0 1px 0 rgba(255,255,255,.95));
+}
+
+/* Tactile button primitive; component states are finalized by the shared contract. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--dvp-border-soft, #d4e0eb);
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--dvp-surface-solid, #f9fbfe), var(--dvp-surface-raised, #edf3f9));
+  box-shadow: var(--dvp-shadow-control, 3px 4px 9px rgba(70,94,122,.10), -3px -3px 9px rgba(255,255,255,.85));
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 180ms, color 180ms, transform 180ms, box-shadow 180ms;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+@layer components {
+  .card { @apply glass rounded-[22px]; }
+  .card-header { @apply flex items-center justify-between gap-3 px-5 py-4; border-bottom: 1px solid var(--dvp-border-soft, #d4e0eb); }
+  .card-title { @apply flex items-center gap-2 text-base font-semibold; color: var(--dvp-text, #1d344a); letter-spacing: -0.015em; }
+  .btn-primary { @apply btn text-white; background: linear-gradient(145deg, var(--dvp-primary, #347f7b), var(--dvp-primary-strong, #236965)); border-color: color-mix(in srgb, var(--dvp-primary, #347f7b) 58%, transparent); box-shadow: 5px 6px 13px color-mix(in srgb, var(--dvp-primary, #347f7b) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.22); }
+  .btn-secondary { @apply btn; color: var(--dvp-primary-strong, #236965); background: linear-gradient(145deg, var(--dvp-surface-solid, #f9fbfe), var(--dvp-primary-soft, #dcefeb)); }
+  .btn-danger { @apply btn; color: var(--dvp-danger, #b84e58); background: var(--dvp-danger-soft, #f4e5e5); }
+  .btn-ghost { @apply btn; color: var(--dvp-text, #1d344a); background: linear-gradient(145deg, var(--dvp-surface-solid, #f9fbfe), var(--dvp-surface-raised, #edf3f9)); }
+  .input { @apply w-full rounded-xl border px-3 py-2 text-sm outline-none; color: var(--dvp-text, #1d344a); background: var(--dvp-surface-inset, #e4ecf4); border-color: var(--dvp-border-soft, #d4e0eb); box-shadow: var(--dvp-shadow-pressed, inset 3px 4px 9px rgba(70,94,122,.13), inset -3px -3px 8px rgba(255,255,255,.82)); }
+  .input:focus { border-color: var(--dvp-primary, #347f7b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dvp-primary, #347f7b) 16%, transparent), var(--dvp-shadow-pressed); }
+  .cell-input { @apply w-full rounded-lg border px-2 py-1 text-sm outline-none; color: var(--dvp-text, #1d344a); background: transparent; border-color: transparent; }
+  .cell-input:focus { background: var(--dvp-surface-inset, #e4ecf4); border-color: var(--dvp-primary, #347f7b); }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
+
+/* Dark-mode Tailwind utility tokens: semantic colors remain semantic. */
+html[data-theme="dark"] {
+  --color-slate-50: #172638; --color-slate-100: #1b2b3e; --color-slate-200: #2c4056;
+  --color-slate-300: #526a81; --color-slate-400: #71889e; --color-slate-500: #9aafc2;
+  --color-slate-600: #b3c4d4; --color-slate-700: #c6d4e1; --color-slate-800: #dce6ef; --color-slate-900: #eef4f9;
+  --color-navy-50: #21424a; --color-navy-100: #244c53; --color-navy-200: #2d6268;
+  --color-navy-500: #82cfc6; --color-navy-600: #82cfc6; --color-navy-700: #a5e2da;
+  --color-navy-800: #b9eee6; --color-navy-900: #e6eff7; --color-navy-950: #f5f9fc;
+  --color-blue-50: #21404b; --color-blue-600: #82cfc6; --color-blue-700: #a5e2da;
+  --color-sky-50: #21404b; --color-sky-700: #a5e2da;
+  --color-indigo-50: #293b50; --color-indigo-700: #b0c4e4;
+  --color-violet-50: #30364e; --color-violet-800: #c3c7ec; --color-violet-900: #d7d9f4; --color-violet-950: #e7e8fa;
+  color-scheme: dark;
+}
+html[data-theme="dark"] select option { background: var(--dvp-surface-solid, #1d3044); color: var(--dvp-text, #e6eff7); }
+html[data-theme="dark"] input[type="checkbox"], html[data-theme="dark"] input[type="radio"] { accent-color: var(--dvp-primary, #82cfc6); }

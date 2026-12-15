@@ -1,0 +1,14 @@
+# Copy this file to dataset.yaml. Ensure every class has bounding-box labels.
+path: ./dataset
+train: images/train
+val: images/val
+
+names:
+  0: person
+  1: car
+  2: motorcycle
+  3: tree
+  4: building
+  5: pole
+  6: wire
+  7: crane

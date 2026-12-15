@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+    <link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts/local-fonts.css" /><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan AI Lokal dan ONNX — Drone Video Platform</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172b3d;background:#f1f5f9;line-height:1.65}
+    body{margin:0;padding:26px 16px}.wrap{max-width:980px;margin:auto;background:#fff;border:1px solid #dbe3ec;border-radius:20px;padding:28px 34px;box-shadow:0 10px 32px #1d355710}
+    h1{margin-top:0;font-size:28px}h2{margin-top:32px;border-bottom:1px solid #e5eaf0;padding-bottom:8px}h3{margin-bottom:6px}p,li{max-width:78ch}code,pre{font-family:Consolas,monospace;background:#eef3f8;border-radius:6px}code{padding:2px 5px}pre{padding:14px;overflow:auto;line-height:1.5}.note{background:#edf7ff;border-left:4px solid #1683c7;border-radius:8px;padding:12px 15px;margin:16px 0}.warn{background:#fff7e8;border-left-color:#d58a17}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #e5eaf0;padding:9px}a{color:#087f8c}.back{display:inline-block;margin-bottom:16px;font-weight:600}
+    @media(max-width:640px){.wrap{padding:20px 16px}h1{font-size:23px}table{font-size:13px}}
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body><main class="wrap">
+<a class="back" href="/trimmer/#/models">← Kembali ke Model AI</a>
+<h1>Panduan AI Lokal dan ONNX</h1>
+<p>Drone Video Platform memakai tiga lapisan terpisah: OpenCV untuk fitur visual dasar, YOLO melalui OpenCV DNN untuk bounding box objek, dan Ollama Vision untuk pemeriksaan semantik sejumlah frame terpilih.</p>
+<div class="note"><b>Yang penting:</b> ONNX adalah format model, bukan model yang otomatis tahu semua objek. File <code>.onnx</code> harus berisi bobot model yang sudah dilatih. File itu kemudian dijalankan oleh OpenCV DNN.</div>
+<h2>1. Memahami perbedaan komponen</h2>
+<table><tr><th>Komponen</th><th>Fungsi</th><th>Kebutuhan</th></tr>
+<tr><td>OpenCV</td><td>Blur, ketajaman, exposure, gerak, stabilitas, kemiripan frame.</td><td>Tidak perlu model tambahan.</td></tr>
+<tr><td>YOLO ONNX</td><td>Menemukan objek, mengeluarkan kotak, class ID, confidence.</td><td>File detector <code>.onnx</code>.</td></tr>
+<tr><td>Ollama Vision</td><td>Menafsirkan konteks frame seperti pepohonan, gedung, atau fase take-off.</td><td>Ollama + model vision, unduhan beberapa GB.</td></tr></table>
+<h2>2. Cara kerja YOLO ONNX</h2>
+<ol><li>OpenCV membaca frame video.</li><li>Frame dinormalisasi dan diberikan ke model YOLO ONNX.</li><li>Model mengeluarkan kandidat kotak objek dan skor kelas.</li><li>Aplikasi menyaring confidence dan menghapus kotak duplikat menggunakan NMS.</li><li>Hasil deteksi diteruskan ke analisis per video.</li></ol>
+<p>Format output yang dituju parser adalah raw YOLOv8/YOLO11 detection output. Contoh untuk 80 kelas dan input 640: <code>[1,84,8400]</code>. Tidak semua ONNX mempunyai bentuk output ini; segmentation, pose, end-to-end/NMS, atau varian lain dapat membutuhkan parser berbeda.</p>
+<h2>3. Contoh kelas dasar</h2>
+<p>YOLO COCO baseline mengenali kelas umum seperti <code>person</code>, <code>bicycle</code>, <code>car</code>, <code>motorcycle</code>, <code>bus</code>, dan <code>truck</code>. Pohon, gedung, dan kabel membutuhkan model yang memang dilatih memakai kelas tersebut. Mengetik nama kelas baru di UI tidak mengubah bobot model.</p>
+<h2>4. Menambahkan model</h2>
+<ol><li>Di menu Trimmer buka <b>AI dan Model Deteksi</b>.</li><li>Pada Langkah 2 pilih file ONNX.</li><li>Atur nama kelas hanya bila model custom; urutannya wajib sama persis dengan class ID saat training.</li><li>Tekan <b>Unggah, validasi file, dan aktifkan</b>.</li><li>Uji satu batch video drone dan periksa hasil bounding box sebelum menandai model tervalidasi.</li></ol>
+<div class="note warn"><b>Parser OK bukan berarti model akurat.</b> Pemeriksaan upload hanya membuktikan OpenCV dapat membaca dan menjalankan satu inferensi. Akurasi harus diukur dengan data drone berlabel.</div>
+<h2>5. Melatih model khusus</h2>
+<p>Untuk menambahkan pohon, gedung, kabel atau objek aerial kecil, kumpulkan foto/video drone, ekstrak frame, anotasi bounding box dengan CVAT/LabelImg, pisahkan training dan validation, lakukan fine-tuning, lalu ekspor menjadi ONNX. Training bersifat opsional dan lebih cocok dilakukan pada GPU yang memadai, bukan saat aplikasi mengedit video.</p>
+<pre>from ultralytics import YOLO
+model = YOLO("yolo11n.pt")
+model.train(data="dataset.yaml", epochs=50, imgsz=640, batch=4, workers=2)
+model.export(format="onnx", imgsz=640, simplify=True)</pre>
+<p>Periksa lisensi bobot/model sebelum penggunaan komersial atau redistribusi. Model Ultralytics yang relevan menggunakan ketentuan AGPL-3.0.</p>
+<h2>6. Bank referensi tidak sama dengan training YOLO</h2>
+<p>Bank referensi lokasi hanya menyimpan fitur visual dan label lokasi/area. Misalnya <b>Pelabuhan Merak → Dermaga 1</b>. Foto/video yang bagus membantu pencocokan lokasi dan preferensi visual, bukan menambah kelas detector dan tidak menghasilkan bounding box.</p>
+<h2>7. Ollama lokal</h2>
+<p>Installer menawarkan Ollama dan <code>qwen2.5vl:3b</code> secara terpisah. Model vision berukuran sekitar 3.2 GB dan menggunakan memori tambahan saat inferensi. Perangkat dengan RAM 2–4 GB sebaiknya tetap memakai OpenCV + ONNX tanpa mengaktifkan Ollama. Gunakan 3–6 frame semantik sebagai awal.</p>
+<h2>8. Startup</h2>
+<p>Pada startup pertama <code>start.bat</code> memanggil <code>SETUP_AI_STACK.bat</code>. Pengguna dapat menyetujui atau melewati unduhan YOLO11n dan Ollama. Unduhan dilakukan hanya jika komponen belum tersedia; startup normal berikutnya tidak mengulang unduhan. Installer bisa dijalankan manual kemudian.</p>
+<p><a href="/">Kembali ke menu utama</a></p>
+</main></body></html>

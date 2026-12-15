@@ -1,0 +1,575 @@
+/* Shared DVP interaction and surface tokens. Component layouts remain module-owned. */
+:root {
+  --dvp-surface: #ffffff;
+  --dvp-surface-muted: #f8fafc;
+  --dvp-canvas: #f1f5f9;
+  --dvp-border: #e2e8f0;
+  --dvp-text: #1e293b;
+  --dvp-muted: #64748b;
+  --dvp-primary: #2563eb;
+  --dvp-accent: #0e7490;
+  --dvp-radius: 12px;
+  --dvp-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .035);
+  --dvp-motion-fast: 140ms;
+  --dvp-motion-normal: 200ms;
+}
+html[data-theme="dark"] {
+  --dvp-surface: #171b22;
+  --dvp-surface-muted: #1d232c;
+  --dvp-canvas: #101318;
+  --dvp-border: #2a313c;
+  --dvp-text: #eef1f5;
+  --dvp-muted: #a1aab6;
+  --dvp-primary: #8ab4ff;
+  --dvp-accent: #5ec8c1;
+  --dvp-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+:where(button, a, input, select, textarea, summary) { -webkit-tap-highlight-color: transparent; }
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dvp-primary) 78%, transparent);
+  outline-offset: 2px;
+}
+:where(button, input, select, textarea):disabled { cursor: not-allowed; }
+:where(button, a, input, select, textarea) { transition-duration: var(--dvp-motion-fast); }
+:where(dialog, [role="dialog"], .modal, .modal-bg, .modal-backdrop, .dialog-backdrop) { color-scheme: inherit; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (forced-colors: active) {
+  :where(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid Highlight; }
+}
+
+/* Modal surface and transitions are shared; content sizing remains module-specific. */
+:where(.modal, [role="dialog"]) { color: var(--dvp-text); }
+:where(.modal-backdrop, .modal-bg) {
+  background: rgba(15, 39, 71, .34);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html[data-theme="dark"] :where(.modal-backdrop, .modal-bg) { background: rgba(0, 0, 0, .56); }
+.modal-bg { animation: dvp-shared-overlay-in var(--dvp-motion-normal) ease-out both; }
+.modal-bg > .modal {
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .18), var(--dvp-shadow);
+}
+:where(.modal, [role="dialog"]) :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--dvp-primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-bg, .modal-bg > .modal { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------
+   DVP Rev30: visual parity with the Trimmer workspace.
+   Keep each editor's specialized layout, but unify surfaces, controls,
+   overlay behavior, focus treatment and motion across all entry points.
+   --------------------------------------------------------------------- */
+:root {
+  --dvp-canvas: #f4f6f8;
+  --dvp-surface: rgba(255,255,255,.88);
+  --dvp-surface-muted: #f8fafc;
+  --dvp-border: #e2e8f0;
+  --dvp-text: #1e293b;
+  --dvp-muted: #64748b;
+  --dvp-accent: #147d83;
+  --dvp-accent-strong: #116b70;
+  --dvp-radius: 16px;
+  --dvp-radius-lg: 22px;
+  --dvp-shadow: 0 1px 2px rgba(15,39,71,.04), 0 8px 24px rgba(15,39,71,.055);
+  --dvp-glass-blur: saturate(180%) blur(18px);
+}
+html[data-theme="dark"] {
+  --dvp-canvas: #101318;
+  --dvp-surface: rgba(30,34,42,.92);
+  --dvp-surface-muted: #1d232c;
+  --dvp-border: #303946;
+  --dvp-text: #eef1f5;
+  --dvp-muted: #a1aab6;
+  --dvp-accent: #5ec8c1;
+  --dvp-accent-strong: #77d9d0;
+  --dvp-shadow: 0 10px 34px rgba(0,0,0,.28);
+}
+
+/* Common interaction contract */
+:where(button, a, input, select, textarea, summary) { -webkit-tap-highlight-color: transparent; }
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dvp-accent) 62%, transparent);
+  outline-offset: 3px;
+}
+:where(button, input, select, textarea):disabled { cursor: not-allowed !important; opacity: .55; }
+:where(button, a) { touch-action: manipulation; }
+:where(.src-app-shell, .min-h-screen, .home, .ed) { color: var(--dvp-text); }
+
+/* Compiler theme and surface palette now follows Trimmer; timeline semantics remain intact. */
+body:has(.home), body:has(.ed) {
+  --bg: #f4f6f8;
+  --bg-1: rgba(255,255,255,.90);
+  --bg-2: #f8fafc;
+  --bg-3: #eef2f6;
+  --bg-4: #e2e8f0;
+  --line: #e2e8f0;
+  --line-2: #cbd5e1;
+  --text: #1e293b;
+  --text-2: #334155;
+  --muted: #64748b;
+  --accent: #147d83;
+  --accent-2: #147d83;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+}
+html[data-theme="dark"] body:has(.home), html[data-theme="dark"] body:has(.ed) {
+  --bg: #101318;
+  --bg-1: rgba(30,34,42,.94);
+  --bg-2: #1d232c;
+  --bg-3: #252d38;
+  --bg-4: #303946;
+  --line: #303946;
+  --line-2: #465363;
+  --text: #eef1f5;
+  --text-2: #d5dbe4;
+  --muted: #a1aab6;
+  --accent: #5ec8c1;
+  --accent-2: #77d9d0;
+  color-scheme: dark;
+}
+body:has(.home) .home { background: transparent; }
+body:has(.home) .home-new, body:has(.home) .pcard,
+body:has(.ed) .toolbar, body:has(.ed) .panel, body:has(.ed) .inspector,
+body:has(.ed) .media-bin, body:has(.ed) .timeline-panel {
+  background: var(--bg-1);
+  border-color: var(--line);
+  box-shadow: var(--dvp-shadow);
+}
+body:has(.home) .btn, body:has(.ed) .btn { border-radius: 999px; min-height: 32px; }
+body:has(.home) .btn.primary, body:has(.ed) .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+body:has(.home) .topnav { background: var(--bg-1); border-color: var(--line); box-shadow: var(--dvp-shadow); }
+body:has(.home) .topnav .on { background: color-mix(in srgb, var(--accent) 12%, var(--bg-1)); color: var(--accent); }
+body:has(.home) input, body:has(.home) select, body:has(.ed) input:not([type="range"]),
+body:has(.ed) select, body:has(.ed) textarea {
+  border-radius: 10px;
+  border-color: var(--line-2);
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+/* Downloader and Sources now share the same Trimmer-like glass / teal system. */
+body:has(.min-h-screen) { background: var(--dvp-canvas) !important; color: var(--dvp-text) !important; }
+.min-h-screen .glass, .min-h-screen .card {
+  background: var(--dvp-surface) !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: var(--dvp-radius-lg) !important;
+  box-shadow: var(--dvp-shadow), inset 0 1px 0 rgba(255,255,255,.42) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important;
+  backdrop-filter: var(--dvp-glass-blur) !important;
+}
+.min-h-screen button[class*="btn-"], .min-h-screen .btn-secondary, .min-h-screen .btn-primary,
+.min-h-screen .btn-danger, .min-h-screen .btn-ghost {
+  border-radius: 999px !important;
+  transition: transform var(--dvp-motion-fast) ease, background var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease !important;
+}
+.min-h-screen button[class*="btn-"]:hover:not(:disabled) { transform: translateY(-1px); }
+.min-h-screen button[class*="btn-"]:active:not(:disabled) { transform: scale(.98); }
+.min-h-screen .input, .min-h-screen .cell-input {
+  border-radius: 11px !important;
+  border-color: var(--dvp-border) !important;
+  background: color-mix(in srgb, var(--dvp-surface-muted) 88%, transparent) !important;
+  color: var(--dvp-text) !important;
+}
+html[data-theme="dark"] .min-h-screen .text-slate-900,
+html[data-theme="dark"] .min-h-screen .text-slate-800,
+html[data-theme="dark"] .min-h-screen .text-slate-700 { color: var(--dvp-text) !important; }
+html[data-theme="dark"] .min-h-screen .text-slate-600,
+html[data-theme="dark"] .min-h-screen .text-slate-500 { color: var(--dvp-muted) !important; }
+html[data-theme="dark"] .min-h-screen .bg-white,
+html[data-theme="dark"] .min-h-screen .bg-slate-50 { background: var(--dvp-surface-muted) !important; }
+html[data-theme="dark"] .min-h-screen .border-slate-100,
+html[data-theme="dark"] .min-h-screen .border-slate-200 { border-color: var(--dvp-border) !important; }
+
+.src-card {
+  border-radius: var(--dvp-radius-lg) !important;
+  box-shadow: var(--dvp-shadow) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important;
+  backdrop-filter: var(--dvp-glass-blur) !important;
+}
+.src-btn, .mini, .src-tabs button { border-radius: 999px !important; }
+.src-tabs button.active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dvp-accent) 20%, transparent); }
+.src-admin-sidebar, .src-admin-topbar { background: var(--dvp-surface) !important; border-color: var(--dvp-border) !important; }
+html[data-theme="dark"] .src-admin-link.active { background: rgba(94,200,193,.13) !important; color: var(--dvp-accent) !important; border-color: rgba(94,200,193,.2) !important; }
+
+/* Shared modal shell: Trimmer, Downloader, Compiler and Sources. */
+:where(.modal-backdrop, .modal-bg, .dvp-dialog-backdrop, .src-dialog-backdrop) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 22px);
+  background: rgba(15,39,71,.34);
+  -webkit-backdrop-filter: blur(7px) saturate(125%);
+  backdrop-filter: blur(7px) saturate(125%);
+}
+html[data-theme="dark"] :where(.modal-backdrop, .modal-bg, .dvp-dialog-backdrop, .src-dialog-backdrop) { background: rgba(0,0,0,.62); }
+:where(.modal-backdrop .modal, .modal-bg .modal, .dvp-dialog, .src-dialog) {
+  color: var(--dvp-text);
+  background: var(--dvp-surface);
+  border: 1px solid var(--dvp-border);
+  border-radius: 22px;
+  box-shadow: 0 26px 76px rgba(15,39,71,.2), var(--dvp-shadow);
+  -webkit-backdrop-filter: var(--dvp-glass-blur);
+  backdrop-filter: var(--dvp-glass-blur);
+}
+.dvp-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(90dvh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dvp-dialog-wide { width: min(860px, calc(100vw - 24px)); }
+.dvp-dialog-head, .src-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--dvp-border);
+}
+.dvp-dialog-head h2, .src-dialog-head h2 { margin: 0; color: var(--dvp-text); font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+.dvp-dialog-close, .src-dialog-close {
+  width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center;
+  border: 1px solid var(--dvp-border); border-radius: 50%; background: var(--dvp-surface-muted);
+  color: var(--dvp-muted); cursor: pointer; font-size: 21px; line-height: 1;
+}
+.dvp-dialog-body, .src-dialog-body { overflow: auto; padding: 17px 20px; color: var(--dvp-text); }
+.dvp-dialog-foot, .src-dialog-foot {
+  display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 12px 20px 16px; border-top: 1px solid var(--dvp-border);
+}
+.dvp-dialog-button, .src-dialog-button {
+  min-height: 36px; padding: 7px 16px; border: 1px solid transparent; border-radius: 999px;
+  font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: transform .14s ease, background .14s ease;
+}
+.dvp-dialog-button.primary, .src-dialog-button.primary { background: var(--dvp-accent); color: white; }
+.dvp-dialog-button.danger, .src-dialog-button.danger { background: #dc2626; color: white; }
+.dvp-dialog-button.secondary, .src-dialog-button.secondary { background: var(--dvp-surface-muted); border-color: var(--dvp-border); color: var(--dvp-text); }
+.dvp-dialog-button:hover:not(:disabled), .src-dialog-button:hover:not(:disabled) { transform: translateY(-1px); }
+.dvp-dialog-sheet-backdrop { justify-content: flex-end; }
+.dvp-dialog-sheet { width: min(460px, calc(100vw - 20px)); height: calc(100dvh - 24px); max-height: none; margin: 12px; border-radius: 24px; overflow-y: auto; display: block; }
+.modal-backdrop .modal, .modal-bg .modal { max-height: min(90dvh, 900px); }
+.modal-bg .modal { width: min(880px, calc(100vw - 24px)); overflow: auto; }
+.modal-backdrop .modal { display: flex; flex-direction: column; overflow: hidden; }
+.modal-backdrop .modal-body { overflow: auto; }
+:where(.modal-head, .modal-bg .modal-head) { border-color: var(--dvp-border); }
+
+@media (max-width: 640px) {
+  .dvp-dialog { width: calc(100vw - 18px); max-height: calc(100dvh - 18px); border-radius: 18px; }
+  .dvp-dialog-head, .src-dialog-head { padding: 14px 15px 10px; }
+  .dvp-dialog-body, .src-dialog-body { padding: 14px 15px; }
+  .dvp-dialog-foot, .src-dialog-foot { padding: 11px 15px 14px; }
+  .dvp-dialog-sheet { width: calc(100vw - 12px); height: calc(100dvh - 12px); margin: 6px; border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.modal-backdrop, .modal-bg, .dvp-dialog-backdrop, .src-dialog-backdrop),
+  :where(.modal-backdrop .modal, .modal-bg .modal, .dvp-dialog, .src-dialog) { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  :where(.dvp-dialog, .src-dialog, .modal) { border: 1px solid CanvasText; }
+}
+
+/* Shared modal form controls and panel polish (Rev30). */
+.dvp-dialog-field {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--dvp-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.dvp-dialog-field input, .dvp-dialog-field textarea, .dvp-dialog-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--dvp-border);
+  border-radius: 11px;
+  background: var(--dvp-surface-muted);
+  color: var(--dvp-text);
+  font: inherit;
+  font-weight: 450;
+}
+.dvp-dialog :where(p, li) { line-height: 1.65; }
+.dvp-dialog-close:hover:not(:disabled), .src-dialog-close:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--dvp-accent) 42%, var(--dvp-border));
+  color: var(--dvp-accent);
+}
+.src-dialog { width: min(540px, calc(100vw - 24px)); max-height: min(88dvh, 760px); overflow: auto; }
+.src-dialog-body p { margin: 0; line-height: 1.65; white-space: pre-line; }
+.src-tabs [role="tab"] { min-height: 36px; }
+.src-panel[role="tabpanel"]:focus-visible { outline-offset: 4px; }
+.dvp-dialog-sheet-backdrop { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .src-dialog-backdrop, .src-dialog { animation: none !important; }
+}
+
+/* Module-specific token mappings: keep downloader and compiler accents aligned with Trimmer. */
+body:has(.min-h-screen) {
+  --color-navy-50: #e8f5f4;
+  --color-navy-100: #d1ecea;
+  --color-navy-200: #a5d9d6;
+  --color-navy-500: #147d83;
+  --color-navy-600: #147d83;
+  --color-navy-700: #116b70;
+  --color-navy-800: #0d5b5f;
+  --color-navy-900: #1e293b;
+}
+html[data-theme="dark"] body:has(.min-h-screen) {
+  --color-navy-50: rgba(94,200,193,.12);
+  --color-navy-100: rgba(94,200,193,.18);
+  --color-navy-200: rgba(94,200,193,.3);
+  --color-navy-500: #5ec8c1;
+  --color-navy-600: #5ec8c1;
+  --color-navy-700: #77d9d0;
+  --color-navy-800: #9ae6df;
+  --color-navy-900: #eef1f5;
+}
+.min-h-screen .btn-primary {
+  background: var(--dvp-accent) !important;
+  color: #fff !important;
+  border-color: var(--dvp-accent) !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--dvp-accent) 22%, transparent) !important;
+}
+.min-h-screen .btn-secondary, .min-h-screen .btn-ghost {
+  color: var(--dvp-accent) !important;
+  border-color: color-mix(in srgb, var(--dvp-accent) 17%, var(--dvp-border)) !important;
+}
+.min-h-screen .btn-secondary { background: color-mix(in srgb, var(--dvp-accent) 9%, var(--dvp-surface)) !important; }
+.min-h-screen .btn-danger {
+  color: #b42318 !important;
+  background: rgba(220,38,38,.09) !important;
+  border-color: rgba(220,38,38,.18) !important;
+}
+html[data-theme="dark"] .min-h-screen .btn-danger { color: #ff9b94 !important; background: rgba(220,38,38,.18) !important; }
+.min-h-screen :is(input, select, textarea, .input, .cell-input):focus-visible {
+  border-color: var(--dvp-accent) !important;
+  outline-color: var(--dvp-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dvp-accent) 16%, transparent) !important;
+}
+.min-h-screen .card-title { color: var(--dvp-text) !important; }
+.min-h-screen .badge-ok { color: #087443; background: rgba(22,163,74,.1); }
+.min-h-screen .badge-info { color: var(--dvp-accent); background: color-mix(in srgb, var(--dvp-accent) 10%, transparent); }
+html[data-theme="dark"] .min-h-screen .badge-ok { color: #75d8a5; background: rgba(22,163,74,.18); }
+
+/* Compiler keeps semantic track colors, but chrome, controls and progress match Trimmer. */
+body:has(.home) .home { background: transparent !important; }
+body:has(.ed) .toolbar, body:has(.ed) .panel, body:has(.ed) .inspector,
+body:has(.ed) .media-bin, body:has(.ed) .timeline-panel, body:has(.ed) .tl-top,
+body:has(.ed) .tl-ruler-row, body:has(.ed) .tl-head { color: var(--text); }
+body:has(.ed) .tb.primary, body:has(.ed) .btn.primary { background: var(--accent); border-color: var(--accent); }
+body:has(.ed) .btn.on, body:has(.ed) .ib.on, body:has(.ed) .qual button.on {
+  color: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+  background: color-mix(in srgb, var(--accent) 11%, var(--bg-1));
+}
+body:has(.ed) .bar i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+body:has(.ed) .toolbar :is(button, a):hover:not(:disabled) { transition: background var(--dvp-motion-fast) ease, color var(--dvp-motion-fast) ease, transform var(--dvp-motion-fast) ease; }
+body:has(.home) .pcard, body:has(.home) .home-new { transition: border-color var(--dvp-motion-normal) ease, box-shadow var(--dvp-motion-normal) ease, transform var(--dvp-motion-fast) ease; }
+body:has(.home) .pcard:hover { transform: translateY(-1px); }
+
+/* Sources focus, form, active navigation and toast tokens. */
+.src-admin-link.active { background: color-mix(in srgb, var(--dvp-accent) 10%, transparent) !important; color: var(--dvp-accent) !important; }
+.src-card :is(input:not([type=checkbox]), select, textarea):focus-visible {
+  border-color: var(--dvp-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dvp-accent) 14%, transparent) !important;
+}
+.src-tabs [role=tab][aria-selected="true"] { color: var(--dvp-accent) !important; }
+.src-btn.primary { background: var(--dvp-accent) !important; }
+.src-toast.good { background: color-mix(in srgb, #16a34a 13%, var(--dvp-surface)); color: #166534; }
+html[data-theme="dark"] .src-toast.good { color: #86efac; }
+
+/* Platform navigation uses the same teal active state and soft interaction. */
+.nav-link.active { color: var(--dvp-accent) !important; box-shadow: inset 2px 0 var(--dvp-accent) !important; }
+.nav-link:hover { background: color-mix(in srgb, var(--dvp-accent) 7%, var(--background)); }
+html[data-theme="dark"] .nav-link.active { color: var(--dvp-accent) !important; }
+
+
+/* Rev32 modal parity: every module uses the same shell as the Trimmer. */
+:where(.modal-backdrop, .modal-bg, .dvp-dialog-backdrop, .src-dialog-backdrop) {
+  position: fixed !important; inset: 0 !important; z-index: 1000 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  padding: clamp(10px, 2vw, 22px) !important;
+  background: rgba(15,39,71,.34) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(125%) !important;
+  backdrop-filter: blur(7px) saturate(125%) !important;
+}
+html[data-theme="dark"] :where(.modal-backdrop, .modal-bg, .dvp-dialog-backdrop, .src-dialog-backdrop) { background: rgba(0,0,0,.62) !important; }
+:where(.modal-backdrop > .modal, .modal-bg > .modal, .dvp-dialog-backdrop > .dvp-dialog, .src-dialog-backdrop > .src-dialog) {
+  width: min(560px, calc(100vw - 24px)) !important; max-width: min(560px, calc(100vw - 24px)) !important;
+  max-height: min(90dvh, 900px) !important; margin: 0 !important; padding: 0 !important;
+  display: flex !important; flex-direction: column !important; overflow: hidden !important;
+  color: var(--dvp-text) !important; background: var(--dvp-surface) !important;
+  border: 1px solid var(--dvp-border) !important; border-radius: 16px !important;
+  box-shadow: 0 26px 76px rgba(15,39,71,.20), var(--dvp-shadow) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important; backdrop-filter: var(--dvp-glass-blur) !important;
+}
+:where(.modal-backdrop > .modal.modal-wide, .modal-bg > .modal.modal-wide, .dvp-dialog-backdrop > .dvp-dialog-wide, .src-dialog-backdrop > .src-dialog.modal-wide) {
+  width: min(860px, calc(100vw - 24px)) !important; max-width: min(860px, calc(100vw - 24px)) !important;
+}
+:where(.modal-head, .dvp-dialog-head, .src-dialog-head) {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 12px !important; padding: 16px 20px 12px !important;
+  border-bottom: 1px solid var(--dvp-border) !important; font-weight: 650;
+}
+:where(.modal-head h3, .modal-head h2, .dvp-dialog-head h2, .src-dialog-head h2) {
+  margin: 0 !important; color: var(--dvp-text) !important; font-size: 16px !important;
+  line-height: 1.35 !important; font-weight: 700 !important; letter-spacing: -.02em !important;
+}
+:where(.modal-body, .dvp-dialog-body, .src-dialog-body) {
+  min-height: 0; overflow: auto !important; padding: 17px 20px !important; color: var(--dvp-text) !important;
+}
+:where(.modal-foot, .dvp-dialog-foot, .src-dialog-foot) {
+  display: flex !important; justify-content: flex-end !important; align-items: center !important;
+  flex-wrap: wrap !important; gap: 8px !important; padding: 12px 20px 16px !important;
+  border-top: 1px solid var(--dvp-border) !important;
+}
+:where(.modal-backdrop .modal-head button, .dvp-dialog-head button, .src-dialog-head button) { flex: 0 0 auto; }
+:where(.dvp-dialog-sheet-backdrop) { justify-content: center !important; }
+:where(.dvp-dialog-sheet) { width: auto !important; height: auto !important; max-height: inherit !important; margin: 0 !important; border-radius: 16px !important; overflow: hidden !important; }
+@media (max-width: 640px) {
+  :where(.modal-backdrop > .modal, .modal-bg > .modal, .dvp-dialog-backdrop > .dvp-dialog, .src-dialog-backdrop > .src-dialog) {
+    width: calc(100vw - 18px) !important; max-width: calc(100vw - 18px) !important; max-height: calc(100dvh - 18px) !important; border-radius: 16px !important;
+  }
+  :where(.modal-head, .dvp-dialog-head, .src-dialog-head) { padding: 14px 15px 10px !important; }
+  :where(.modal-body, .dvp-dialog-body, .src-dialog-body) { padding: 14px 15px !important; }
+  :where(.modal-foot, .dvp-dialog-foot, .src-dialog-foot) { padding: 11px 15px 14px !important; }
+}
+
+/* Rev33: canonical modal controls, shared with the Trimmer in every entry point. */
+.modal-backdrop .modal-head .btn-icon {
+  width: 34px !important; height: 34px !important; min-width: 34px !important;
+  display: inline-grid !important; place-items: center !important;
+  border: 1px solid var(--dvp-border) !important; border-radius: 10px !important;
+  background: var(--dvp-surface-muted) !important; color: var(--dvp-muted) !important;
+  font: inherit !important; font-size: 22px !important; line-height: 1 !important;
+  padding: 0 !important; cursor: pointer !important;
+}
+.modal-backdrop .modal-head .btn-icon:hover:not(:disabled) {
+  color: var(--dvp-text) !important; border-color: var(--dvp-primary) !important;
+  background: color-mix(in srgb, var(--dvp-primary) 8%, var(--dvp-surface)) !important;
+}
+.modal-backdrop .modal-head .btn-icon:disabled { opacity: .45 !important; cursor: not-allowed !important; }
+.modal-foot .modal-action {
+  min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; padding: 7px 15px; border: 1px solid var(--dvp-border);
+  border-radius: 10px; background: var(--dvp-surface-muted); color: var(--dvp-text);
+  font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
+  transition: transform .14s ease, background .14s ease, border-color .14s ease;
+}
+.modal-foot .modal-action.primary { border-color: var(--dvp-accent); background: var(--dvp-accent); color: #fff; }
+.modal-foot .modal-action.danger { border-color: #dc2626; background: #dc2626; color: #fff; }
+.modal-foot .modal-action.secondary { background: var(--dvp-surface-muted); color: var(--dvp-text); }
+.modal-foot .modal-action:hover:not(:disabled) { transform: translateY(-1px); }
+.modal-foot .modal-action:disabled { opacity: .5; cursor: not-allowed; }
+.modal-body > :first-child { margin-top: 0; }
+.modal-body > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .modal-foot .modal-action { min-height: 38px; }
+}
+
+/* Rev33 hotfix: one authoritative Trimmer-style modal surface for every module.
+   Keep these selectors stronger than legacy module-local .modal rules. */
+.modal-backdrop {
+  position: fixed !important; inset: 0 !important; z-index: 1000 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  padding: clamp(10px, 2vw, 20px) !important;
+  background: rgba(0,0,0,.22) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(140%) !important;
+  backdrop-filter: blur(7px) saturate(140%) !important;
+}
+html[data-theme="dark"] .modal-backdrop { background: rgba(0,0,0,.55) !important; }
+.modal-backdrop > .modal {
+  width: min(560px, calc(100vw - 24px)) !important; max-width: min(560px, calc(100vw - 24px)) !important;
+  max-height: min(90dvh, 900px) !important; min-height: 0 !important;
+  display: flex !important; flex-direction: column !important; overflow: hidden !important;
+  margin: 0 !important; padding: 0 !important;
+  color: var(--dvp-text) !important; background: var(--dvp-surface) !important;
+  border: 1px solid var(--dvp-border) !important; border-radius: 16px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.16), var(--dvp-shadow) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important; backdrop-filter: var(--dvp-glass-blur) !important;
+  transform-origin: center !important;
+}
+.modal-backdrop > .modal.modal-wide {
+  width: min(1000px, calc(100vw - 24px)) !important; max-width: min(1000px, calc(100vw - 24px)) !important;
+}
+.modal-backdrop > .modal > .modal-head {
+  flex: 0 0 auto !important; display: flex !important; align-items: center !important;
+  justify-content: space-between !important; gap: 12px !important;
+  padding: 18px 22px 6px !important; border: 0 !important;
+  background: transparent !important; color: var(--dvp-text) !important;
+}
+.modal-backdrop > .modal > .modal-head h3 {
+  min-width: 0 !important; margin: 0 !important; color: var(--dvp-text) !important;
+  font-size: 19px !important; line-height: 1.35 !important; font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+.modal-backdrop > .modal > .modal-head .btn-icon {
+  width: 34px !important; height: 34px !important; min-width: 34px !important; flex: 0 0 34px !important;
+  display: inline-grid !important; place-items: center !important;
+  border: 1px solid var(--dvp-border) !important; border-radius: 10px !important;
+  background: var(--dvp-surface-muted) !important; color: var(--dvp-muted) !important;
+  font: inherit !important; font-size: 22px !important; line-height: 1 !important; padding: 0 !important;
+  cursor: pointer !important;
+}
+.modal-backdrop > .modal > .modal-head .btn-icon:hover:not(:disabled) {
+  color: var(--dvp-text) !important; border-color: var(--dvp-accent) !important;
+  background: color-mix(in srgb, var(--dvp-accent) 8%, var(--dvp-surface)) !important;
+}
+.modal-backdrop > .modal > .modal-body {
+  flex: 1 1 auto !important; min-height: 0 !important; overflow: auto !important;
+  padding: 10px 22px 16px !important; color: var(--dvp-text) !important;
+}
+.modal-backdrop > .modal > .modal-foot {
+  flex: 0 0 auto !important; display: flex !important; align-items: center !important;
+  justify-content: flex-end !important; flex-wrap: wrap !important; gap: 8px !important;
+  padding: 14px 22px !important; border-top: 1px solid var(--dvp-border) !important;
+  background: transparent !important;
+}
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action) {
+  min-height: 36px !important; display: inline-flex !important; align-items: center !important;
+  justify-content: center !important; gap: 7px !important; padding: 8px 16px !important;
+  border: 1px solid var(--dvp-border) !important; border-radius: 999px !important;
+  background: var(--dvp-surface-muted) !important; color: var(--dvp-text) !important;
+  font: inherit !important; font-size: 13px !important; font-weight: 650 !important;
+  line-height: 1.25 !important; text-decoration: none !important; cursor: pointer !important;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease !important;
+}
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action).primary,
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action).btn-primary {
+  border-color: var(--dvp-accent) !important; background: var(--dvp-accent) !important; color: #fff !important;
+}
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action).danger,
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action).btn-danger {
+  border-color: #dc2626 !important; background: #dc2626 !important; color: #fff !important;
+}
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action):hover:not(:disabled) { transform: translateY(-1px) !important; }
+.modal-backdrop > .modal > .modal-foot :is(button, a, .modal-action):disabled { opacity: .5 !important; cursor: not-allowed !important; }
+.modal-backdrop > .modal :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--dvp-accent) !important; outline-offset: 3px !important; }
+.modal-backdrop > .modal .modal-body > :first-child { margin-top: 0; }
+.modal-backdrop > .modal .modal-body > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .modal-backdrop { padding: 9px !important; }
+  .modal-backdrop > .modal, .modal-backdrop > .modal.modal-wide {
+    width: calc(100vw - 18px) !important; max-width: calc(100vw - 18px) !important;
+    max-height: calc(100dvh - 18px) !important; border-radius: 16px !important;
+  }
+  .modal-backdrop > .modal > .modal-head { padding: 14px 15px 6px !important; }
+  .modal-backdrop > .modal > .modal-head h3 { font-size: 17px !important; }
+  .modal-backdrop > .modal > .modal-body { padding: 10px 15px 14px !important; }
+  .modal-backdrop > .modal > .modal-foot { padding: 11px 15px 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop, .modal-backdrop > .modal { animation: none !important; transition: none !important; }
+}

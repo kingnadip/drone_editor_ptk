@@ -1,0 +1,42 @@
+{
+  "sequence_name": "DVP_MASTER",
+  "video_track_index": 0,
+  "audio_track_index": 0,
+  "overlay_track_index": 2,
+  "track_labels": {
+    "V1": "Footage drone utama (plugin overwrite mulai 00:00)",
+    "V2_PLUS": "Logo, grafis, MOGRT, lower-third, watermark",
+    "A1": "Audio sumber",
+    "A2_PLUS": "Musik dan ambience template"
+  },
+  "sequence_duration_seconds": "job.duration_seconds (10-60, kelipatan 5)",
+  "schema_version": 2,
+  "workspace_subfolders": [
+    "00 Exports",
+    "01 Script Working Files",
+    "02 RAW",
+    "03 MUSIC",
+    "04 Graphics",
+    "06 SFX",
+    "07 Templates"
+  ],
+  "metadata_fields": [
+    "DAY_NAME",
+    "EVENT_DATE",
+    "EVENT_TIME",
+    "NODE",
+    "LOCATION",
+    "TRAFFIC",
+    "WEATHER",
+    "TRAFFIC_ENGINEERING"
+  ],
+  "mogrt_bindings": [],
+  "note": "Isi mogrt_bindings sesuai nama clip/track dan nama parameter MOGRT template aktual. Bila kosong, text manifest tetap dibuat otomatis untuk project ini.",
+  "metadata_overlay": {
+    "enabled_by_default": true,
+    "asset_pattern": "04 Graphics/AutoMetadata_<source>.png",
+    "track_index": 2,
+    "note": "Overlay PNG transparan dibuat per sumber oleh Python. Pastikan sequence master memiliki V3 atau ubah track index di automation/config.json."
+  },
+  "template_media_strategy": "Project master dan salinan project ditempatkan di 01 Script Working Files; pustaka aset tetap di adobe/master_library sebagai sumber stabil dan disalin ke folder workspace untuk arsip. Hindari memindahkan/rename file sumber pustaka setelah membuat master project."
+}

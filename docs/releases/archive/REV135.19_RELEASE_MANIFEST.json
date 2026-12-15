@@ -1,0 +1,24 @@
+{
+  "version": "135.19",
+  "base": "135.18",
+  "title": "AI Analysis, Trimmer Quality Gate, PostgreSQL Schema Repair",
+  "changed_files": [
+    "backend/app/services/ai_analysis_queue.py",
+    "backend/app/services/strategy_postgres.py",
+    "backend/app/services/ai_service.py",
+    "backend/app/services/selection_service.py",
+    "backend/app/workers/batch_worker.py",
+    "backend/tests/test_rev13519_hotfixes.py",
+    "VERSION.txt",
+    "REV135.19_IMPLEMENTATION.md"
+  ],
+  "notes": "Read-only PostgreSQL schema discovery; no live DB credentials or records included.",
+  "validation": {
+    "compileall": "passed",
+    "focused_tests": "33 passed, 1 legacy test deselected",
+    "dynamic_schema_smoke_test": "passed",
+    "full_suite": "not completed within 120-second execution limit",
+    "live_postgres": "not tested in build environment",
+    "real_footage_quality": "not tested in build environment"
+  }
+}

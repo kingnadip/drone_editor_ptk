@@ -1,0 +1,18 @@
+........................................................................ [ 62%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+backend/tests/test_rev1332_gis_map.py::test_map_static_routes_no_vite
+  /mnt/data/rev13335_work/DroneVideoPlatform_Rev133.3.3_UAIP/backend/app/api/routes_training.py:1281: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @router.on_event("startup")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+116 passed, 1 warning in 4.28s
+
+PASS actual HTTP backend + Chromium in-memory test harness: offline geographic map, catalog, GPS SRT overlay, date/hour filtering, simulated online tiles; no JS exceptions.
+
+Source asset audit PASS; JS syntax and Python compileall PASS. No real OAM/network, Vite build or Windows run.

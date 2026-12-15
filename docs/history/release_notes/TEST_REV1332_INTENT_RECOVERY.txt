@@ -1,0 +1,6 @@
+Linux focused regression; no real drone input, no Windows task registration, no external model download.
+..................................................                       [100%]
+50 passed in 5.77s
+PASS run 1: actual HTTP health -> STOP marker -> cooperative exit in 1.32s
+PASS run 2: actual HTTP health -> STOP marker -> cooperative exit in 1.22s
+PASS same SQLite data root opened after cooperative STOP; no user data involved.

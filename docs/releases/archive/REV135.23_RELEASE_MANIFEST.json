@@ -1,0 +1,85 @@
+{
+  "revision": "135.23",
+  "name": "DroneVideoPlatform Rev135.23 — Background Recovery & Build Preflight Repair",
+  "base": "Rev135.22",
+  "implementation": [
+    "hourly_reporting_zip_isolated_from_general_editing_zip",
+    "legacy_hourly_outputs_retained_in_hourly_reporting_bundle",
+    "strategy_sqlite_internal_import_errors_classified_as_local_import_failed",
+    "primary_task_scheduler_installer_enables_rtc_wake_and_wake_to_run",
+    "separate_short_lived_wake_recovery_task_wakes_supported_sleep_states",
+    "wake_recovery_honors_explicit_stop_marker_and_starts_main_supervisor_if_missing",
+    "stop_workflow_disables_and_unregisters_both_scheduler_tasks",
+    "supervisor_unmarked_child_exit_forces_restart_on_failure",
+    "background_recovery_reporting_source_contract_added"
+  ],
+  "lifecycle": {
+    "lock_screen": "backend remains active while Windows user session remains logged in",
+    "browser_close": "does not stop backend or durable queues",
+    "network_loss": "local SQLite jobs remain persisted; network-dependent work retries/reconciles after connectivity returns",
+    "backend_crash": "startup supervisor retries; Task Scheduler restarts unmarked runner exits",
+    "windows_restart": "automatic start at configured user logon; task uses Interactive principal for same-user DPAPI access",
+    "manual_sleep": "separate short-lived WakeToRun helper attempts to wake the PC on its 5-minute trigger; firmware/Modern Standby/Group Policy may prevent it",
+    "shutdown": "requires firmware RTC power-on or Wake-on-LAN; software cannot power on a fully shut down PC",
+    "intentional_stop": "STOP_24_7 writes stop.request and disables/unregisters both recovery tasks",
+    "forced_task_manager_termination": "cannot be reliably distinguished from crash/power loss by ordinary user-mode process; unmarked exits are treated as unexpected and recovered",
+    "human_browser_close": "does not stop background workers and does not trigger a browser reopen while the same supervisor instance remains alive"
+  },
+  "validation": {
+    "rev13516_hourly_shape_contract": "30/30 pass",
+    "rev13522_auto_export_contract": "11/11 pass",
+    "rev13523_recovery_reporting_contract": "12/12 pass",
+    "focused_backend_tests": "33 passed",
+    "python_compileall": "pass",
+    "actual_fastapi_restart_smoke": "2/2 pass; /api/health, /api/live, root and SQLite reopen",
+    "cooperative_stop_smoke": "2/2 pass",
+    "full_vite_build": "not_run_missing_project_node_modules (Vite/TypeScript/PostCSS unavailable in build container)",
+    "windows_powershell_task_scheduler_e2e": "not_run_non_windows_build_container",
+    "sleep_resume_and_rtc_wake": "requires target_pc_and_firmware_validation",
+    "shutdown_power_on": "requires motherboard_firmware_or_wake_on_lan_support"
+  },
+  "file_integrity": {
+    "base_revision": "135.22",
+    "baseline_files": 820,
+    "release_files": 824,
+    "removed_files": [],
+    "added_files": [
+      "REV135.23_IMPLEMENTATION.md",
+      "REV135.23_RELEASE_MANIFEST.json",
+      "frontend/scripts_test_rev13523_recovery_reporting.mjs",
+      "scripts/ops/wake_recovery.ps1"
+    ],
+    "changed_files": [
+      "README.md",
+      "REVNOTE.md",
+      "backend/app/services/reporting_service.py",
+      "backend/app/services/strategy_postgres.py",
+      "backend/tests/test_rev13513_reporting_persistence.py",
+      "backend/tests/test_rev13520_managed_outputs_and_strategy_schema.py",
+      "frontend/package.json",
+      "frontend/scripts_build_frontend.mjs",
+      "scripts/ops/install_24_7.ps1",
+      "scripts/ops/run_managed.ps1",
+      "scripts/ops/status_24_7.ps1",
+      "scripts/ops/stop_24_7.ps1"
+    ],
+    "sha256_changed_and_added": {
+      "README.md": "a055836232a5ed2d5a6961fae30d9763ff2a4831ec4536c3f4a1b7c827fd517d",
+      "REVNOTE.md": "4253ce1702c247dee08b35f77e733ace71253e7556072b26ac00329e81a0ecd8",
+      "backend/app/services/reporting_service.py": "a9ff505ab96bd429ae3d192f90dfc78b042e4c4705729873425fed8a6aa02930",
+      "backend/app/services/strategy_postgres.py": "ee8a1e9cf51de509a810b04b8cdd1062033b31afeb455ee937e18cfbcd04a2e8",
+      "backend/tests/test_rev13513_reporting_persistence.py": "c51be7fbafef041d94926a29f8f7121fed9b270ce8f74eed2acccc0d40fb957b",
+      "backend/tests/test_rev13520_managed_outputs_and_strategy_schema.py": "20fe957ef2d0e01bfd9c123dc5c28c4a5a7296a3e00ef658a56b152ae24dcb5f",
+      "frontend/package.json": "532413fdc2e3bda8b16ac03a5583b703bf8a22840f2db63648fc51c62dff57e6",
+      "frontend/scripts_build_frontend.mjs": "a3378e930cdc0209e56b98aee4aafc4eb2ec5c5a95b67f9d909cdaeaa258f453",
+      "scripts/ops/install_24_7.ps1": "9a79e7b92bd9ca4b383b62c810ffdf29a5b1d0a1f7b96f2bce015049397f7454",
+      "scripts/ops/run_managed.ps1": "2064a74d4276629e8bbebf39e67a13553e7aad6fc21f294aad4110e603d69f6e",
+      "scripts/ops/status_24_7.ps1": "89a7be087c51d4e43bc42b1a0a45bce426ab926cf5e9065c6e43f59db44a2f63",
+      "scripts/ops/stop_24_7.ps1": "c83441737ee2e19b3eb861943cd7d61dc3741fb423fb6fbad4266f8f27866ff8",
+      "REV135.23_IMPLEMENTATION.md": "ef4f90ee14f151b1364797b48779a93dd9a306a7797426187bceb8d6283c3b1e",
+      "frontend/scripts_test_rev13523_recovery_reporting.mjs": "6b925617581f0fa82c474b290e4dc00ee606dca6a586b6a9194ce3c663564f10",
+      "scripts/ops/wake_recovery.ps1": "5824b7cede4abde242807b55803b242d3e84b297bdc74e9de16df1bb44f16b1e"
+    },
+    "manifest_hash_note": "SHA-256 is provided for all changed files and added implementation/test files; this manifest excludes its own hash to avoid recursion."
+  }
+}

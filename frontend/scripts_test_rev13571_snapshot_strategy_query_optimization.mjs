@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const strategy = read("../backend/app/services/strategy_postgres.py");
+const queue = read("../backend/app/services/trimmer_operations.py");
+const editorial = read("../backend/app/services/editorial_pipeline.py");
+const batches = read("../backend/app/services/batch_service.py");
+const projectsRoute = read("../backend/app/api/routes_core.py");
+const batchRoute = read("../backend/app/api/routes_batch.py");
+const daily = read("../backend/app/services/daily_monitoring.py");
+const monitoring = read("../backend/app/services/monitoring_dashboard.py");
+const database = read("../backend/app/database/db.py");
+const uiBatches = read("../frontend/src/trimmer/pages/Batches.jsx");
+
+assert.match(strategy, /FULL_RECONCILE_SECONDS=86400/);
+assert.match(strategy, /FALLBACK_RECONCILE_SECONDS=300/);
+assert.match(strategy, /def _schema_for_sync/);
+assert.match(strategy, /def _select_delta_pages/);
+assert.match(strategy, /indexed_columns/);
+assert.match(strategy, /payload_hash/);
+assert.match(strategy, /def pipeline_progress/);
+assert.match(strategy, /ROW_NUMBER\(\) OVER/);
+assert.match(queue, /_QUEUE_STATUS_TTL_SECONDS = 120\.0/);
+assert.match(queue, /_load_completed_slot_context\(cfg, history_cutoff\)/);
+assert.match(queue, /queue-status-snapshot\.json/);
+assert.match(editorial, /def latest_auto_generated_plans/);
+assert.match(batches, /def _batch_stats_many/);
+assert.match(batches, /def list_batches\(project_id: int \| None = None, \*, include_groups: bool = True/);
+assert.match(batchRoute, /include_groups=False/);
+assert.match(projectsRoute, /list_batches\(project_id, include_groups=False\)/);
+assert.match(daily, /_cached_file_signature/);
+assert.match(daily, /_PERIOD_SUMMARY_TTL_SECONDS=1800\.0/);
+assert.match(daily, /_DAILY_PROJECTION_REFRESHING/);
+assert.match(monitoring, /_THROUGHPUT_TTL_SECONDS=60\.0/);
+assert.match(database, /ix_source_video_jobs_video_updated/);
+assert.match(database, /ix_source_videos_path_nocase/);
+assert.match(uiBatches, /usePolling\(queue\.reload, 60000\)/);
+
+console.log("Rev135.71 snapshot, PostgreSQL delta and query-shape contracts: PASS");

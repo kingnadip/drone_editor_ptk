@@ -1,0 +1,54 @@
+# Dependensi inti Drone Video Platform (diinstal otomatis oleh start.bat)
+# --- server ---
+fastapi>=0.115,<1.0
+uvicorn>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+python-dotenv>=1.0
+websockets>=12.0
+# --- modul Drone Video Trimmer ---
+numpy>=1.26
+opencv-python>=4.10
+psutil>=5.9
+# --- modul Drone Video Downloader ---
+yt-dlp[default]>=2026.11.23
+# --- Metadata graphic fallback / workspace automation ---
+Pillow>=10.0
+# Zona waktu lintas platform untuk fitur kalender lokal.
+tzdata>=2024.1
+
+# --- Import daftar sumber YouTube (Word DOCX dan Excel XLSX) ---
+python-docx>=1.1
+openpyxl>=3.1
+xlrd>=2.0
+python-pptx>=1.0
+pypdf>=5.0,<7.0
+
+# ONNX Runtime is optional; NanoDet baseline uses OpenCV DNN without ORT.
+# ByteTrack wrapper API is retained in Supervision 0.26–0.30; avoid 0.31+
+# unless the separate tracker API migration is applied.
+supervision>=0.26,<0.31
+
+# Binary FFmpeg bundled in pip wheels; removes manual FFmpeg setup for preview/download.
+imageio-ffmpeg>=0.6,<0.9
+
+# Small runtime dependencies used by the official CPU Torch/TorchVision wheel pair.
+# The large wheels themselves are installed separately in %LOCALAPPDATA%\DVP-AI\torch
+# (with dependency resolution enabled); the backend venv lives in the short
+# %LOCALAPPDATA%\DVP-Runtime\backend-venv path to avoid Windows MAX_PATH.
+filelock>=3.13
+optree>=0.13.0
+typing-extensions>=4.10
+sympy>=1.13.3
+networkx>=3.2
+Jinja2>=3.1
+fsspec>=2024.2
+setuptools>=68
+MarkupSafe>=2.1
+mpmath>=1.3
+
+# RSA/AES-GCM encrypted one-PC credential escrow for coordinator shadow failover.
+cryptography>=44,<47
+
+# Explicit runtime dependency used by the startup yt-dlp version probe.
+packaging>=23.2

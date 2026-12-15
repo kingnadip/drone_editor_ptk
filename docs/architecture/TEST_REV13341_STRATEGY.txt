@@ -1,0 +1,7 @@
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+153 passed, 1 warning in 10.91s
+
+Asset audit, platform consistency (8/8), layout (12/12), standalone strategy JavaScript syntax: PASS.
+PostgreSQL driver/server, DPAPI Windows, live office network, browser rendering and full Vite build NOT tested. Fake driver/DPAPI only; no remote access attempted.

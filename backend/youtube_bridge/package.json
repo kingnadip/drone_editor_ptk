@@ -1,0 +1,10 @@
+{
+  "name": "dvp-youtube-metadata-bridge",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Optional no-key public metadata fallback using youtubei.js",
+  "dependencies": {
+    "youtubei.js": "18.3.0"
+  }
+}

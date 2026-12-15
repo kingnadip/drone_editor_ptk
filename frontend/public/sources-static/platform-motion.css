@@ -1,0 +1,397 @@
+/* DVP Motion System — Rev127.1
+   Purposeful, short, interruptible UI feedback. No remote runtime assets or libraries.
+   Driven by CSS + the browser-native Web Animations API. */
+:root {
+  --dvp-motion-instant: 110ms;
+  --dvp-motion-fast: 180ms;
+  --dvp-motion-base: 270ms;
+  --dvp-motion-slow: 430ms;
+  --dvp-motion-enter: 560ms;
+  --dvp-ease-standard: cubic-bezier(.2,.8,.2,1);
+  --dvp-ease-emphasized: cubic-bezier(.16,1,.3,1);
+  --dvp-ease-exit: cubic-bezier(.4,0,1,1);
+  --dvp-surface-lift-shadow: 14px 16px 34px rgba(30,55,83,.15), -8px -8px 20px rgba(255,255,255,.82), inset 1px 1px 0 rgba(255,255,255,.92);
+}
+
+/* Interactive controls: one timing and one tactile response throughout the platform. */
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  button, a[role="button"], .btn, .src-btn, .mini, .admin-nav-item,
+  .nav-item, .admin-collapse-toggle, .src-icon-btn, .btn-icon,
+  [role="tab"], summary, .clip, .clip-h, .tl-ruler
+) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  transition-duration: var(--dvp-motion-fast);
+  transition-timing-function: var(--dvp-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  button:not(:disabled), a[role="button"], .btn:not(:disabled), .src-btn:not(:disabled),
+  .mini:not(:disabled), .admin-nav-item, .nav-item, .src-icon-btn, .btn-icon
+):hover {
+  filter: saturate(1.035);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  button:not(:disabled), .btn:not(:disabled), .src-btn:not(:disabled), .mini:not(:disabled),
+  .src-icon-btn, .btn-icon
+):hover {
+  transform: translateY(-1px);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  button:not(:disabled), .btn:not(:disabled), .src-btn:not(:disabled), .mini:not(:disabled),
+  .src-icon-btn, .btn-icon
+):active,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .dvp-motion-pressed {
+  transform: translateY(0) scale(.985);
+  filter: saturate(.98);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) button:disabled,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .btn:disabled,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .src-btn:disabled {
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(button, a, .btn, .src-btn, .nav-item) > svg,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(button, a, .btn, .src-btn, .nav-item) .admin-nav-icon svg {
+  transition: transform var(--dvp-motion-fast) var(--dvp-ease-emphasized), opacity var(--dvp-motion-fast) ease;
+  transform-origin: center;
+}
+.admin-nav-item:hover .admin-nav-icon svg,
+.nav-item:hover svg { transform: translateX(2px); }
+.admin-nav-group-toggle[aria-expanded="true"] .admin-group-chevron,
+.admin-nav-group.is-open .admin-group-chevron { transform: rotate(180deg); }
+.admin-group-chevron { transition: transform var(--dvp-motion-base) var(--dvp-ease-emphasized); }
+
+/* Surface feedback: depth only on interactive cards; informational surfaces stay calm. */
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  .service-health-card, .project-card, .analysis-queue-item, .download-queue-item,
+  .download-history-item, .src-channel-card, .channel-choice, .pcard
+) {
+  transition: transform var(--dvp-motion-base) var(--dvp-ease-emphasized),
+              box-shadow var(--dvp-motion-base) var(--dvp-ease-standard),
+              border-color var(--dvp-motion-fast) ease,
+              background-color var(--dvp-motion-fast) ease;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  .service-health-card, .project-card, .analysis-queue-item, .download-queue-item,
+  .download-history-item, .src-channel-card, .channel-choice, .pcard
+):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--dvp-surface-lift-shadow);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  .src-card, .analysis-panel, .analysis-stat, .analysis-config-note,
+  .home-new, .home-list, .card, .panel
+) {
+  transition: box-shadow var(--dvp-motion-base) var(--dvp-ease-standard),
+              border-color var(--dvp-motion-fast) ease,
+              background-color var(--dvp-motion-base) ease;
+}
+
+/* Tabs have a moving local underline rather than a hard color swap. */
+.src-tabs { position: relative; }
+.src-tabs button {
+  position: relative;
+  border-bottom-color: transparent !important;
+  transition: color var(--dvp-motion-fast) ease, background-color var(--dvp-motion-fast) ease;
+}
+.src-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--dvp-accent, #168c9b);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dvp-motion-base) var(--dvp-ease-emphasized);
+}
+.src-tabs button.active::after,
+.src-tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) [role="tab"] {
+  transition: color var(--dvp-motion-fast) ease, background-color var(--dvp-motion-fast) ease,
+              box-shadow var(--dvp-motion-base) var(--dvp-ease-emphasized);
+}
+
+/* Input focus and validation feedback; focus position is never animated. */
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea
+) {
+  transition: border-color var(--dvp-motion-fast) ease,
+              box-shadow var(--dvp-motion-fast) ease,
+              background-color var(--dvp-motion-fast) ease;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(input, select, textarea):focus-visible {
+  box-shadow: var(--dvp-focus-ring, 0 0 0 3px rgba(22,140,155,.16));
+}
+
+/* Page and list entry are played by platform-motion.js via IntersectionObserver + WAAPI. */
+.dvp-motion-pending { opacity: 0; }
+.dvp-motion-pending:focus-within { opacity: 1; }
+
+/* Drawers and disclosure surfaces. */
+.admin-sidebar, .src-sidebar, .src-mobile-sidebar,
+.settings-panel, .drawer-panel, .dvp-drawer {
+  transition: transform var(--dvp-motion-slow) var(--dvp-ease-emphasized),
+              box-shadow var(--dvp-motion-base) var(--dvp-ease-standard);
+  will-change: transform;
+}
+.mobile-scrim, .src-mobile-scrim, .drawer-backdrop {
+  transition: opacity var(--dvp-motion-base) ease, backdrop-filter var(--dvp-motion-base) ease;
+}
+.admin-nav-group-body {
+  transition: grid-template-rows var(--dvp-motion-base) var(--dvp-ease-emphasized),
+              opacity var(--dvp-motion-fast) ease,
+              transform var(--dvp-motion-base) var(--dvp-ease-emphasized);
+}
+
+/* Dialogs: short fade + low-distance spring-like settle. */
+.modal-backdrop, .modal-bg, .dvp-dialog-overlay, .dialog-overlay {
+  animation: dvp-motion-overlay-in 190ms ease-out both;
+}
+.modal-backdrop > .modal, .modal-bg > .modal, .dvp-dialog, .dialog-content,
+[role="dialog"].dvp-animated-dialog {
+  transform-origin: center;
+  animation: dvp-motion-dialog-in 300ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dvp-motion-dialog-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.975); }
+  70% { opacity: 1; transform: translate3d(0, -1px, 0) scale(1.002); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Toasts and non-blocking status messages. */
+.src-toast:not([hidden]), .toasts > *, .toast, .toast-item, [data-sonner-toast] {
+  animation: dvp-motion-toast-in 260ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-toast-in {
+  from { opacity: 0; transform: translate3d(0, 9px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Processing and progress: communicate activity without flashing or perpetual decorative motion. */
+.progress-fill, .progress-bar > span, .download-progress-fill, [role="progressbar"] > span {
+  transition: width 360ms var(--dvp-ease-standard), transform 260ms ease, background-color 180ms ease;
+}
+.spinner, .loading-spinner, .spin, .animate-spin { transform-origin: center; }
+.analysis-status-icon.status-processing,
+.status-processing .analysis-status-icon,
+[data-status="processing"].status-icon {
+  animation: dvp-motion-processing-in 580ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-processing-in {
+  0% { opacity: .65; transform: scale(.94); }
+  70% { opacity: 1; transform: scale(1.035); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Timeline feedback is limited to the selected clip/handles; playback position stays real-time. */
+.clip {
+  transition: box-shadow var(--dvp-motion-fast) ease, border-color var(--dvp-motion-fast) ease,
+              filter var(--dvp-motion-fast) ease, transform var(--dvp-motion-fast) ease;
+}
+.clip:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.clip.sel { box-shadow: 0 0 0 2px var(--accent, #168c9b), 0 7px 18px rgba(0,0,0,.24); }
+.clip:active, .clip.is-dragging { cursor: grabbing; transform: translateY(-1px) scaleY(1.035); }
+.clip-h { transition: width var(--dvp-motion-fast) ease, background-color var(--dvp-motion-fast) ease; }
+.clip-h:hover, .clip-h:focus-visible { width: 10px; background: rgba(255,255,255,.46); }
+.tl-lane:has(.clip.is-dragging) { background-color: rgba(22,140,155,.055); }
+
+/* Reduced motion: remove non-essential movement and retain state/feedback by color and contrast. */
+@media (prefers-reduced-motion: reduce) {
+  .dvp-motion-pending { opacity: 1 !important; }
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) *,
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) *::before,
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(button, .btn, .src-btn, .service-health-card, .project-card, .pcard):hover,
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(button, .btn, .src-btn):active {
+    transform: none !important;
+  }
+}
+
+
+/* Rev124.1 — motion hooks mapped to real module components, not demo selectors. */
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  .analysis-queue-row, .analysis-stat, .analysis-result-kpis > div,
+  .analysis-tracking-grid article, .analysis-patterns article,
+  .bin-item, .bq, .tl-block, .track-mark, .src-channel-card,
+  .project-card, .pcard, .module-card, .stat-card
+) {
+  transition: transform var(--dvp-motion-base) var(--dvp-ease-emphasized),
+              background-color var(--dvp-motion-fast) ease,
+              border-color var(--dvp-motion-fast) ease,
+              box-shadow var(--dvp-motion-base) var(--dvp-ease-standard),
+              opacity var(--dvp-motion-fast) ease;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+  .analysis-queue-row, .bin-item[draggable="true"], .tl-block, .track-mark
+):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(22, 42, 58, .075);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .analysis-queue-row.selected,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .analysis-queue-row[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--dvp-accent, #168c9b) 38%, var(--dvp-border, #dbe4e8));
+  background: color-mix(in srgb, var(--dvp-accent, #168c9b) 6%, var(--dvp-surface, #fff));
+  box-shadow: inset 3px 0 var(--dvp-accent, #168c9b);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .analysis-stat:hover,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .analysis-result-kpis > div:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--dvp-surface-lift-shadow);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .bin-item[draggable="true"]:active,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .tl-block:active {
+  cursor: grabbing;
+  transform: scale(.985);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .tl-block.tl-selected,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .tl-block.tl-edited {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dvp-accent, #168c9b) 55%, transparent),
+              0 5px 14px rgba(20, 80, 84, .13);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .bin-queue .bq-bar > i,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .bq-bar > i {
+  transition: width 360ms var(--dvp-ease-emphasized), background-color var(--dvp-motion-fast) ease;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .drop-hint,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .tl-drop-indicator {
+  animation: dvp-motion-drop-hint 180ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-drop-hint {
+  from { opacity: 0; transform: scaleX(.96); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(.analysis-status-icon, .ai-status-item, .service-health-state) {
+  transition: color var(--dvp-motion-fast) ease, background-color var(--dvp-motion-fast) ease,
+              border-color var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .analysis-status-icon.status-processing,
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .status-processing .analysis-status-icon {
+  animation: dvp-motion-processing-in 580ms var(--dvp-ease-emphasized) both;
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(.folder-row, .file-row, .local-folder-row):hover {
+  background: color-mix(in srgb, var(--dvp-accent, #168c9b) 5%, var(--dvp-surface, #fff));
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(.folder-row.selected, .file-row.selected, .local-folder-row.selected) {
+  background: color-mix(in srgb, var(--dvp-accent, #168c9b) 9%, var(--dvp-surface, #fff));
+  box-shadow: inset 3px 0 var(--dvp-accent, #168c9b);
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) .admin-nav-active-dot {
+  transform: scale(1);
+  animation: dvp-motion-nav-indicator 260ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-nav-indicator {
+  from { opacity: 0; transform: scale(.55); }
+  to { opacity: 1; transform: scale(1); }
+}
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(.skeleton, .loading-skeleton, .skeleton-line) {
+  background-size: 220% 100%;
+  animation: dvp-motion-skeleton 1.35s ease-in-out infinite;
+}
+@keyframes dvp-motion-skeleton {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(
+    .analysis-queue-row, .analysis-stat, .analysis-result-kpis > div,
+    .analysis-tracking-grid article, .analysis-patterns article,
+    .bin-item, .bq, .tl-block, .track-mark, .drop-hint, .admin-nav-active-dot,
+    .skeleton, .loading-skeleton, .skeleton-line
+  ) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* Rev126 interaction states: visible, tactile response on real controls, not decorative layout motion. */
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(
+  .btn,.btn-primary,.btn-secondary,.btn-ghost,.src-btn,.mini,.ib,.tb,.dvp-module-header-action,
+  .admin-collapse-toggle,.src-icon-btn,.analysis-quiet-button,.admin-nav-item,.nav-item
+) {
+  transform: translateZ(0);
+  transition: transform 190ms var(--dvp-ease-emphasized), box-shadow 220ms var(--dvp-ease-standard),
+    background 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease !important;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(
+  .btn:not(:disabled),.btn-primary:not(:disabled),.btn-secondary:not(:disabled),.src-btn:not(:disabled),
+  .mini:not(:disabled),.ib:not(:disabled),.tb:not(:disabled),.dvp-module-header-action:not(:disabled),
+  .admin-collapse-toggle:not(:disabled),.src-icon-btn:not(:disabled),.analysis-quiet-button:not(:disabled)
+):hover {
+  transform: translate3d(0,-2px,0);
+  filter: saturate(1.06);
+  box-shadow: var(--dvp-shadow-hover) !important;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(
+  .btn:not(:disabled),.btn-primary:not(:disabled),.btn-secondary:not(:disabled),.src-btn:not(:disabled),
+  .mini:not(:disabled),.ib:not(:disabled),.tb:not(:disabled),.dvp-module-header-action:not(:disabled)
+):active,
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) .dvp-motion-pressed {
+  transform: translate3d(0,0,0) scale(.975);
+  box-shadow: var(--dvp-shadow-pressed) !important;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(
+  .stat-card,.module-card,.service-health-card,.src-card,.analysis-stat,.analysis-queue-row,
+  .project-card,.pcard,.home-new,.home-list,.bin-item,.bq,.tl-block
+) {
+  transition: transform 250ms var(--dvp-ease-emphasized), box-shadow 250ms var(--dvp-ease-standard),
+    border-color 180ms ease, background-color 180ms ease !important;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(
+  .stat-card,.module-card,.service-health-card,.src-card,.analysis-stat,.project-card,.pcard,.bin-item[draggable="true"]
+):hover {
+  transform: translate3d(0,-3px,0);
+  box-shadow: var(--dvp-shadow-hover) !important;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.admin-nav-item,.nav-item):hover {
+  transform: translate3d(3px,0,0);
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.seg button,.src-tabs button,[role=tab])::after {
+  transition: transform 260ms var(--dvp-ease-emphasized), opacity 180ms ease;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.modal-backdrop,.modal-bg,.dvp-dialog-overlay,.dialog-overlay) {
+  animation: dvp-motion-overlay-in 210ms ease-out both;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.modal-backdrop > .modal,.modal-bg > .modal,.dvp-dialog,.dialog-content) {
+  animation: dvp-motion-dialog-in 330ms var(--dvp-ease-emphasized) both;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.toast,.toast-item,.src-toast,[role=status]) {
+  animation: dvp-motion-toast-in 280ms var(--dvp-ease-emphasized) both;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.loading-spinner,.spinner,.animate-spin) {
+  transform-origin: 50% 50%;
+}
+:where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.analysis-pending,.analysis-empty,.bin-empty,.pv-empty):not([hidden]) {
+  animation: dvp-motion-empty-in 360ms var(--dvp-ease-emphasized) both;
+}
+@keyframes dvp-motion-empty-in {
+  from { opacity: 0; transform: translate3d(0,8px,0) scale(.99); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.btn,.src-btn,.mini,.ib,.tb,.stat-card,.module-card,.service-health-card,.pcard,.clip,.tl-block):hover,
+  :where(.app-frame,.src-app-shell,.dvp-platform-shell) :where(.btn,.src-btn,.mini,.ib,.tb):active { transform: none !important; }
+}
+
+
+/* Rev127.1 — migrated dashboard and unified Clay interaction surfaces. */
+:where(.dvp-platform-shell) :where(.home-metric,.home-service-card,.home-module-card,.home-panel) {
+  transition: transform var(--dvp-motion-base) var(--dvp-ease-emphasized),
+              box-shadow var(--dvp-motion-base) var(--dvp-ease-standard),
+              border-color var(--dvp-motion-fast) ease, background-color var(--dvp-motion-fast) ease;
+}
+:where(.dvp-platform-shell) :where(.home-module-card,a.home-action-primary,a.home-action-secondary):focus-visible {
+  outline: 3px solid rgba(57,120,184,.35); outline-offset: 3px;
+}

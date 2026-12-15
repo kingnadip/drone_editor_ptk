@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "mode": "portable",
+  "storage_root": ".dvp",
+  "note": "All DVP-managed mutable data, runtime, AI assets, cache, logs, secrets and backups are relative to this extracted package folder."
+}

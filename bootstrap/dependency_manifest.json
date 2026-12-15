@@ -1,0 +1,41 @@
+{
+  "core": [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "numpy",
+    "opencv-python",
+    "psutil",
+    "yt-dlp",
+    "Pillow",
+    "supervision",
+    "imageio-ffmpeg",
+    "cryptography"
+  ],
+  "onnx": [
+    "onnxruntime",
+    "onnx"
+  ],
+  "pytorch": [
+    "torch",
+    "torchvision",
+    "timm",
+    "transformers",
+    "safetensors",
+    "kornia",
+    "albumentations"
+  ],
+  "paddle": [
+    "paddlepaddle",
+    "paddledet",
+    "paddleseg",
+    "paddleocr"
+  ],
+  "classical_ml": [
+    "scikit-learn",
+    "xgboost",
+    "lightgbm",
+    "catboost"
+  ],
+  "note": "Isolated runtime groups for the retained local video-analysis stack. GIS/OSM/Aerial Takeout and photogrammetry dependencies are removed in Rev133.10. The application does not install incompatible Torch and Paddle builds into one virtual environment. Version pins and wheel selection must be made per target OS/Python/CUDA matrix before enabling unattended environment provisioning."
+}

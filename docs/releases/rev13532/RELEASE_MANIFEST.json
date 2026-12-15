@@ -1,0 +1,47 @@
+{
+  "release": "Rev135.32",
+  "application_version": "2.93.2",
+  "baseline": "Rev135.31",
+  "purpose": "Repair frontend preflight contract mismatch without disabling audits",
+  "database_schema_changed": false,
+  "dependencies_changed": false,
+  "source_files_deleted": 0,
+  "audits_disabled": [],
+  "confirmed_tests": {
+    "rev13343_source_operations_pipeline": "PASS",
+    "rev13531_unique_scheduler": "PASS",
+    "rev13523_recovery_reporting": "PASS 12/12",
+    "rev13529_reliability": "PASS",
+    "rev13530_parallel_export": "PASS",
+    "asset_source_audit": "PASS",
+    "targeted_python_scheduler_tests": "PASS 17/17",
+    "python_compileall": "PASS"
+  },
+  "environment_limited_tests": {
+    "rev1270_ui_contract": "Not run: typescript not present in package validation environment",
+    "platform_framework": "Not run: postcss not present in package validation environment",
+    "full_vite_build": "Not run: frontend node_modules not present in package validation environment"
+  },
+  "changed_file_sha256": {
+    "backend/app/workers/batch_worker.py": "3977465880fe913dbe2454796cb8d0194d182b18460d29a58ae58763683be505",
+    "frontend/scripts_test_rev13523_recovery_reporting.mjs": "0b13d4fe031d06108388610169569a2e490a3bd54e1dd6266d694424c2691509",
+    "frontend/package.json": "56fb279c6e3e75d6e7da9cedb9f6b5ffbe79c5a2b080978e65e9d70edf6c7324",
+    "frontend/package-lock.json": "5134793e0040d75d767312bc764e90ddb8573bebd0256e3679579be4673bb2a5",
+    "backend/app/core/config.py": "ceccb8274e7b8b6656f5063b4c2c47bf75e0460f51a9097c7d390ced4029010c",
+    "frontend/index.html": "e0e4c11cf1b5785f2b59cd890e29d357a4d98836f8d687beda0675f30e3ae725",
+    "frontend/downloader/index.html": "10edb34b1d533fa51cc1715502344e9ad5238d1cddfea95a2afc8ddb7821ba27",
+    "frontend/sources/index.html": "60230dbac181bf1517ccc84e37255829427ec08a8bbc5c311b7b87dcedf4ab48",
+    "frontend/compiler/index.html": "9f5a2b3e2b42a1a35322ddb2c7095637dab2c1873e86c6587c1bdc7e850eb15a",
+    "frontend/analysis/index.html": "482713bea49252c1314154f76fea3d0b3c1ff919ccc6b582363b8dc60baf30e2",
+    "frontend/trimmer/index.html": "5b84ce8321a4be5cda27012b24ab51f0201be57435701bf2e4723c447cde586a",
+    "frontend/public/assets/asset-manifest.json": "f22c4ad367a39165e8338fea17aa88fd294ff4e61925eca6e38a0988e901ed0c",
+    "VERSION.txt": "6e80e3bd7b303cf27759e4914578d7e48656369416e4742eddaefa1718746830",
+    "README.md": "e7161ba9b8c9811c44b83bca128f89329cd0cee3a773af3eafe8e5b65c8c6ec9",
+    "REVNOTE.md": "a5357e68dbd33f6b2e0fa3b2765d077a62b19d31465b0a0a5b9898396275cdc2",
+    "docs/CHANGELOG.md": "55bc4de2337d3c4a7b81cf60783fd027f88ae599ef9db3548abec935a7522440",
+    "docs/REVISION_HISTORY.md": "7e409e6d952a72a4e4693af8cc6c3b1ffd6d416949a095d1df5f15b4e1dcb265",
+    "docs/releases/rev13532/IMPLEMENTATION.md": "a5a7a2b9113d1934e3f6ce76ea9b3ce123b784d6a293bb50548d1b65c90a94cb",
+    "docs/releases/rev13532/MIGRATION.md": "76629e7766ab01bde3cf4568c8e61a867d8ba7329c8ecb9fefb5d43ef0b6f467",
+    "docs/releases/rev13532/TEST_REPORT.md": "63924851bc2190b241f5070a8e19cc7ad59408e55faadf6fba75e24c3ffed3c0"
+  }
+}

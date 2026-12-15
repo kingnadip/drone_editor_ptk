@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "target_os": [
+    "Windows 10 64-bit",
+    "Windows 11 64-bit"
+  ],
+  "python": {
+    "minimum": "3.11",
+    "preferred": "3.11",
+    "bootstrap": "WinGet Python.Python.3.11",
+    "architecture": "x64",
+    "tested_compatible": [
+      "3.11",
+      "3.12"
+    ],
+    "not_selected_until_validated": "3.13+"
+  },
+  "node": {
+    "minimum": "20",
+    "preferred": "LTS",
+    "bootstrap": "WinGet OpenJS.NodeJS.LTS",
+    "required_for": [
+      "frontend_build",
+      "youtube_js_fallback"
+    ]
+  },
+  "ollama": {
+    "bootstrap": "WinGet Ollama.Ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "vision_model": "moondream:latest",
+    "automatic_pull": false,
+    "validation": "image_generation_endpoint_self_test",
+    "note": "Optional local runtime; model pull requires explicit feature/provisioning action."
+  },
+  "core_environment": {
+    "path": "%DVP_PYTHON_ENV%",
+    "manifest": "backend/requirements.txt"
+  },
+  "isolated_environments": {
+    "onnx": {
+      "path": "%DVP_AI_RUNTIME_ROOT%/onnx",
+      "requirements": "backend/requirements-onnxruntime-cpu-optional.txt"
+    },
+    "pytorch": {
+      "path": "%DVP_TORCH_SITE%",
+      "requirements": "backend/requirements-gpu-optional.txt"
+    },
+    "paddle": {
+      "path": "%DVP_AI_RUNTIME_ROOT%/paddle",
+      "requirements": "backend/requirements-paddle-optional.txt"
+    },
+    "training": {
+      "path": "%DVP_AI_RUNTIME_ROOT%/training",
+      "requirements": "backend/requirements-yolo-training-optional.txt"
+    }
+  },
+  "download_safety": {
+    "resume_when_supported": true,
+    "sha256_required_for_promote": true,
+    "staging_then_atomic_move": true,
+    "quarantine_corrupt_files": true,
+    "no_authentication_bypass": true
+  }
+}

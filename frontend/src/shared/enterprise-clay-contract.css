@@ -1,0 +1,1122 @@
+/*
+ * Rev126.0 — DVP Modern Enterprise Claymorphism Design System
+ * Canonical visual foundation for Dashboard, Sources, Downloader, AI Analysis,
+ * AI Trimmer and Video Compiler. Loaded after module CSS by design.
+ * Visual-only: API, AI, YouTube, downloader, database and media services keep
+ * their existing network / local-processing contracts.
+ */
+
+/* --------------------------------------------------------------------------
+   01. Design tokens: one palette, one type scale, one elevation language.
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --dvp-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dvp-font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --dvp-canvas: #e8eef5;
+  --dvp-surface: #f0f5fb;
+  --dvp-surface-solid: #f6f9fd;
+  --dvp-surface-raised: #edf3f9;
+  --dvp-surface-inset: #e0e9f2;
+  --dvp-border: rgba(255, 255, 255, .96);
+  --dvp-border-soft: #d4e0eb;
+  --dvp-text: #101820;
+  --dvp-muted: #4b5563;
+  --dvp-primary: #2b5f96;
+  --dvp-primary-strong: #244f7f;
+  --dvp-primary-soft: #e1edf9;
+  --dvp-secondary: #6d98c8;
+  --dvp-secondary-soft: #e5edf7;
+  --dvp-success: #17613f;
+  --dvp-warning: #704600;
+  --dvp-danger: #9b2833;
+  --dvp-info: #1d506f;
+  --dvp-success-soft: #e4f3eb;
+  --dvp-warning-soft: #f8f0dc;
+  --dvp-danger-soft: #f4e5e5;
+  --dvp-info-soft: #e1edf0;
+  --dvp-accent: var(--dvp-primary);
+  --dvp-radius-sm: 11px;
+  --dvp-radius: 18px;
+  --dvp-radius-lg: 24px;
+  --dvp-radius-xl: 28px;
+  --dvp-shadow-soft: 7px 8px 17px rgba(66, 91, 121, .13), -7px -7px 17px rgba(255, 255, 255, .94), inset 1px 1px 0 rgba(255, 255, 255, .96);
+  --dvp-shadow-card: 12px 14px 30px rgba(65, 89, 119, .15), -10px -10px 26px rgba(255, 255, 255, .96), inset 1px 1px 0 rgba(255, 255, 255, .98);
+  --dvp-shadow-hover: 15px 18px 34px rgba(65, 89, 119, .18), -10px -10px 27px rgba(255, 255, 255, .98), inset 1px 1px 0 rgba(255, 255, 255, 1);
+  --dvp-shadow-pressed: inset 4px 5px 11px rgba(70, 94, 122, .17), inset -4px -4px 10px rgba(255, 255, 255, .88);
+  --dvp-shadow-control: 3px 4px 9px rgba(70, 94, 122, .10), -3px -3px 9px rgba(255, 255, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --dvp-glass-blur: saturate(145%) blur(18px);
+  --dvp-motion-fast: 170ms;
+  --dvp-motion-normal: 250ms;
+  --dvp-motion-slow: 390ms;
+  --dvp-page-gutter: clamp(16px, 2.25vw, 34px);
+  --dvp-page-top: 26px;
+  --dvp-content-width: 1640px;
+
+  /* Resolve legacy per-module tokens through the shared design system. */
+  --background: var(--dvp-canvas);
+  --foreground: var(--dvp-text);
+  --card: var(--dvp-surface-solid);
+  --muted: var(--dvp-surface-raised);
+  --muted-foreground: var(--dvp-muted);
+  --border: var(--dvp-border-soft);
+  --primary: var(--dvp-primary);
+  --primary-foreground: #fff;
+  --sidebar: var(--dvp-surface);
+  --sidebar-foreground: var(--dvp-text);
+  --sidebar-border: var(--dvp-border-soft);
+  --accent: var(--dvp-primary);
+  --ring: var(--dvp-primary);
+  --bg: var(--dvp-canvas);
+  --bg-1: var(--dvp-surface);
+  --bg-2: var(--dvp-surface-raised);
+  --bg-3: var(--dvp-surface-inset);
+  --bg-4: #dce6f0;
+  --panel: var(--dvp-surface-solid);
+  --panel-2: var(--dvp-surface-raised);
+  --line: var(--dvp-border-soft);
+  --line-2: #c9d7e5;
+  --text: var(--dvp-text);
+  --text-2: #344e68;
+  --navy: #24465d;
+  --ok: var(--dvp-success);
+  --warn: var(--dvp-warning);
+  --err: var(--dvp-danger);
+
+  /* Legacy Sources tokens are aliases, not an independent blue design system. */
+  --admin-bg: var(--dvp-canvas);
+  --admin-panel: var(--dvp-surface-solid);
+  --admin-panel-muted: var(--dvp-surface-raised);
+  --admin-fg: var(--dvp-text);
+  --admin-muted: var(--dvp-muted);
+  --admin-border: var(--dvp-border-soft);
+  --admin-accent: var(--dvp-primary);
+  --admin-accent-soft: var(--dvp-primary-soft);
+  --admin-radius: var(--dvp-radius);
+  --admin-shadow: var(--dvp-shadow-card);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --dvp-canvas: #111e2d;
+  --dvp-surface: #192b40;
+  --dvp-surface-solid: #1e3349;
+  --dvp-surface-raised: #243a51;
+  --dvp-surface-inset: #142639;
+  --dvp-border: rgba(255, 255, 255, .075);
+  --dvp-border-soft: #344b62;
+  --dvp-text: #f8fafc;
+  --dvp-muted: #c4d0dd;
+  --dvp-primary: #a9d1f5;
+  --dvp-primary-strong: #cfe5fa;
+  --dvp-primary-soft: #203b56;
+  --dvp-secondary: #a7c6e8;
+  --dvp-secondary-soft: #263a52;
+  --dvp-success: #a7e8c3;
+  --dvp-warning: #ffe0a3;
+  --dvp-danger: #ffc0c5;
+  --dvp-info: #c5e9ff;
+  --dvp-success-soft: #1d4035;
+  --dvp-warning-soft: #463b25;
+  --dvp-danger-soft: #482b32;
+  --dvp-info-soft: #21404b;
+  --dvp-accent: var(--dvp-primary);
+  --dvp-shadow-soft: 7px 8px 18px rgba(0, 0, 0, .27), -5px -5px 15px rgba(89, 116, 148, .10), inset 1px 1px 0 rgba(255, 255, 255, .055);
+  --dvp-shadow-card: 12px 14px 30px rgba(0, 0, 0, .34), -6px -6px 17px rgba(91, 126, 163, .11), inset 1px 1px 0 rgba(255, 255, 255, .055);
+  --dvp-shadow-hover: 15px 18px 34px rgba(0, 0, 0, .38), -6px -6px 17px rgba(89, 116, 148, .12), inset 1px 1px 0 rgba(255, 255, 255, .07);
+  --dvp-shadow-pressed: inset 3px 4px 9px rgba(0, 0, 0, .25), inset -3px -3px 8px rgba(126, 158, 190, .06);
+  --dvp-shadow-control: 3px 4px 9px rgba(0, 0, 0, .22), -3px -3px 9px rgba(94, 122, 153, .06), inset 0 1px 0 rgba(255, 255, 255, .04);
+  --background: var(--dvp-canvas);
+  --foreground: var(--dvp-text);
+  --card: var(--dvp-surface-solid);
+  --muted: var(--dvp-surface-raised);
+  --muted-foreground: var(--dvp-muted);
+  --border: var(--dvp-border-soft);
+  --primary: var(--dvp-primary);
+  --primary-foreground: #102b31;
+  --sidebar: var(--dvp-surface);
+  --sidebar-foreground: var(--dvp-text);
+  --sidebar-border: var(--dvp-border-soft);
+  --accent: var(--dvp-primary);
+  --ring: var(--dvp-primary);
+  --bg: var(--dvp-canvas);
+  --bg-1: var(--dvp-surface);
+  --bg-2: var(--dvp-surface-raised);
+  --bg-3: var(--dvp-surface-inset);
+  --bg-4: #2b425a;
+  --panel: var(--dvp-surface-solid);
+  --panel-2: var(--dvp-surface-raised);
+  --line: var(--dvp-border-soft);
+  --line-2: #405a72;
+  --text: var(--dvp-text);
+  --text-2: #c7d6e5;
+  --navy: #e0edf7;
+  --ok: var(--dvp-success);
+  --warn: var(--dvp-warning);
+  --err: var(--dvp-danger);
+  --admin-bg: var(--dvp-canvas);
+  --admin-panel: var(--dvp-surface-solid);
+  --admin-panel-muted: var(--dvp-surface-raised);
+  --admin-fg: var(--dvp-text);
+  --admin-muted: var(--dvp-muted);
+  --admin-border: var(--dvp-border-soft);
+  --admin-accent: var(--dvp-primary);
+  --admin-accent-soft: var(--dvp-primary-soft);
+  --admin-radius: var(--dvp-radius);
+  --admin-shadow: var(--dvp-shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   02. Global runtime surface and typography.
+   -------------------------------------------------------------------------- */
+html, body { min-height: 100%; }
+html { font-family: var(--dvp-font-sans); scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  color: var(--dvp-text) !important;
+  background:
+    radial-gradient(850px 520px at 0% 0%, rgba(111, 158, 194, .17), transparent 68%),
+    radial-gradient(720px 520px at 100% 0%, rgba(83, 173, 159, .13), transparent 68%),
+    radial-gradient(850px 500px at 60% 100%, rgba(138, 157, 193, .11), transparent 72%),
+    var(--dvp-canvas) !important;
+  background-attachment: fixed !important;
+  font-family: var(--dvp-font-sans) !important;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(850px 520px at 0% 0%, rgba(54, 106, 145, .16), transparent 68%),
+    radial-gradient(720px 520px at 100% 0%, rgba(40, 123, 116, .12), transparent 68%),
+    var(--dvp-canvas) !important;
+}
+:where(#root, #source-app, .app-frame, .dvp-platform-shell, .src-app-shell) { min-width: 0; color: var(--dvp-text); font-family: var(--dvp-font-sans) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) * { box-sizing: border-box; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(button, input, select, textarea) { font-family: var(--dvp-font-sans) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(h1, h2, h3, h4, p, small, label, td, th) { text-wrap: pretty; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(a, button, input, select, textarea, summary) { -webkit-tap-highlight-color: transparent; }
+::selection { background: color-mix(in srgb, var(--dvp-primary) 24%, transparent); color: var(--dvp-text); }
+
+/* --------------------------------------------------------------------------
+   03. Application shell, sidebars, brand and navigation.
+   -------------------------------------------------------------------------- */
+.dvp-platform-shell, .app-frame, .src-app-shell { background: transparent !important; color: var(--dvp-text) !important; }
+.dvp-platform-main, .dvp-platform-content, .app-main { min-width: 0; background: transparent !important; }
+/* The legacy Dashboard used a fixed sidebar and applied a 256px main offset.
+   The shared platform shell now owns a sticky sidebar as a flex sibling, so the
+   legacy offset must be removed or the workspace is shifted by one sidebar width. */
+.app-frame.dvp-platform-shell > .app-main {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  flex: 1 1 auto;
+  margin-left: 0 !important;
+}
+.dvp-platform-content { width: 100%; overflow-x: clip; }
+.dvp-platform-shell .sidebar.admin-sidebar,
+.app-frame .sidebar.admin-sidebar,
+.src-app-shell .sidebar.admin-sidebar {
+  background: linear-gradient(155deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  border: 1px solid var(--dvp-border) !important;
+  box-shadow: 9px 0 28px rgba(48, 74, 104, .075), inset -1px 0 rgba(255, 255, 255, .45), var(--dvp-shadow-soft) !important;
+  color: var(--dvp-text) !important;
+}
+html[data-theme="dark"] .dvp-platform-shell .sidebar.admin-sidebar,
+html[data-theme="dark"] .app-frame .sidebar.admin-sidebar,
+html[data-theme="dark"] .src-app-shell .sidebar.admin-sidebar {
+  background: linear-gradient(155deg, #1e3247, #17283b) !important;
+  border-color: var(--dvp-border) !important;
+  box-shadow: 9px 0 28px rgba(0, 0, 0, .20), inset -1px 0 rgba(255, 255, 255, .035) !important;
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-brand,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand { border-color: var(--dvp-border-soft) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-logo,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-mark {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px;
+  border: 1px solid rgba(255, 255, 255, .88); border-radius: 13px;
+  background: linear-gradient(145deg, #f9ffff, #dcebe9); box-shadow: var(--dvp-shadow-soft);
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-logo img { width: 30px; height: 30px; object-fit: contain; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-brand .brand-name,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-copy .brand-name,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-copy b { color: var(--dvp-text) !important; font-weight: 750 !important; letter-spacing: -.025em; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-brand .brand-sub,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .brand-copy small,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-caption,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-group-label { color: var(--dvp-muted) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-caption,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-group-label { font-size: 10px !important; font-weight: 750 !important; letter-spacing: .11em !important; text-transform: uppercase; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-collapse-toggle,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-icon-button,
+:where(.app-frame) .icon-btn,
+:where(.src-app-shell) .src-icon-btn {
+  display: inline-grid; place-items: center; min-width: 36px; min-height: 36px;
+  border: 1px solid var(--dvp-border) !important; border-radius: 12px !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  color: var(--dvp-primary-strong) !important; box-shadow: var(--dvp-shadow-control) !important;
+  transition: transform var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease, background var(--dvp-motion-fast) ease !important;
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-collapse-toggle:hover,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-icon-button:hover,
+:where(.app-frame) .icon-btn:hover,
+:where(.src-app-shell) .src-icon-btn:hover { transform: translateY(-1px); box-shadow: var(--dvp-shadow-hover) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-item {
+  display: flex; align-items: center; min-height: 43px; gap: 10px; padding: 9px 12px;
+  border: 1px solid transparent !important; border-radius: 13px !important;
+  color: var(--dvp-muted) !important; font-size: 12px !important; font-weight: 600 !important;
+  text-decoration: none !important; transition: background var(--dvp-motion-fast) ease, color var(--dvp-motion-fast) ease, transform var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease !important;
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-item:hover {
+  background: color-mix(in srgb, var(--dvp-primary-soft) 76%, var(--dvp-surface-solid)) !important;
+  border-color: var(--dvp-border) !important; color: var(--dvp-primary-strong) !important;
+  box-shadow: var(--dvp-shadow-control) !important; transform: translateX(2px);
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-item.active {
+  color: var(--dvp-primary-strong) !important; border-color: var(--dvp-border) !important;
+  background: linear-gradient(145deg, #e7f4f1, #d8ebe7) !important;
+  box-shadow: var(--dvp-shadow-pressed), inset 3px 0 var(--dvp-primary) !important;
+}
+html[data-theme="dark"] :where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-item.active { color: #b1eee5 !important; background: linear-gradient(145deg, #254950, #1c3945) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-icon { display: inline-grid; place-items: center; width: 22px; flex: 0 0 22px; color: var(--dvp-primary) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-icon svg { width: 18px; height: 18px; stroke-width: 1.8; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-divider,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-group-inner,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-sidebar-foot,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .sidebar-foot { border-color: var(--dvp-border-soft) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-group-toggle { color: var(--dvp-muted) !important; border-radius: 10px; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-nav-group-toggle:hover { color: var(--dvp-primary-strong) !important; background: color-mix(in srgb, var(--dvp-primary-soft) 60%, transparent) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .admin-health-detail { color: var(--dvp-muted) !important; }
+
+/* --------------------------------------------------------------------------
+   04. Top bars, breadcrumbs and module page headers.
+   -------------------------------------------------------------------------- */
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-topbar,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .topbar,
+:where(.src-app-shell) .src-admin-topbar {
+  position: sticky; top: 0; z-index: 40; min-height: 64px; padding-inline: clamp(14px, 2.2vw, 30px);
+  background: color-mix(in srgb, var(--dvp-surface-solid) 86%, transparent) !important;
+  border-bottom: 1px solid var(--dvp-border) !important;
+  box-shadow: 0 7px 24px rgba(52, 76, 106, .045) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important; backdrop-filter: var(--dvp-glass-blur) !important;
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-heading h1,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .page-heading h1,
+:where(.src-app-shell) .src-top h1 { color: var(--dvp-text) !important; font-weight: 780 !important; letter-spacing: -.04em !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-eyebrow,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .eyebrow { color: var(--dvp-muted) !important; font-weight: 750; letter-spacing: .11em; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-status,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .dvp-platform-runtime,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .heading-status,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .topbar-local,
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) .service-check-time,
+:where(.src-app-shell) .src-status {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 7px 11px;
+  border: 1px solid var(--dvp-border) !important; border-radius: 999px !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  color: var(--dvp-muted) !important; box-shadow: var(--dvp-shadow-control) !important; font-size: 10px !important; font-weight: 650;
+}
+.dvp-module-header-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px !important; padding: 0 13px; border: 1px solid var(--dvp-border) !important; border-radius: 12px !important; background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important; color: var(--dvp-primary-strong) !important; box-shadow: var(--dvp-shadow-control) !important; font-size: 12px; font-weight: 700; transition: transform var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease !important; }
+.dvp-module-header-action:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--dvp-shadow-hover) !important; }
+
+/* --------------------------------------------------------------------------
+   05. Shared content sizing and clay surfaces.
+   -------------------------------------------------------------------------- */
+.dvp-platform-content > .page,
+.dvp-platform-content .trimmer-workspace-content > .page,
+.dvp-platform-content > .analysis-page,
+.dvp-platform-content > .home,
+.dvp-platform-content > .src-shell,
+.dvp-platform-content.page-content {
+  width: 100%; max-width: var(--dvp-content-width) !important; margin-inline: auto;
+  padding: var(--dvp-page-top) var(--dvp-page-gutter) 44px !important; box-sizing: border-box;
+}
+.dvp-platform-content .trimmer-workspace-content { width: 100%; min-width: 0; }
+.dvp-platform-content > .min-h-full { width: 100%; min-width: 0; background: transparent !important; }
+.dvp-platform-content > .min-h-full > main[class*="max-w-"] { width: 100%; max-width: var(--dvp-content-width) !important; margin-inline: auto; padding: var(--dvp-page-top) var(--dvp-page-gutter) 44px !important; box-sizing: border-box; }
+:where(.page-heading, .stat-card, .panel-card, .module-card, .service-health-card, .system-status-card,
+  .src-top, .src-card, .analysis-intro, .analysis-stat, .analysis-config-note, .analysis-panel,
+  .home-top, .home-new, .home-list, .pcard, .toolbar, .media-bin, .inspector, .timeline-panel,
+  .dvp-platform-panel, .card, .stat, .project-card, .review-list, .workflow-card, .recent-card) {
+  border: 1px solid var(--dvp-border) !important; border-radius: var(--dvp-radius-lg) !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  box-shadow: var(--dvp-shadow-card) !important;
+}
+html[data-theme="dark"] :where(.page-heading, .stat-card, .panel-card, .module-card, .service-health-card, .system-status-card,
+  .src-top, .src-card, .analysis-intro, .analysis-stat, .analysis-config-note, .analysis-panel,
+  .home-top, .home-new, .home-list, .pcard, .toolbar, .media-bin, .inspector, .timeline-panel,
+  .dvp-platform-panel, .card, .stat, .project-card, .review-list, .workflow-card, .recent-card) {
+  border-color: var(--dvp-border) !important; background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+}
+:where(.page-heading, .src-top, .home-top, .analysis-intro) { position: relative; overflow: hidden; }
+:where(.page-heading, .src-top, .home-top, .analysis-intro)::after {
+  content: ""; position: absolute; inset: 0 0 auto auto; width: min(42%, 380px); height: 100%; pointer-events: none;
+  background: radial-gradient(ellipse at 80% 15%, rgba(92, 171, 159, .11), transparent 68%);
+}
+.page-heading { min-height: 150px; padding: clamp(22px, 3vw, 34px) !important; align-items: center !important; gap: 20px; }
+.page-heading h1 { font-size: clamp(27px, 3vw, 36px) !important; line-height: 1.1 !important; margin: 0 0 7px !important; }
+.page-heading .page-subtitle { max-width: 760px; color: var(--dvp-muted) !important; font-size: 13px !important; line-height: 1.7 !important; }
+.page-content { gap: 22px !important; }
+:where(.dvp-platform-content h1, .dvp-platform-content h2, .dvp-platform-content h3, .dvp-platform-content h4) { color: var(--dvp-text); }
+:where(.dvp-platform-content p, .dvp-platform-content small, .dvp-platform-content .muted, .dvp-platform-content .hint) { color: var(--dvp-muted); }
+
+/* --------------------------------------------------------------------------
+   06. Dashboard: actual existing page components, not a detached mockup.
+   -------------------------------------------------------------------------- */
+.app-frame .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.app-frame .stat-card { min-height: 132px; padding: 17px 18px !important; transition: transform var(--dvp-motion-normal) ease, box-shadow var(--dvp-motion-normal) ease; }
+.app-frame .stat-card:hover { transform: translateY(-2px); box-shadow: var(--dvp-shadow-hover) !important; }
+.app-frame .stat-top { color: var(--dvp-muted) !important; font-size: 11px !important; font-weight: 700 !important; }
+.app-frame .stat-card > b { display: block; margin: 12px 0 2px; color: var(--dvp-text) !important; font-size: clamp(25px, 2.2vw, 31px) !important; font-weight: 800 !important; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.app-frame .stat-card > small { color: var(--dvp-muted) !important; font-size: 10px !important; }
+.app-frame .stat-icon, .app-frame .module-symbol, .app-frame .service-health-icon {
+  display: inline-grid; place-items: center; color: var(--dvp-primary-strong) !important;
+  border: 1px solid rgba(255,255,255,.9); background: linear-gradient(145deg, #f5fffd, #dcefeb) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+}
+html[data-theme="dark"] .app-frame .stat-icon,
+html[data-theme="dark"] .app-frame .module-symbol,
+html[data-theme="dark"] .app-frame .service-health-icon { color: var(--dvp-primary-strong) !important; border-color: var(--dvp-border); background: linear-gradient(145deg, #294d54, #203b46) !important; }
+.app-frame .stat-icon { width: 38px; height: 38px; border-radius: 13px; }
+.app-frame .stat-icon svg, .app-frame .module-symbol svg, .app-frame .service-health-icon svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.app-frame .stat-icon.blue, .app-frame .stat-icon.violet, .app-frame .stat-icon.teal, .app-frame .stat-icon.amber { color: var(--dvp-primary-strong) !important; background: linear-gradient(145deg, #f5fffd, #dcefeb) !important; }
+.app-frame .service-health-section { display: grid; gap: 14px; }
+.app-frame .service-health-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.app-frame .service-health-heading h2, .app-frame .section-heading h2 { color: var(--dvp-text) !important; font-size: 18px !important; font-weight: 760 !important; letter-spacing: -.03em; }
+.app-frame .service-health-heading p:not(.eyebrow), .app-frame .section-heading p { color: var(--dvp-muted) !important; font-size: 12px !important; line-height: 1.65 !important; }
+.app-frame .service-health-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.app-frame .service-health-card { display: grid; grid-template-columns: 38px minmax(0,1fr); grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 4px; min-width: 0; min-height: 82px; padding: 12px 13px !important; border-radius: 17px !important; }
+.app-frame .service-health-icon { grid-column: 1; grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 13px; font-size: 0 !important; }
+.app-frame .service-health-icon svg { display: block; width: 20px; height: 20px; color: currentColor; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.app-frame .service-health-copy { display: flex; grid-column: 2; grid-row: 1; min-width: 0; flex-direction: column; gap: 3px; }
+.app-frame .service-health-copy b { color: var(--dvp-text) !important; font-size: 10px !important; font-weight: 750 !important; line-height: 1.25; white-space: normal; }
+.app-frame .service-health-copy small { color: var(--dvp-muted) !important; font-size: 8.5px !important; line-height: 1.35; }
+.app-frame .service-health-state { grid-column: 2; grid-row: 2; justify-self: start; border: 1px solid var(--dvp-border-soft) !important; border-radius: 999px !important; padding: 3px 7px; background: var(--dvp-surface) !important; color: var(--dvp-muted) !important; font-size: 7.5px !important; font-weight: 750 !important; }
+.app-frame .service-health-state.is-ok { color: var(--dvp-success) !important; background: color-mix(in srgb, var(--dvp-success) 10%, var(--dvp-surface)) !important; border-color: color-mix(in srgb, var(--dvp-success) 28%, var(--dvp-border-soft)) !important; }
+.app-frame .service-health-state.is-warn { color: var(--dvp-warning) !important; }
+.app-frame .service-health-state.is-error { color: var(--dvp-danger) !important; }
+.app-frame .section-block { display: grid; gap: 15px; }
+.app-frame .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.app-frame .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px; }
+.app-frame .module-card { display: flex; flex-direction: column; min-width: 0; min-height: 208px; padding: 19px !important; color: var(--dvp-text) !important; text-decoration: none !important; transition: transform var(--dvp-motion-normal) ease, box-shadow var(--dvp-motion-normal) ease, border-color var(--dvp-motion-normal) ease; }
+.app-frame .module-card:hover { transform: translateY(-4px); box-shadow: var(--dvp-shadow-hover) !important; border-color: color-mix(in srgb, var(--dvp-primary) 25%, var(--dvp-border)) !important; }
+.app-frame .module-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.app-frame .module-symbol { width: 43px; height: 43px; border-radius: 15px; }
+.app-frame .module-number { color: var(--dvp-muted) !important; font-size: 9px !important; font-weight: 800 !important; letter-spacing: .09em; }
+.app-frame .module-card h3 { color: var(--dvp-text) !important; font-size: 15px !important; font-weight: 760 !important; margin: 0 0 6px; }
+.app-frame .module-card p { color: var(--dvp-muted) !important; font-size: 11px !important; line-height: 1.6 !important; margin: 0 0 17px; }
+.app-frame .module-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--dvp-border-soft); }
+.app-frame .module-foot span { color: var(--dvp-muted) !important; font-size: 9px !important; }
+.app-frame .module-foot b { color: var(--dvp-primary-strong) !important; font-size: 10px !important; white-space: nowrap; }
+.app-frame .bottom-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 15px; }
+.app-frame .panel-card { padding: 18px !important; }
+.app-frame .workflow-list { display: grid; gap: 0; }
+.app-frame .workflow-list > div { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--dvp-border-soft); }
+.app-frame .workflow-list > div:last-child { border-bottom: 0; }
+.app-frame .workflow-step { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px; border-radius: 11px; background: var(--dvp-primary-soft) !important; color: var(--dvp-primary-strong) !important; font-size: 11px; font-weight: 800; box-shadow: var(--dvp-shadow-control); }
+.app-frame .workflow-list b { display: block; color: var(--dvp-text) !important; font-size: 11px; }
+.app-frame .workflow-list small { display: block; color: var(--dvp-muted) !important; font-size: 10px; }
+.app-frame .workflow-list em { margin-left: auto; color: var(--dvp-primary) !important; font-style: normal; }
+.app-frame .page-footer { color: var(--dvp-muted) !important; border-top: 1px solid var(--dvp-border-soft); padding-top: 15px; font-size: 10px; }
+
+/* --------------------------------------------------------------------------
+   07. Sources: static page uses its own DOM but exactly the same tokens.
+   -------------------------------------------------------------------------- */
+.src-app-shell { color: var(--dvp-text) !important; }
+.src-app-shell .src-admin-sidebar { background: linear-gradient(155deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important; border-color: var(--dvp-border) !important; box-shadow: var(--dvp-shadow-card) !important; }
+.src-app-shell .src-shell { max-width: var(--dvp-content-width) !important; padding: var(--dvp-page-top) var(--dvp-page-gutter) 44px !important; }
+.src-app-shell .src-top { padding: clamp(22px,3vw,34px) !important; border-radius: var(--dvp-radius-lg) !important; background: linear-gradient(145deg, var(--dvp-surface-solid), #e5f1f0) !important; box-shadow: var(--dvp-shadow-card) !important; }
+html[data-theme="dark"] .src-app-shell .src-top { background: linear-gradient(145deg, var(--dvp-surface-solid), #1e3c45) !important; }
+.src-app-shell .src-top h1 { color: var(--dvp-text) !important; font-size: clamp(26px,2.7vw,35px) !important; font-weight: 780 !important; letter-spacing: -.04em !important; }
+.src-app-shell .src-top p { color: var(--dvp-muted) !important; font-size: 12px !important; line-height: 1.7 !important; }
+.src-app-shell .src-card { padding: 18px !important; border-radius: var(--dvp-radius-lg) !important; }
+.src-app-shell .src-card h2, .src-app-shell .src-section-head h2 { color: var(--dvp-text) !important; font-size: 15px !important; font-weight: 750 !important; }
+.src-app-shell .src-card p, .src-app-shell .src-section-head p, .src-app-shell .src-card label, .src-app-shell .hint, .src-app-shell .subhint { color: var(--dvp-muted); font-size: 11px; line-height: 1.65; }
+.src-app-shell .src-btn, .src-app-shell .mini { min-height: 37px !important; border: 1px solid var(--dvp-border) !important; border-radius: 12px !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; color: var(--dvp-text) !important; box-shadow: var(--dvp-shadow-control) !important; font-size: 11px !important; font-weight: 700 !important; }
+.src-app-shell .src-btn.primary { background: linear-gradient(145deg,#398c86,#286f6b) !important; color: #fff !important; border-color: transparent !important; }
+.src-app-shell .src-btn:hover:not(:disabled), .src-app-shell .mini:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--dvp-shadow-hover) !important; }
+.src-app-shell .src-tabs { border-color: var(--dvp-border-soft) !important; gap: 7px !important; }
+.src-app-shell .src-tabs button { border-radius: 11px 11px 0 0 !important; color: var(--dvp-muted) !important; }
+.src-app-shell .src-tabs button.active { color: var(--dvp-primary-strong) !important; background: var(--dvp-primary-soft) !important; }
+.src-app-shell .src-advanced, .src-app-shell .src-help, .src-app-shell .src-guide, .src-app-shell .src-guide .src-grid>div, .src-app-shell .src-job-strip { border-color: var(--dvp-border-soft) !important; border-radius: 14px !important; background: var(--dvp-surface-raised) !important; }
+.src-app-shell .src-card input:not([type=checkbox]), .src-app-shell .src-card select, .src-app-shell .src-card textarea { background: var(--dvp-surface-solid) !important; color: var(--dvp-text) !important; border-color: var(--dvp-border-soft) !important; }
+.src-app-shell .src-panel table { min-width: 760px; }
+
+/* --------------------------------------------------------------------------
+   08. AI Trimmer: align legacy module primitives and preserve media geometry.
+   -------------------------------------------------------------------------- */
+.dvp-platform-module-trimmer .page { width: 100%; max-width: var(--dvp-content-width) !important; padding: 24px var(--dvp-page-gutter) 44px !important; }
+.dvp-platform-module-trimmer .page-head { align-items: center; margin-bottom: 2px; }
+.dvp-platform-module-trimmer .page h1 { color: var(--dvp-text) !important; font-size: clamp(24px,2.3vw,31px) !important; font-weight: 780 !important; letter-spacing: -.04em !important; }
+.dvp-platform-module-trimmer :where(.card, .stat, .project-card, .review-list, .list-item, .toolbar, .duration-bar, .tmpl-mini) { border: 1px solid var(--dvp-border) !important; border-radius: var(--dvp-radius) !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; box-shadow: var(--dvp-shadow-card) !important; }
+.dvp-platform-module-trimmer .card { overflow: hidden; }
+.dvp-platform-module-trimmer .card-head { border-color: var(--dvp-border-soft) !important; padding: 14px 17px !important; }
+.dvp-platform-module-trimmer .card-body { padding: 16px 17px !important; }
+.dvp-platform-module-trimmer .stat { padding: 15px 16px !important; }
+.dvp-platform-module-trimmer .stat-value { color: var(--dvp-text) !important; font-size: 24px !important; letter-spacing: -.04em; }
+.dvp-platform-module-trimmer .project-card { color: var(--dvp-text) !important; transition: transform var(--dvp-motion-normal) ease, box-shadow var(--dvp-motion-normal) ease; }
+.dvp-platform-module-trimmer .project-card:hover { transform: translateY(-3px); box-shadow: var(--dvp-shadow-hover) !important; }
+.dvp-platform-module-trimmer .btn { min-height: 36px; border: 1px solid var(--dvp-border) !important; border-radius: 11px !important; padding: 7px 12px; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; color: var(--dvp-text) !important; box-shadow: var(--dvp-shadow-control) !important; font-size: 12px; font-weight: 700; transition: transform var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease !important; }
+.dvp-platform-module-trimmer .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--dvp-shadow-hover) !important; }
+.dvp-platform-module-trimmer .btn:active:not(:disabled) { transform: translateY(0); box-shadow: var(--dvp-shadow-pressed) !important; }
+.dvp-platform-module-trimmer .btn.btn-primary { border-color: transparent !important; background: linear-gradient(145deg,#398c86,#286f6b) !important; color: #fff !important; }
+.dvp-platform-module-trimmer .btn.btn-danger { background: color-mix(in srgb,var(--dvp-danger) 10%,var(--dvp-surface)) !important; color: var(--dvp-danger) !important; }
+.dvp-platform-module-trimmer :where(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { min-height: 38px; border: 1px solid var(--dvp-border-soft) !important; border-radius: 11px !important; background: var(--dvp-surface-solid) !important; color: var(--dvp-text) !important; box-shadow: inset 2px 3px 6px rgba(69,94,125,.045), inset -2px -2px 5px rgba(255,255,255,.45) !important; }
+.dvp-platform-module-trimmer .toolbar { padding: 11px !important; }
+.dvp-platform-module-trimmer .review-list { padding: 12px !important; }
+.dvp-platform-module-trimmer .list-item { box-shadow: none !important; border-radius: 10px !important; }
+.dvp-platform-module-trimmer .list-item.active { border-color: color-mix(in srgb,var(--dvp-primary) 38%,var(--dvp-border-soft)) !important; background: var(--dvp-primary-soft) !important; }
+.dvp-platform-module-trimmer .player-stage { border-radius: 17px !important; box-shadow: 0 14px 30px rgba(0,0,0,.18) !important; }
+.dvp-platform-module-trimmer .player video { background: #05080c; }
+.dvp-platform-module-trimmer .timeline-row { border-radius: 10px !important; border-color: var(--dvp-border-soft) !important; background: var(--dvp-surface-inset) !important; }
+/* Keep outbound/return/review/rejected colors semantic; visual chrome only is themed. */
+
+/* --------------------------------------------------------------------------
+   09. Downloader: map legacy Tailwind status colors into semantic UI tokens.
+   -------------------------------------------------------------------------- */
+.dvp-platform-module-downloader .min-h-full { background: transparent !important; }
+.dvp-platform-module-downloader :where(.glass, .card, [class*="rounded-2xl"][class*="border"], [class*="rounded-xl"][class*="border"]) {
+  border-color: var(--dvp-border) !important; border-radius: var(--dvp-radius) !important;
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  box-shadow: var(--dvp-shadow-card) !important;
+}
+.dvp-platform-module-downloader :is([class~="bg-blue-50"],[class~="bg-blue-50/70"],[class~="bg-blue-100"],[class~="bg-indigo-50"],[class~="bg-sky-50"],[class~="bg-sky-50/70"],[class~="bg-violet-50"]) { background: var(--dvp-info-soft) !important; }
+.dvp-platform-module-downloader :is([class~="text-blue-600"],[class~="text-blue-700"],[class~="text-blue-800"],[class~="text-indigo-700"],[class~="text-sky-700"],[class~="text-sky-800"],[class~="text-sky-900"],[class~="text-sky-950"],[class~="text-violet-800"],[class~="text-violet-900"],[class~="text-violet-950"]) { color: var(--dvp-info) !important; }
+.dvp-platform-module-downloader :is([class~="border-blue-100"],[class~="border-blue-200"],[class~="border-sky-100"]) { border-color: color-mix(in srgb,var(--dvp-info) 28%,var(--dvp-border-soft)) !important; }
+.dvp-platform-module-downloader :is([class~="bg-blue-500"],[class~="bg-sky-400"]) { background: var(--dvp-primary) !important; }
+.dvp-platform-module-downloader :where(h1,h2,h3) { color: var(--dvp-text) !important; letter-spacing: -.035em; }
+.dvp-platform-module-downloader h1 { font-size: clamp(25px,2.4vw,33px) !important; font-weight: 780 !important; }
+.dvp-platform-module-downloader h2 { font-size: 18px !important; font-weight: 740 !important; }
+.dvp-platform-module-downloader :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) { border-radius: 11px !important; border-color: var(--dvp-border-soft) !important; background: var(--dvp-surface-solid) !important; color: var(--dvp-text) !important; }
+.dvp-platform-module-downloader :where(button, .btn-secondary, .btn-primary) { transition: transform var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease, background var(--dvp-motion-fast) ease !important; }
+.dvp-platform-module-downloader :where(button:not(:disabled), .btn-secondary, .btn-primary):hover { transform: translateY(-1px); }
+
+/* --------------------------------------------------------------------------
+   10. AI Analysis and Video Compiler.
+   -------------------------------------------------------------------------- */
+.dvp-platform-module-analysis .analysis-page { max-width: var(--dvp-content-width) !important; }
+.dvp-platform-module-analysis .analysis-intro { border-radius: var(--dvp-radius-lg) !important; }
+.dvp-platform-module-analysis .analysis-intro h2 { color: var(--dvp-text) !important; font-size: clamp(25px,2.4vw,32px) !important; font-weight: 780 !important; letter-spacing: -.04em !important; }
+.dvp-platform-module-analysis .analysis-stat { min-height: 112px; }
+.dvp-platform-module-analysis .analysis-stat b { color: var(--dvp-text) !important; }
+.dvp-platform-module-analysis .analysis-panel { border-radius: var(--dvp-radius-lg) !important; overflow: hidden; }
+.dvp-platform-module-analysis .analysis-panel>header { border-color: var(--dvp-border-soft) !important; }
+.dvp-platform-module-analysis .analysis-queue-item.selected { background: var(--dvp-primary-soft) !important; box-shadow: inset 3px 0 var(--dvp-primary) !important; }
+.dvp-platform-module-analysis :where(button, input, select, textarea) { border-radius: 11px; }
+/* AI Analysis retained hard-coded white surfaces and blue processing states.
+   These selectors are intentionally scoped to the Analysis workspace so that
+   video preview pixels and unrelated media content are not recolored. */
+.dvp-platform-module-analysis .analysis-intro,
+.dvp-platform-module-analysis .analysis-stat,
+.dvp-platform-module-analysis .analysis-config-note,
+.dvp-platform-module-analysis .analysis-panel,
+.dvp-platform-module-analysis .analysis-result-kpis > div,
+.dvp-platform-module-analysis .analysis-tracking-grid article,
+.dvp-platform-module-analysis .analysis-patterns article,
+.dvp-platform-module-analysis .analysis-assessment-grid article,
+.dvp-platform-module-analysis .analysis-quiet-button {
+  border: 1px solid var(--dvp-border-soft) !important;
+  border-radius: var(--dvp-radius) !important;
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  box-shadow: var(--dvp-shadow-soft) !important;
+}
+.dvp-platform-module-analysis .analysis-intro { padding: 22px 24px !important; }
+.dvp-platform-module-analysis .analysis-stat { padding: 15px !important; }
+.dvp-platform-module-analysis .analysis-stat > span,
+.dvp-platform-module-analysis .analysis-note-icon,
+.dvp-platform-module-analysis .analysis-status-icon,
+.dvp-platform-module-analysis .analysis-pending-icon {
+  border-radius: 12px !important; background: var(--dvp-info-soft) !important; color: var(--dvp-info) !important;
+}
+.dvp-platform-module-analysis .analysis-config-note { background: var(--dvp-info-soft) !important; box-shadow: var(--dvp-shadow-soft) !important; }
+.dvp-platform-module-analysis .analysis-alert { border-color: color-mix(in srgb,var(--dvp-warning) 30%,var(--dvp-border-soft)) !important; background: var(--dvp-warning-soft) !important; color: var(--dvp-warning) !important; }
+.dvp-platform-module-analysis .analysis-panel { border-radius: var(--dvp-radius-lg) !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; }
+.dvp-platform-module-analysis .analysis-panel > header { background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; }
+.dvp-platform-module-analysis .analysis-queue-item { background: var(--dvp-surface-solid) !important; color: var(--dvp-text) !important; border-bottom-color: var(--dvp-border-soft) !important; }
+.dvp-platform-module-analysis .analysis-queue-item:hover { background: var(--dvp-surface-raised) !important; }
+.dvp-platform-module-analysis .analysis-queue-item.selected { background: var(--dvp-primary-soft) !important; }
+.dvp-platform-module-analysis .status-processing { background: var(--dvp-info-soft) !important; color: var(--dvp-info) !important; }
+.dvp-platform-module-analysis .status-completed { background: var(--dvp-success-soft) !important; color: var(--dvp-success) !important; }
+.dvp-platform-module-analysis .status-retry_wait { background: var(--dvp-warning-soft) !important; color: var(--dvp-warning) !important; }
+.dvp-platform-module-analysis .status-failed { background: var(--dvp-danger-soft) !important; color: var(--dvp-danger) !important; }
+.dvp-platform-module-analysis :is(.analysis-item-copy b,.analysis-empty b,.analysis-pending b,.analysis-patterns b,.analysis-tracking-grid b,.analysis-assessment-grid b) { color: var(--dvp-text) !important; }
+.dvp-platform-module-analysis :is(.analysis-item-copy small,.analysis-item-copy em,.analysis-item-count,.analysis-empty p,.analysis-pending p,.analysis-tracking-grid p,.analysis-tracking-grid small,.analysis-assessment-grid p,.analysis-assessment-grid small) { color: var(--dvp-muted) !important; }
+.dvp-platform-module-analysis .analysis-previews figure { border-color: var(--dvp-border-soft) !important; border-radius: 12px !important; background: var(--dvp-surface-raised) !important; }
+.dvp-platform-module-analysis .analysis-pagination button { border-color: var(--dvp-border-soft) !important; border-radius: 10px !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; color: var(--dvp-text) !important; box-shadow: var(--dvp-shadow-control) !important; }
+html[data-theme="dark"] .dvp-platform-module-analysis :is(.analysis-stat,.analysis-panel,.analysis-queue-item,.analysis-quiet-button,.worker-pill,.analysis-result-kpis > div,.analysis-tracking-grid article,.analysis-patterns article,.analysis-assessment-grid article) { background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; border-color: var(--dvp-border-soft) !important; }
+html[data-theme="dark"] .dvp-platform-module-analysis .analysis-panel > header { background: var(--dvp-surface-raised) !important; }
+html[data-theme="dark"] .dvp-platform-module-analysis .analysis-queue-item { background: var(--dvp-surface-solid) !important; }
+html[data-theme="dark"] .dvp-platform-module-analysis .analysis-queue-item.selected { background: var(--dvp-primary-soft) !important; }
+html[data-theme="dark"] .dvp-platform-module-analysis .analysis-previews figure { background: var(--dvp-surface-raised) !important; border-color: var(--dvp-border-soft) !important; }
+.dvp-platform-module-compiler .tb.primary:hover:not(:disabled) { background: var(--dvp-primary-strong) !important; }
+.dvp-platform-module-compiler .bin.over::after { border-color: var(--dvp-primary) !important; background: color-mix(in srgb,var(--dvp-primary-soft) 82%,transparent) !important; color: var(--dvp-primary-strong) !important; }
+.dvp-platform-module-compiler .ib.on { color: var(--dvp-primary-strong) !important; background: var(--dvp-primary-soft) !important; }
+.dvp-platform-module-compiler .home { width: 100%; max-width: var(--dvp-content-width) !important; margin-inline: auto; padding: 24px var(--dvp-page-gutter) 42px !important; background: transparent !important; }
+.dvp-platform-module-compiler .home-top { padding: 24px !important; }
+.dvp-platform-module-compiler .home-top h1 { color: var(--dvp-text) !important; font-size: 27px !important; font-weight: 780 !important; letter-spacing: -.04em !important; }
+.dvp-platform-module-compiler .home-new { padding: 19px !important; }
+.dvp-platform-module-compiler .home-list { padding: 18px !important; }
+.dvp-platform-module-compiler .pcard { border-radius: 16px !important; padding: 15px !important; }
+.dvp-platform-module-compiler .pcard:hover { transform: translateY(-2px); box-shadow: var(--dvp-shadow-hover) !important; }
+.dvp-platform-module-compiler .ed { color: var(--dvp-text) !important; background: transparent !important; }
+.dvp-platform-module-compiler .toolbar { border-radius: 15px !important; padding: 9px 12px !important; }
+.dvp-platform-module-compiler :where(.panel,.inspector,.media-bin,.timeline-panel) { border: 1px solid var(--dvp-border) !important; border-radius: 16px !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; box-shadow: var(--dvp-shadow-card) !important; color: var(--dvp-text) !important; }
+.dvp-platform-module-compiler .player-stage, .dvp-platform-module-compiler .preview-stage { background: #080d13 !important; }
+.dvp-platform-module-compiler .btn { min-height: 30px; border: 1px solid var(--dvp-border-soft) !important; border-radius: 10px !important; background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; color: var(--dvp-text) !important; box-shadow: var(--dvp-shadow-control) !important; }
+.dvp-platform-module-compiler .btn:hover:not(:disabled), .dvp-platform-module-compiler .ib:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--dvp-shadow-hover) !important; }
+.dvp-platform-module-compiler .btn.primary { background: linear-gradient(145deg,#398c86,#286f6b) !important; border-color: transparent !important; color: #fff !important; }
+.dvp-platform-module-compiler .btn.danger { color: var(--dvp-danger) !important; }
+.dvp-platform-module-compiler .ib { border: 1px solid transparent; border-radius: 9px; }
+.dvp-platform-module-compiler :where(input:not([type=range]),select,textarea) { border-radius: 10px !important; border-color: var(--dvp-border-soft) !important; background: var(--dvp-surface-solid) !important; color: var(--dvp-text) !important; }
+
+/* --------------------------------------------------------------------------
+   11. Shared controls, tables, notices, focus and motion.
+   -------------------------------------------------------------------------- */
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(button, .btn, .button, .src-btn, .mini, .btn-secondary, .btn-primary) { cursor: pointer; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(button, .btn, .button, .src-btn, .mini):disabled { cursor: not-allowed !important; opacity: .52; transform: none !important; box-shadow: none !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { color: var(--dvp-text); border-color: var(--dvp-border-soft); }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(input, select, textarea):focus { outline: none; border-color: color-mix(in srgb,var(--dvp-primary) 60%,var(--dvp-border-soft)) !important; box-shadow: 0 0 0 3px color-mix(in srgb,var(--dvp-primary) 14%,transparent), inset 1px 2px 4px rgba(70,94,122,.04) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid color-mix(in srgb,var(--dvp-primary) 48%,transparent) !important; outline-offset: 3px !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(table, .table) { font-variant-numeric: tabular-nums; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(th, .table th) { color: var(--dvp-muted); background: var(--dvp-surface-raised); }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(td, th) { border-color: var(--dvp-border-soft); }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.notice, .note, .alert) { border-radius: 13px; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.notice:not(.warning):not(.err):not(.error), .note:not(.err), .alert:not(.danger)) { border-color: var(--dvp-border-soft); }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.badge, .tag, .chip, .status-pill) { border-radius: 999px; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.modal, .dialog, [role="dialog"]) { border: 1px solid var(--dvp-border) !important; border-radius: 20px !important; background: var(--dvp-surface-solid) !important; box-shadow: 0 24px 70px rgba(22,42,66,.25), var(--dvp-shadow-card) !important; }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.modal-backdrop, .dialog-backdrop) { background: rgba(16,31,48,.48) !important; backdrop-filter: blur(5px); }
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.toast, .toasts) { border-radius: 13px !important; }
+:where(button, a) { touch-action: manipulation; }
+
+/* --------------------------------------------------------------------------
+   12. Semantic visual states and cross-module legacy normalization.
+   -------------------------------------------------------------------------- */
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.is-active, [aria-pressed="true"], [aria-selected="true"]) {
+  --_dvp-state-surface: var(--dvp-primary-soft);
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.empty-state, .empty, .placeholder-state) {
+  color: var(--dvp-muted) !important;
+}
+:where(.dvp-platform-shell, .app-frame, .src-app-shell) :where(.loading, [aria-busy="true"]) {
+  cursor: progress;
+}
+.src-app-shell .src-btn.primary,
+.src-app-shell .src-btn.secondary,
+.src-app-shell .src-btn.ghost {
+  border-color: var(--dvp-border) !important;
+}
+.src-app-shell .src-admin-link.active,
+.src-app-shell .src-tabs button.active {
+  color: var(--dvp-primary-strong) !important;
+  background: var(--dvp-primary-soft) !important;
+}
+html[data-theme="dark"] .src-app-shell .src-top {
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12A. Sources: complete legacy palette normalization and real clay surfaces.
+   Legacy sources-dashboard.css contains hard-coded blue/amber/green styles;
+   these scoped rules keep semantic status while using the canonical palette.
+   -------------------------------------------------------------------------- */
+.src-app-shell .src-card {
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: var(--dvp-radius-lg) !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  box-shadow: var(--dvp-shadow-card) !important;
+  color: var(--dvp-text) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important;
+  backdrop-filter: var(--dvp-glass-blur) !important;
+}
+.src-app-shell .src-guide .src-grid > div,
+.src-app-shell .src-advanced,
+.src-app-shell .src-help,
+.src-app-shell .src-job-strip,
+.src-app-shell .channel-choice,
+.src-app-shell .result-box {
+  border-color: var(--dvp-border-soft) !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  color: var(--dvp-text) !important;
+  box-shadow: var(--dvp-shadow-soft) !important;
+}
+.src-app-shell .src-guide .src-grid b,
+.src-app-shell .src-advanced > summary,
+.src-app-shell .src-help > summary,
+.src-app-shell .yt-meta-details summary,
+.src-app-shell .src-back,
+.src-app-shell .src-footer a,
+.src-app-shell .video-link,
+.src-app-shell td a {
+  color: var(--dvp-primary-strong) !important;
+}
+.src-app-shell a:not(.src-btn):not(.src-admin-link):not(.src-icon-btn) {
+  text-decoration-color: color-mix(in srgb, var(--dvp-primary) 35%, transparent);
+}
+.src-app-shell .src-tabs button.active {
+  color: var(--dvp-primary-strong) !important;
+  background: var(--dvp-primary-soft) !important;
+  border-color: var(--dvp-primary) !important;
+  box-shadow: inset 0 -2px 0 var(--dvp-primary), inset 0 0 0 1px color-mix(in srgb, var(--dvp-primary) 18%, transparent) !important;
+}
+.src-app-shell .tag.blue,
+.src-app-shell .src-status.info {
+  color: var(--dvp-primary-strong) !important;
+  background: var(--dvp-info-soft) !important;
+  border: 1px solid color-mix(in srgb, var(--dvp-info) 24%, var(--dvp-border-soft)) !important;
+}
+.src-app-shell .tag.green,
+.src-app-shell .src-status.success {
+  color: var(--dvp-success) !important;
+  background: var(--dvp-success-soft) !important;
+  border: 1px solid color-mix(in srgb, var(--dvp-success) 24%, var(--dvp-border-soft)) !important;
+}
+.src-app-shell .tag.amber,
+.src-app-shell .tag.yellow,
+.src-app-shell .notice.warning,
+.src-app-shell .src-alert-list .notice {
+  color: var(--dvp-warning) !important;
+  background: var(--dvp-warning-soft) !important;
+  border-color: color-mix(in srgb, var(--dvp-warning) 28%, var(--dvp-border-soft)) !important;
+}
+.src-app-shell .tag.red,
+.src-app-shell .mini.danger,
+.src-app-shell .src-toast.bad {
+  color: var(--dvp-danger) !important;
+  background: var(--dvp-danger-soft) !important;
+  border-color: color-mix(in srgb, var(--dvp-danger) 28%, var(--dvp-border-soft)) !important;
+}
+.src-app-shell .tag.gray {
+  color: var(--dvp-muted) !important;
+  background: var(--dvp-surface-inset) !important;
+  border: 1px solid var(--dvp-border-soft) !important;
+}
+.src-app-shell .notice:not(.warning),
+.src-app-shell .src-job-strip,
+.src-app-shell .yt-canonical-panel {
+  border-color: color-mix(in srgb, var(--dvp-primary) 20%, var(--dvp-border-soft)) !important;
+  background: color-mix(in srgb, var(--dvp-primary-soft) 54%, var(--dvp-surface-solid)) !important;
+  color: var(--dvp-text) !important;
+}
+.src-app-shell .src-toast.good {
+  color: var(--dvp-success) !important;
+  background: var(--dvp-success-soft) !important;
+  border: 1px solid color-mix(in srgb, var(--dvp-success) 25%, var(--dvp-border-soft)) !important;
+}
+.src-app-shell .src-alert-row { border-color: color-mix(in srgb, var(--dvp-warning) 22%, var(--dvp-border-soft)) !important; }
+.src-app-shell .src-btn.secondary { color: var(--dvp-primary-strong) !important; background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-primary-soft)) !important; }
+.src-app-shell .src-btn.ghost,
+.src-app-shell .mini:not(.danger) { color: var(--dvp-text) !important; background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important; border: 1px solid var(--dvp-border) !important; box-shadow: var(--dvp-shadow-control) !important; }
+html[data-theme="dark"] .src-app-shell .src-card,
+html[data-theme="dark"] .src-app-shell .src-guide .src-grid > div,
+html[data-theme="dark"] .src-app-shell .src-advanced,
+html[data-theme="dark"] .src-app-shell .src-help,
+html[data-theme="dark"] .src-app-shell .src-job-strip,
+html[data-theme="dark"] .src-app-shell .channel-choice,
+html[data-theme="dark"] .src-app-shell .result-box {
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  border-color: var(--dvp-border) !important;
+  color: var(--dvp-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive behavior, touch targets and reduced motion.
+   -------------------------------------------------------------------------- */
+.dvp-nav-locked { overflow: hidden !important; }
+.mobile-scrim[hidden], .src-mobile-scrim[hidden], .dvp-platform-nav-scrim[hidden] { display: none !important; }
+.dvp-platform-mobile-menu, .app-frame.dvp-platform-shell .mobile-menu, .src-app-shell .src-icon-btn { display: none !important; }
+.dvp-platform-nav-scrim { display: none; }
+@media (max-width: 1250px) {
+  .app-frame .service-health-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .app-frame .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 1100px) {
+  :root { --dvp-page-top: 22px; }
+  .app-frame .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app-frame .bottom-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .src-app-shell .src-mobile-scrim { position: fixed; inset: 0; z-index: 79; border: 0; padding: 0; background: rgba(13,25,40,.46); backdrop-filter: blur(4px); cursor: pointer; }
+  .src-app-shell .sidebar.admin-sidebar,
+  .app-frame.dvp-platform-shell .sidebar.admin-sidebar,
+  .dvp-platform-shell:not(.src-app-shell) .sidebar.admin-sidebar {
+    position: fixed !important; inset: 0 auto 0 0 !important; z-index: 80 !important;
+    width: min(86vw,304px) !important; height: 100dvh !important; min-height: 100dvh !important;
+    flex: none !important; display: flex !important; flex-direction: column !important;
+    transform: translateX(-105%) !important; transition: transform .25s cubic-bezier(.2,.75,.25,1) !important;
+    overflow: hidden !important; border-radius: 0 22px 22px 0 !important;
+  }
+  .src-app-shell.src-mobile-open .sidebar.admin-sidebar,
+  .app-frame.dvp-platform-shell.mobile-nav-open .sidebar.admin-sidebar,
+  .dvp-platform-shell.is-mobile-nav-open .sidebar.admin-sidebar { transform: translateX(0) !important; }
+  .src-app-shell .admin-sidebar-nav,
+  .app-frame.dvp-platform-shell .admin-sidebar-nav,
+  .dvp-platform-shell:not(.src-app-shell) .admin-sidebar-nav { display: flex !important; flex: 1 1 auto !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; overflow-x: hidden !important; overflow-y: auto !important; padding: 12px 12px 18px !important; white-space: normal !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-cluster { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 4px !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) :where(.admin-nav-caption, .admin-nav-group-toggle, .admin-sidebar-foot) { display: flex !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-divider { display: block !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-group { display: block !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-group-body { display: none !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-group.is-open .admin-nav-group-body { display: block !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-group-inner { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 4px !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-item { flex: 0 0 auto !important; justify-content: flex-start !important; min-height: 44px !important; padding: 9px 12px !important; }
+  :where(.src-app-shell, .app-frame.dvp-platform-shell, .dvp-platform-shell:not(.src-app-shell)) .admin-nav-label { display: inline !important; }
+  .app-frame.dvp-platform-shell .mobile-scrim { position: fixed !important; inset: 0 !important; z-index: 79 !important; display: block !important; border: 0 !important; padding: 0 !important; background: rgba(13,25,40,.46) !important; backdrop-filter: blur(4px); }
+  .app-frame.dvp-platform-shell .mobile-scrim[hidden], .dvp-platform-shell .dvp-platform-nav-scrim[hidden] { display: none !important; }
+  .app-frame.dvp-platform-shell .mobile-menu,
+  .src-app-shell .src-icon-btn,
+  .dvp-platform-shell .dvp-platform-mobile-menu { display: inline-grid !important; place-items: center; flex: 0 0 40px; min-width: 40px; min-height: 40px; }
+  .dvp-platform-shell .dvp-platform-nav-scrim { position: fixed; inset: 0; z-index: 79; display: block; border: 0; padding: 0; background: rgba(13,25,40,.46); backdrop-filter: blur(4px); cursor: pointer; }
+  .dvp-platform-shell .dvp-platform-main, .app-frame.dvp-platform-shell .dvp-platform-main { min-width: 0; width: 100%; margin: 0 !important; }
+  .app-frame.dvp-platform-shell .topbar, .src-app-shell .dvp-platform-topbar, .dvp-platform-shell .dvp-platform-topbar { gap: 10px; padding-inline: 13px; }
+  .dvp-platform-shell .dvp-platform-heading { min-width: 0; flex: 1 1 auto; }
+  .dvp-platform-shell .dvp-platform-heading h1 { font-size: 15px !important; }
+  .dvp-platform-shell .dvp-platform-eyebrow { display: none; }
+  .dvp-platform-shell .dvp-platform-topbar-actions { gap: 7px; }
+  .app-frame .page-heading { align-items: flex-start !important; flex-direction: column; }
+  .app-frame .service-health-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .app-frame .service-health-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  :root { --dvp-page-gutter: 13px; --dvp-page-top: 17px; }
+  .app-frame .stats-grid, .app-frame .module-grid, .app-frame .service-health-grid, .app-frame .bottom-grid { grid-template-columns: minmax(0,1fr); }
+  .app-frame .stat-card { min-height: 112px; }
+  .app-frame .module-card { min-height: 180px; }
+  .app-frame .page-heading { min-height: 0; padding: 20px !important; }
+  .app-frame .page-heading h1 { font-size: 27px !important; }
+  .app-frame .page-content { gap: 18px !important; }
+  .dvp-platform-content > .page, .dvp-platform-content .trimmer-workspace-content > .page, .dvp-platform-content > .analysis-page, .dvp-platform-content > .home, .dvp-platform-content > .src-shell, .dvp-platform-content.page-content { padding-bottom: 28px !important; }
+  .dvp-platform-module-trimmer .page { padding-inline: 12px !important; }
+  .dvp-platform-module-compiler .home { padding-inline: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* ==========================================================================
+   REV126 CANONICAL COMPONENT CONTRACT
+   This is the final source-level visual authority for all six entrypoints.
+   Legacy HTML/React class names are retained so API/event/state logic is untouched.
+   ========================================================================== */
+:root {
+  --dvp-shadow-raised: 8px 9px 20px rgba(56, 81, 111, .13), -8px -8px 20px rgba(255,255,255,.95), inset 1px 1px 0 rgba(255,255,255,.96);
+  --dvp-shadow-floating: 16px 20px 42px rgba(41, 63, 91, .16), -9px -9px 24px rgba(255,255,255,.92), inset 1px 1px 0 rgba(255,255,255,.98);
+  --dvp-shadow-inset: inset 5px 6px 12px rgba(70,94,122,.16), inset -4px -4px 10px rgba(255,255,255,.86);
+  --dvp-control-gradient: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised));
+  --dvp-primary-gradient: linear-gradient(145deg, color-mix(in srgb,var(--dvp-primary) 88%,white), var(--dvp-primary-strong));
+  --dvp-focus-ring: 0 0 0 3px color-mix(in srgb,var(--dvp-primary) 22%,transparent), 0 0 0 1px var(--dvp-primary);
+}
+html[data-theme="dark"] {
+  --dvp-shadow-raised: 8px 9px 20px rgba(0,0,0,.31), -6px -6px 16px rgba(103,135,169,.10), inset 1px 1px 0 rgba(255,255,255,.055);
+  --dvp-shadow-floating: 16px 20px 42px rgba(0,0,0,.38), -7px -7px 18px rgba(103,135,169,.11), inset 1px 1px 0 rgba(255,255,255,.065);
+  --dvp-shadow-inset: inset 5px 6px 12px rgba(0,0,0,.28), inset -4px -4px 10px rgba(119,153,190,.07);
+}
+
+/* Shell: the navigation, topbar and content share one raised workspace language. */
+:where(.app-frame.dvp-platform-shell, .dvp-platform-shell, .src-app-shell) {
+  color: var(--dvp-text) !important;
+  background: transparent !important;
+}
+:where(.app-frame.dvp-platform-shell, .dvp-platform-shell) .sidebar.admin-sidebar,
+.src-app-shell .sidebar.admin-sidebar {
+  background: linear-gradient(155deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 0 26px 26px 0 !important;
+  box-shadow: 12px 0 30px rgba(46,70,99,.09), inset -1px 0 rgba(255,255,255,.55), var(--dvp-shadow-soft) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.topbar,.dvp-platform-topbar,.src-topbar) {
+  background: linear-gradient(145deg,color-mix(in srgb,var(--dvp-surface-solid) 96%,white),var(--dvp-surface-raised)) !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--dvp-shadow-soft) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) .admin-nav-item {
+  border: 1px solid transparent !important;
+  border-radius: 14px !important;
+  transition: background var(--dvp-motion-normal) var(--dvp-ease-standard), box-shadow var(--dvp-motion-normal) var(--dvp-ease-standard), transform var(--dvp-motion-fast) ease !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) .admin-nav-item.active {
+  border-color: var(--dvp-border) !important;
+  background: linear-gradient(145deg,var(--dvp-primary-soft),color-mix(in srgb,var(--dvp-surface-solid) 60%,var(--dvp-primary-soft))) !important;
+  box-shadow: var(--dvp-shadow-pressed), inset 3px 0 var(--dvp-primary) !important;
+  color: var(--dvp-primary-strong) !important;
+}
+
+/* Tactile surfaces shared by dashboard, Sources, Downloader, Analysis, Trimmer and Compiler. */
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(
+  .page-heading,.panel-card,.stat-card,.module-card,.service-health-card,.system-status-card,
+  .src-top,.src-card,.src-guide,.src-advanced,.src-help,.src-job-strip,.result-box,
+  .analysis-intro,.analysis-stat,.analysis-config-note,.analysis-panel,.analysis-queue-panel,
+  .analysis-result-panel,.home-top,.home-new,.home-list,.pcard,.project-card,.project-card-head,
+  .card,.panel,.toolbar,.media-bin,.inspector,.timeline-panel,.review-list,.workflow-card,.recent-card
+) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: var(--dvp-radius-lg) !important;
+  box-shadow: var(--dvp-shadow-raised) !important;
+  color: var(--dvp-text) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.stat-card,.module-card,.service-health-card,.src-card,.analysis-stat,.project-card,.pcard) {
+  position: relative;
+  isolation: isolate;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.stat-card,.module-card,.service-health-card,.src-card,.analysis-stat,.project-card,.pcard):hover {
+  border-color: color-mix(in srgb,var(--dvp-primary) 30%,var(--dvp-border)) !important;
+  box-shadow: var(--dvp-shadow-floating) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.page-heading,.analysis-intro,.src-top,.home-top) {
+  background:
+    radial-gradient(ellipse at 92% 4%,color-mix(in srgb,var(--dvp-primary) 14%,transparent),transparent 44%),
+    linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  min-height: 108px;
+}
+
+/* Consistent control family: raised buttons; pressed fields and toggles; clear focus. */
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(
+  .btn,.btn-primary,.btn-secondary,.btn-ghost,.src-btn,.mini,.mini-btn,.ib,.tb,.dvp-module-header-action,
+  .admin-collapse-toggle,.src-icon-btn,.btn-icon,.analysis-quiet-button
+) {
+  border-radius: 13px !important;
+  border: 1px solid var(--dvp-border) !important;
+  background: var(--dvp-control-gradient) !important;
+  color: var(--dvp-text) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+  min-height: 34px;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.btn-primary,.src-btn.primary,.btn.primary,.tb.primary) {
+  background: var(--dvp-primary-gradient) !important;
+  border-color: color-mix(in srgb,var(--dvp-primary) 55%,transparent) !important;
+  color: #fff !important;
+  box-shadow: 5px 7px 15px color-mix(in srgb,var(--dvp-primary) 24%,transparent), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.btn-secondary,.src-btn.secondary) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-primary-soft)) !important;
+  color: var(--dvp-primary-strong) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.btn-danger,.btn.danger,.src-btn.danger,.mini.danger) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-danger-soft)) !important;
+  color: var(--dvp-danger) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.btn-ghost,.src-btn.ghost,.btn.ghost) { background: transparent !important; box-shadow: none !important; }
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.input,.cell-input) {
+  border: 1px solid var(--dvp-border-soft) !important;
+  border-radius: 13px !important;
+  color: var(--dvp-text) !important;
+  background: linear-gradient(145deg,var(--dvp-surface-inset),color-mix(in srgb,var(--dvp-surface-solid) 40%,var(--dvp-surface-inset))) !important;
+  box-shadow: var(--dvp-shadow-inset) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(input,select,textarea,.input,.cell-input):focus-visible {
+  border-color: var(--dvp-primary) !important;
+  box-shadow: var(--dvp-focus-ring), var(--dvp-shadow-inset) !important;
+  outline: none !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb,var(--dvp-primary) 58%,transparent) !important;
+  outline-offset: 3px !important;
+}
+
+/* Tabs, badges, table shells and status surfaces use semantic—not module-specific—colors. */
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.seg,.segmented,.src-tabs,.analysis-selection-toolbar,.bin-filters) {
+  border-radius: 15px !important;
+  background: var(--dvp-surface-inset) !important;
+  border: 1px solid var(--dvp-border-soft) !important;
+  box-shadow: var(--dvp-shadow-inset) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.seg button,.src-tabs button,[role=tab],.bin-filters button) {
+  border-radius: 11px !important;
+  transition: background var(--dvp-motion-normal) var(--dvp-ease-standard),color var(--dvp-motion-fast) ease,box-shadow var(--dvp-motion-normal) ease !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.seg button.on,.src-tabs button.active,[role=tab][aria-selected=true],.bin-filters button.on) {
+  color: var(--dvp-primary-strong) !important;
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.badge,.tag,.src-status,.analysis-detector-tag,.service-health-state) {
+  border-radius: 999px !important;
+  border: 1px solid var(--dvp-border-soft) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.68) !important;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(.table-wrap,.table-scroll,.table-scroll-container,.analysis-table-wrap) {
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 18px !important;
+  background: var(--dvp-surface-solid) !important;
+  box-shadow: var(--dvp-shadow-soft) !important;
+  overflow: auto;
+}
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) table { border-collapse: separate; border-spacing: 0; }
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(th) { color: var(--dvp-muted) !important; background: var(--dvp-surface-raised) !important; }
+:where(.app-frame, .dvp-platform-shell, .src-app-shell) :where(td,th) { border-color: var(--dvp-border-soft) !important; }
+
+/* Downloader Tailwind utilities inherit the same neutral/teal palette. */
+.dvp-platform-module-downloader :is([class~="bg-blue-50"],[class~="bg-blue-50/70"],[class~="bg-blue-100"],[class~="bg-indigo-50"],[class~="bg-sky-50"],[class~="bg-sky-50/70"],[class~="bg-violet-50"]) { background: var(--dvp-info-soft) !important; }
+.dvp-platform-module-downloader :is([class~="text-blue-600"],[class~="text-blue-700"],[class~="text-blue-800"],[class~="text-indigo-700"],[class~="text-sky-700"],[class~="text-sky-800"],[class~="text-sky-900"],[class~="text-sky-950"],[class~="text-violet-800"],[class~="text-violet-900"],[class~="text-violet-950"]) { color: var(--dvp-info) !important; }
+.dvp-platform-module-downloader :is([class~="bg-blue-500"],[class~="bg-sky-400"],[class~="bg-navy-600"],[class~="bg-navy-700"]) { background: var(--dvp-primary) !important; }
+.dvp-platform-module-downloader :is([class~="border-blue-100"],[class~="border-blue-200"],[class~="border-sky-100"],[class~="border-navy-200"]) { border-color: color-mix(in srgb,var(--dvp-primary) 22%,var(--dvp-border-soft)) !important; }
+.dvp-platform-module-downloader :is([class~="bg-white"],[class~="bg-slate-50"],[class~="bg-navy-50"]) { background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important; }
+.dvp-platform-module-downloader .card,
+.dvp-platform-module-downloader .glass { border-radius: 22px !important; box-shadow: var(--dvp-shadow-raised) !important; backdrop-filter: none !important; }
+.dvp-platform-module-downloader .btn-primary { background: var(--dvp-primary-gradient) !important; }
+
+/* Editor-specific: keep preview pixels and timeline geometry stable; style only chrome. */
+.dvp-platform-module-compiler :where(.toolbar,.media-bin,.inspector,.panel-head,.bin-path,.bin-filters,.bin-queue,.home-new,.home-list,.pcard) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  color: var(--dvp-text) !important;
+  border-color: var(--dvp-border-soft) !important;
+}
+.dvp-platform-module-compiler :where(.pv-stage,.pv-holder,.pv,.clip-env,.player-stage) { background: #101a27 !important; }
+.dvp-platform-module-compiler :where(.clip,.tl-block) { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.18); }
+.dvp-platform-module-trimmer :where(.page-head,.toolbar,.card,.panel,.project-card,.review-list) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  border-color: var(--dvp-border) !important;
+  box-shadow: var(--dvp-shadow-raised) !important;
+}
+.dvp-platform-module-analysis :where(.analysis-panel,.analysis-stat,.analysis-intro,.analysis-config-note,.analysis-domain-warning,.analysis-pending,.analysis-empty) {
+  background: linear-gradient(145deg,var(--dvp-surface-solid),var(--dvp-surface-raised)) !important;
+  border-color: var(--dvp-border) !important;
+  box-shadow: var(--dvp-shadow-raised) !important;
+}
+
+@media (max-width: 900px) {
+  :where(.app-frame,.dvp-platform-shell,.src-app-shell) :where(.topbar,.dvp-platform-topbar,.src-topbar) { border-radius: 16px !important; }
+  :where(.app-frame,.dvp-platform-shell,.src-app-shell) :where(.page-heading,.analysis-intro,.src-top) { padding: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.app-frame,.dvp-platform-shell,.src-app-shell) *,
+  :where(.app-frame,.dvp-platform-shell,.src-app-shell) *::before,
+  :where(.app-frame,.dvp-platform-shell,.src-app-shell) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+/* ========================================================================== 
+   REV126.1 CASCADE SPECIFICITY CLOSURE
+   The old module sheets contain more-specific selectors (some !important).
+   These scoped rules intentionally match/beat those selectors while keeping
+   the original DOM, handlers and API/service logic intact.
+   ========================================================================== */
+/* React PlatformShell topbar: beat `.dvp-platform-shell .dvp-platform-topbar`. */
+.dvp-platform-shell .dvp-platform-topbar,
+.app-frame .topbar.dvp-platform-topbar,
+.src-app-shell .src-admin-topbar {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dvp-surface-solid) 94%, transparent), var(--dvp-surface-raised)) !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--dvp-shadow-soft) !important;
+  -webkit-backdrop-filter: var(--dvp-glass-blur) !important;
+  backdrop-filter: var(--dvp-glass-blur) !important;
+  color: var(--dvp-text) !important;
+}
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-topbar,
+html[data-theme="dark"] .app-frame .topbar.dvp-platform-topbar,
+html[data-theme="dark"] .src-app-shell .src-admin-topbar {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dvp-surface-solid) 94%, transparent), var(--dvp-surface-raised)) !important;
+  border-color: var(--dvp-border) !important;
+}
+/* Navigation rules must beat the legacy PlatformShell's root-qualified selectors. */
+.dvp-platform-shell .admin-brand .brand-name,
+.dvp-platform-shell .admin-brand .brand-sub,
+.dvp-platform-shell .admin-nav-caption,
+.dvp-platform-shell .admin-nav-group-label,
+.dvp-platform-shell .admin-nav-item,
+.dvp-platform-shell .admin-nav-group-toggle,
+.dvp-platform-shell .admin-health-detail {
+  color: var(--dvp-text) !important;
+}
+.dvp-platform-shell .admin-nav-item {
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.dvp-platform-shell .admin-nav-item:hover {
+  background: linear-gradient(145deg, var(--dvp-primary-soft), var(--dvp-surface-solid)) !important;
+  border-color: var(--dvp-border) !important;
+  color: var(--dvp-primary-strong) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+  transform: translateX(2px) !important;
+}
+.dvp-platform-shell .admin-nav-item.active {
+  background: linear-gradient(145deg, var(--dvp-primary-soft), color-mix(in srgb, var(--dvp-primary-soft) 66%, var(--dvp-surface-solid))) !important;
+  border-color: color-mix(in srgb, var(--dvp-primary) 22%, var(--dvp-border)) !important;
+  color: var(--dvp-primary-strong) !important;
+  box-shadow: var(--dvp-shadow-pressed), inset 3px 0 var(--dvp-primary) !important;
+}
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item.active {
+  background: linear-gradient(145deg, var(--dvp-primary-soft), var(--dvp-surface-raised)) !important;
+  border-color: color-mix(in srgb, var(--dvp-primary) 30%, var(--dvp-border)) !important;
+  color: var(--dvp-primary-strong) !important;
+}
+.dvp-platform-shell .admin-collapse-toggle,
+.dvp-platform-shell .dvp-platform-icon-button {
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  color: var(--dvp-primary-strong) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+}
+.dvp-platform-shell .admin-collapse-toggle:hover,
+.dvp-platform-shell .dvp-platform-icon-button:hover {
+  border-color: color-mix(in srgb, var(--dvp-primary) 34%, var(--dvp-border)) !important;
+  box-shadow: var(--dvp-shadow-hover) !important;
+  transform: translateY(-1px) !important;
+}
+/* Dashboard-specific controls are `.button`, not the React `.btn` family. */
+.app-frame .button,
+.app-frame .button-primary,
+.app-frame .button-secondary {
+  min-height: 38px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dvp-border) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, var(--dvp-surface-solid), var(--dvp-surface-raised)) !important;
+  color: var(--dvp-text) !important;
+  box-shadow: var(--dvp-shadow-control) !important;
+  font-weight: 700 !important;
+  transition: transform var(--dvp-motion-fast) var(--dvp-ease-standard), box-shadow var(--dvp-motion-normal) var(--dvp-ease-standard), background var(--dvp-motion-fast) ease !important;
+}
+.app-frame .button-primary,
+.app-frame .button.button-primary {
+  border-color: color-mix(in srgb, var(--dvp-primary) 52%, transparent) !important;
+  background: var(--dvp-primary-gradient) !important;
+  color: #fff !important;
+  box-shadow: 5px 7px 15px color-mix(in srgb, var(--dvp-primary) 25%, transparent), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.app-frame .button:hover:not(:disabled) { transform: translateY(-1px) !important; box-shadow: var(--dvp-shadow-hover) !important; }
+.app-frame .button:active:not(:disabled) { transform: translateY(0) scale(.985) !important; box-shadow: var(--dvp-shadow-pressed) !important; }
+.app-frame .stat-icon.blue,
+.app-frame .stat-icon.violet { color: var(--dvp-info) !important; background: var(--dvp-info-soft) !important; }
+.app-frame .stat-icon.teal { color: var(--dvp-primary-strong) !important; background: var(--dvp-primary-soft) !important; }
+.app-frame .stat-icon.amber { color: var(--dvp-warning) !important; background: var(--dvp-warning-soft) !important; }
+/* Source primary controls override a legacy `.src-btn.primary { background:#2563eb !important }`. */
+.src-app-shell .src-btn.primary {
+  border-color: color-mix(in srgb, var(--dvp-primary) 52%, transparent) !important;
+  background: var(--dvp-primary-gradient) !important;
+  color: #fff !important;
+  box-shadow: 5px 7px 15px color-mix(in srgb, var(--dvp-primary) 25%, transparent), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.src-app-shell .src-card input:focus-visible,
+.src-app-shell .src-card select:focus-visible,
+.src-app-shell .src-card textarea:focus-visible {
+  border-color: var(--dvp-primary) !important;
+  box-shadow: var(--dvp-focus-ring), var(--dvp-shadow-inset) !important;
+}
+
+/* Rev134.2 opt-in accent families. Preserve semantic success/error/warning roles. */
+html[data-dvp-palette="ocean"]{--dvp-primary:#225d9a;--dvp-primary-strong:#174477;--dvp-primary-soft:#dbeafe;--dvp-primary-gradient:linear-gradient(145deg,#225d9a,#174477);}
+html[data-theme="dark"][data-dvp-palette="ocean"]{--dvp-primary:#8cc8ff;--dvp-primary-strong:#d0eaff;--dvp-primary-soft:#203c59;--dvp-primary-gradient:linear-gradient(145deg,#225d9a,#174477);}
+html[data-dvp-palette="jade"]{--dvp-primary:#176a52;--dvp-primary-strong:#0b4e3b;--dvp-primary-soft:#d5f3e8;--dvp-primary-gradient:linear-gradient(145deg,#176a52,#0b4e3b);}
+html[data-theme="dark"][data-dvp-palette="jade"]{--dvp-primary:#8ee5bb;--dvp-primary-strong:#d0f7df;--dvp-primary-soft:#1c4034;--dvp-primary-gradient:linear-gradient(145deg,#176a52,#0b4e3b);}
+html[data-dvp-palette="amethyst"]{--dvp-primary:#6845a1;--dvp-primary-strong:#4c2d7a;--dvp-primary-soft:#efe4ff;--dvp-primary-gradient:linear-gradient(145deg,#6845a1,#4c2d7a);}
+html[data-theme="dark"][data-dvp-palette="amethyst"]{--dvp-primary:#d7b5ff;--dvp-primary-strong:#eddaff;--dvp-primary-soft:#392953;--dvp-primary-gradient:linear-gradient(145deg,#6845a1,#4c2d7a);}
+html[data-dvp-palette="amber"]{--dvp-primary:#825010;--dvp-primary-strong:#633b0a;--dvp-primary-soft:#fff0cf;--dvp-primary-gradient:linear-gradient(145deg,#825010,#633b0a);}
+html[data-theme="dark"][data-dvp-palette="amber"]{--dvp-primary:#ffc76c;--dvp-primary-strong:#ffe7b2;--dvp-primary-soft:#4b3822;--dvp-primary-gradient:linear-gradient(145deg,#825010,#633b0a);}
+html[data-dvp-palette="rose"]{--dvp-primary:#963e59;--dvp-primary-strong:#762840;--dvp-primary-soft:#ffe4ec;--dvp-primary-gradient:linear-gradient(145deg,#963e59,#762840);}
+html[data-theme="dark"][data-dvp-palette="rose"]{--dvp-primary:#ffa7c1;--dvp-primary-strong:#ffd6e1;--dvp-primary-soft:#502b3b;--dvp-primary-gradient:linear-gradient(145deg,#963e59,#762840);}
+html[data-dvp-palette="indigo"]{--dvp-primary:#484da5;--dvp-primary-strong:#30377c;--dvp-primary-soft:#e3e7ff;--dvp-primary-gradient:linear-gradient(145deg,#484da5,#30377c);}
+html[data-theme="dark"][data-dvp-palette="indigo"]{--dvp-primary:#afbaff;--dvp-primary-strong:#e2e6ff;--dvp-primary-soft:#30375b;--dvp-primary-gradient:linear-gradient(145deg,#484da5,#30377c);}
+html[data-dvp-palette="slate"]{--dvp-primary:#46566a;--dvp-primary-strong:#304050;--dvp-primary-soft:#e3e9f0;--dvp-primary-gradient:linear-gradient(145deg,#46566a,#304050);}
+html[data-theme="dark"][data-dvp-palette="slate"]{--dvp-primary:#bdcadb;--dvp-primary-strong:#e7edf7;--dvp-primary-soft:#354250;--dvp-primary-gradient:linear-gradient(145deg,#46566a,#304050);}
+html[data-dvp-palette="arctic"]{--dvp-primary:#12616f;--dvp-primary-strong:#084b57;--dvp-primary-soft:#d3f2f3;--dvp-primary-gradient:linear-gradient(145deg,#12616f,#084b57);}
+html[data-theme="dark"][data-dvp-palette="arctic"]{--dvp-primary:#88e1e8;--dvp-primary-strong:#cbf7fa;--dvp-primary-soft:#224650;--dvp-primary-gradient:linear-gradient(145deg,#12616f,#084b57);}
+ .dvp-palette-control{max-width:116px;min-height:34px;border:1px solid var(--dvp-border-soft);border-radius:8px;padding:4px 7px;color:var(--dvp-text);background:var(--dvp-surface-solid)}
+@media(max-width:600px){.dvp-palette-control{max-width:88px}}
+@media(prefers-reduced-motion:reduce){html.dvp-theme-anim,html.dvp-theme-anim *{transition:none !important;animation:none !important}}

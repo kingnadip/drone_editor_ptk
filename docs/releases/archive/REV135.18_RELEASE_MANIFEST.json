@@ -1,0 +1,57 @@
+{
+  "release": "Rev135.18",
+  "base": "Rev135.17_UAIP_AutoProduction",
+  "date": "2026-12-02",
+  "scope": "Adaptive quality-preserving AI Trimmer concurrency, maximum 3 local video workers.",
+  "changes": [
+    "Raise per-PC AI Trimmer worker upper bound from 1–2 to 1–3 with live RAM/CPU/core/disk admission.",
+    "Persist requested batch concurrency instead of permanently clamping it to transient hardware load.",
+    "Batch values below the global default inherit the default target while adaptive mode is enabled, including legacy batches clamped to one worker.",
+    "Increase Trimmer executor and shared AI DAG scheduler upper bounds to three workers.",
+    "Add dynamic shared-inference resource gates and per-worker detector sessions for supported ONNX/OpenCV detectors.",
+    "Divide CPU inference threads across active Trimmer workers without changing sampling, resolution, tiling, PASS 1–8, or quality thresholds.",
+    "Add adaptive concurrency controls and live worker-capacity diagnostics to the frontend source.",
+    "Set automatic production requests to three while retaining live hardware admission."
+  ],
+  "adaptive_policy": {
+    "max_workers_per_pc": 3,
+    "two_worker_minimum": {
+      "ram_total_gib": 12,
+      "ram_free_gib": 6.5,
+      "physical_cores": 4,
+      "logical_cores": 6,
+      "cpu_percent_below": 78
+    },
+    "three_worker_minimum": {
+      "ram_total_gib": 24,
+      "ram_free_gib": 14,
+      "physical_cores": 8,
+      "logical_cores": 12,
+      "cpu_percent_below": 58
+    },
+    "pause_new_admissions": {
+      "ram_free_gib_below": 2.8,
+      "cpu_percent_at_or_above": 90,
+      "disk_free_gib_below": 10
+    }
+  },
+  "validation": {
+    "adaptive_concurrency_tests": "31 passed",
+    "additional_selected_regressions": "41 passed, 5 unrelated baseline failures; runner did not exit cleanly before timeout",
+    "known_baseline_failures": "5 unrelated failures reproduced on Rev135.17",
+    "python_compile": "passed",
+    "frontend_source_contract": "passed",
+    "vite_build": "not run; node_modules/TypeScript/Vite absent",
+    "target_pc_soak_test": "not run",
+    "live_onnx_accuracy_and_throughput": "not measured",
+    "backend_app_import": "passed"
+  },
+  "preserved": [
+    "AI Trimmer PASS 1–8",
+    "PASS 3 multimodal verification",
+    "existing sampling and resolution ceilings",
+    "focused candidate review and quality gates",
+    "one active video per canonical node",
+    "Multi-PC ownership and lease semantics"
+  ]
+}

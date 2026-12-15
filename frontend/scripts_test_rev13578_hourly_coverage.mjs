@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const review = readFileSync(resolve(root, 'frontend/src/trimmer/pages/Review.jsx'), 'utf8');
+assert.match(review, /Kelengkapan 24 jam/);
+assert.match(review, /hourlyCoverage\.slots/);
+assert.match(review, /missing_hours/);
+assert.match(review, /pending_hours/);
+assert.match(review, /multiple_source_hours/);
+assert.match(review, /eligible_for_automatic_duration/);
+assert.match(review, /Review manual/);
+console.log('[REV135.76.2-HF13] PASS — duration scoring exposes 24-hour coverage and operator-review gate.');
+
+const app = readFileSync(resolve(root, 'frontend/src/trimmer/App.jsx'), 'utf8');
+const api = readFileSync(resolve(root, 'frontend/src/trimmer/hooks/useApi.js'), 'utf8');
+const html = readFileSync(resolve(root, 'frontend/index.html'), 'utf8');
+assert.match(app, /fetch\("\/api\/live"/);
+assert.match(app, /dvp:backend-recovered/);
+assert.match(app, /setInterval\(\(\) => \{ if \(!document\.hidden\) void probe\(\); \}, 30000\)/);
+assert.match(app, /window\.DVP_APP_VERSION/);
+assert.match(app, /url\.searchParams\.set\("dvp_release"/);
+assert.match(app, /DVP_RECOVERY_REVISION/);
+assert.match(api, /addEventListener\("dvp:backend-recovered"/);
+assert.match(api, /reload\(true\)/);
+assert.match(html, /DVP_APP_VERSION = "2\.93\.38"/);
+console.log('[REV135.76.2-HF13] PASS — SPA refreshes active data after backend recovery and detects release mismatch.');
+
+const daily = readFileSync(resolve(root, 'frontend/src/shared/DailyMonitoring.jsx'), 'utf8');
+const dailyCss = readFileSync(resolve(root, 'frontend/src/shared/daily-monitoring.css'), 'utf8');
+assert.match(daily, /multiple_sources/);
+assert.match(daily, /localMultiple/);
+assert.match(daily, /qa_ready_slots:slots\.filter/);
+assert.match(daily, /slot_multiple_sources/);
+assert.match(daily, /Konflik multi-sumber/);
+assert.match(daily, /value="multi_source"/);
+assert.match(dailyCss, /\.dm-slot\.multiple_sources/);
+console.log('[REV135.76.2-HF13] PASS — Daily Monitoring marks multiple independent sources in a node/hour as a conflict.');

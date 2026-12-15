@@ -1,0 +1,7 @@
+..........................                                               [100%]
+26 passed, 1 warning in 2.04s
+[ASSET-AUDIT] Mode: source tree; version 2.91.0
+[ASSET-AUDIT] HTML=11 CSS=30 JS/TS=82 resource references=73; shared component/entry checks=20
+[ASSET-AUDIT] PASS — checked local resource resolution, one visual framework, shared static Sources mirror and all rendered module component families.
+PASS node --check map.js
+PASS actual HTTP backend + Chromium in-memory test harness: offline geographic map, catalog, GPS SRT overlay, date/hour filtering, simulated online tiles; no JS exceptions.

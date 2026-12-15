@@ -1,0 +1,416 @@
+{
+  "manifest_version": 14,
+  "workflow_priority": 70,
+  "policy": {
+    "local_inference_only": true,
+    "no_login": true,
+    "no_api_key": true,
+    "no_cookie_or_token_inheritance": true,
+    "https_only": true,
+    "resume_partial_downloads": true,
+    "record_sha256_after_download": true,
+    "pinned_sha256_required_when_vendor_supplies_one": true,
+    "atomic_promote_downloads": true,
+    "do_not_reinstall_healthy_environments": true,
+    "retain_pip_cache": true,
+    "one_provisioning_worker_at_a_time": true,
+    "do_not_auto_activate_unbenchmarked_models": true,
+    "resource_adaptive_cpu_first": true,
+    "max_concurrent_installers": 1,
+    "background_process_priority": "below_normal",
+    "network_failure_retry": "exponential_backoff",
+    "max_active_neural_models_on_cpu_only": 1,
+    "preserve_core_video_ai": true,
+    "gis_osm_aerial_takeout_removed": true,
+    "staged_provisioning": true,
+    "release_production_slots_between_stages": true,
+    "never_delete_operator_datasets": true
+  },
+  "items": [
+    {
+      "item_id": "yolox_s_baseline",
+      "title": "YOLOX-S OpenCV Zoo detector fallback",
+      "kind": "yolox_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx",
+      "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "note": "Uses the already-integrated OpenCV DNN bootstrap and CPU detector.",
+      "min_free_disk_gb": 2.0,
+      "priority": 10,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "onnx_runtime_cpu",
+      "title": "ONNX Runtime CPU and ONNX tooling",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "environment": {
+        "runtime_id": "onnx",
+        "packages": [
+          "onnxruntime==1.32.0",
+          "onnx>=1.16,<2"
+        ],
+        "imports": [
+          "onnxruntime",
+          "onnx"
+        ],
+        "timeout_seconds": 7200
+      },
+      "priority": 20,
+      "min_free_disk_gb": 2.0,
+      "min_ram_gb": 2.0,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "rtdetrv4_s_primary",
+      "title": "RT-DETRv4-S COCO primary ONNX checkpoint",
+      "kind": "rtdetrv4_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/LibreYOLO/LibreRTDETRv4s/resolve/33df78ccfd11fd5109cde6100672e55eedd7fcbb/LibreRTDETRv4s.onnx",
+      "sha256": "92a1acc12c7e137a38e22d4895436ac0b628859fb408288e5cfa60fadf978078",
+      "size_bytes": 42192126,
+      "requires_items": [
+        "onnx_runtime_cpu"
+      ],
+      "min_free_disk_gb": 2.0,
+      "min_ram_gb": 2.0,
+      "priority": 27,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "note": "Pinned LibreYOLO RT-DETRv4-S COCO ONNX checkpoint; HTTPS + SHA-256 + ONNX checker + ONNX Runtime CPU forward self-test. COCO pretrained, not drone-domain validated."
+    },
+    {
+      "item_id": "openvino_cpu_runtime",
+      "title": "OpenVINO CPU runtime for compatible Intel processors",
+      "kind": "python_environment",
+      "automatic": true,
+      "priority": 25,
+      "worker_pool": "io",
+      "resource_profile": "cpu_first",
+      "background_priority": "below_normal",
+      "requires_windows": true,
+      "requires_cpu_vendor": [
+        "GenuineIntel"
+      ],
+      "min_ram_gb": 3.0,
+      "min_free_disk_gb": 3.0,
+      "max_cpu_percent_before_start": 80,
+      "license": "Apache-2.0",
+      "source_url": "https://docs.openvino.ai/2026/about-openvino/release-notes-openvino/system-requirements.html",
+      "environment": {
+        "runtime_id": "openvino",
+        "packages": [
+          "openvino>=2026,<2027"
+        ],
+        "imports": [
+          "openvino"
+        ],
+        "timeout_seconds": 7200
+      },
+      "note": "CPU plugin only. Compatible Intel CPU and Windows support are checked at runtime; this is not CUDA and is not an NVIDIA requirement. OpenVINO is used as the preferred YOLOX-S CPU backend only after an actual model compile/forward test; otherwise ONNX Runtime CPU/OpenCV DNN remain active."
+    },
+    {
+      "item_id": "classical_ml_runtime",
+      "title": "Scikit-learn, XGBoost, LightGBM, CatBoost and columnar data",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "min_free_disk_gb": 4.0,
+      "environment": {
+        "runtime_id": "classical_ml",
+        "packages": [
+          "scikit-learn>=1.6,<2",
+          "xgboost>=2.1,<4",
+          "lightgbm>=4.5,<5",
+          "catboost>=1.2,<2",
+          "polars>=1.20,<2",
+          "pyarrow>=19,<25"
+        ],
+        "imports": [
+          "sklearn",
+          "xgboost",
+          "lightgbm",
+          "catboost",
+          "polars",
+          "pyarrow"
+        ],
+        "timeout_seconds": 10800
+      },
+      "priority": 60,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first"
+    },
+    {
+      "item_id": "torch_mobile_s3d",
+      "title": "PyTorch CPU, TorchVision, MobileNetV3 and S3D",
+      "kind": "torch_suites",
+      "automatic": false,
+      "worker_pool": "io",
+      "note": "Installs official CPU-only PyTorch/TorchVision and pretrained MobileNetV3-Small. S3D temporal checkpoint is prefetched separately; S3D is not loaded at startup and remains on-demand.",
+      "min_free_disk_gb": 8.0,
+      "priority": 30,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "s3d_temporal_checkpoint",
+      "title": "S3D Kinetics-400 temporal checkpoint (download-only cache)",
+      "kind": "torch_checkpoint",
+      "automatic": false,
+      "priority": 35,
+      "worker_pool": "io",
+      "resource_profile": "cpu_first",
+      "background_priority": "below_normal",
+      "min_ram_gb": 3.0,
+      "min_free_disk_gb": 2.0,
+      "max_cpu_percent_before_start": 70,
+      "license": "TorchVision official checkpoint; model/data terms remain attached to upstream metadata",
+      "source_url": "https://download.pytorch.org/models/s3d-d76dad2f.pth",
+      "filename": "s3d-d76dad2f.pth",
+      "minimum_bytes": 10000000,
+      "maximum_bytes": 600000000,
+      "note": "Prefetches only the public checkpoint to the persistent Torch Hub cache. Does not import/load S3D during first-run provisioning; actual temporal inference is on-demand and resource-gated. The S3D checkpoint is queued only after the shared Torch/TorchVision runtime passes validation.",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives.",
+      "requires_item": "torch_mobile_s3d"
+    },
+    {
+      "item_id": "training_tools",
+      "title": "Training, augmentation and Hugging Face local tooling",
+      "kind": "python_environment",
+      "automatic": false,
+      "worker_pool": "io",
+      "environment": {
+        "runtime_id": "training_tools",
+        "packages": [
+          "transformers>=4.50,<5",
+          "huggingface_hub>=0.28,<2",
+          "safetensors>=0.4,<1",
+          "timm>=1,<2",
+          "kornia>=0.7,<1",
+          "albumentations>=1.4,<3",
+          "Pillow>=10,<13"
+        ],
+        "imports": [
+          "transformers",
+          "huggingface_hub",
+          "safetensors",
+          "timm",
+          "kornia",
+          "albumentations",
+          "PIL"
+        ],
+        "timeout_seconds": 10800,
+        "use_shared_torch": true,
+        "system_site_packages": true
+      },
+      "note": "Installs local Transformers, Hugging Face Hub (anonymous-only), safetensors, timm, Kornia and Albumentations for local feature extraction/training utilities.",
+      "priority": 65,
+      "min_free_disk_gb": 4.0,
+      "min_ram_gb": 3.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "requires_item": "torch_mobile_s3d",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "yolo11_runtime",
+      "title": "YOLO11 isolated adapter runtime (shared local PyTorch)",
+      "kind": "python_environment",
+      "automatic": false,
+      "worker_pool": "io",
+      "requires_item": "torch_mobile_s3d",
+      "min_ram_gb": 3.5,
+      "min_free_disk_gb": 3.0,
+      "environment": {
+        "runtime_id": "yolo11",
+        "system_site_packages": true,
+        "use_shared_torch": true,
+        "packages": [
+          "matplotlib>=3.8,<4",
+          "opencv-python>=4.10,<5",
+          "Pillow>=10,<13",
+          "PyYAML>=6,<7",
+          "requests>=2.31,<3",
+          "scipy>=1.13,<2",
+          "psutil>=5.9,<8",
+          "ultralytics-thop>=2.0.18,<3",
+          "numpy>=1.26,<3",
+          "polars>=1.20,<2",
+          "py-cpuinfo>=9,<10"
+        ],
+        "no_deps_packages": [
+          "ultralytics==8.4.220"
+        ],
+        "imports": [
+          "torch",
+          "torchvision",
+          "ultralytics",
+          "cv2",
+          "PIL",
+          "yaml",
+          "scipy",
+          "psutil",
+          "cpuinfo"
+        ],
+        "timeout_seconds": 7200
+      },
+      "license": "AGPL-3.0 for Ultralytics runtime; comply with copyleft/network-use terms",
+      "source_url": "https://github.com/ultralytics/ultralytics",
+      "license_profile": "agpl_compatible",
+      "note": "Reuses the existing shared Torch/TorchVision installation to avoid a second multi-GB PyTorch download. Ultralytics is installed without dependencies; its required non-Torch dependencies are installed into this isolated environment.",
+      "priority": 80,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "yolo11n_agpl",
+      "title": "YOLO11n detector and public pretrained weights (AGPL-3.0)",
+      "kind": "yolo11_model",
+      "automatic": false,
+      "worker_pool": "io",
+      "min_ram_gb": 4.0,
+      "min_free_disk_gb": 5.0,
+      "license": "AGPL-3.0; copyleft/source obligations apply to covered distribution and network use",
+      "source_url": "https://github.com/ultralytics/ultralytics",
+      "license_profile": "agpl_compatible",
+      "requires_item": "yolo11_runtime",
+      "note": "Installs Ultralytics 8.4.220 and downloads public YOLO11n pretrained weights; only a CPU synthetic-image self-test is run. This model is registered as a candidate, not automatically promoted to production.",
+      "runtime_id": "yolo11",
+      "priority": 85,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "paddle_ocr_runtime",
+      "title": "PaddlePaddle and PaddleOCR isolated runtime",
+      "kind": "python_environment",
+      "automatic": true,
+      "worker_pool": "io",
+      "min_ram_gb": 4.5,
+      "min_free_disk_gb": 6.0,
+      "environment": {
+        "runtime_id": "paddle",
+        "packages": [
+          "paddleocr==3.7.0"
+        ],
+        "imports": [
+          "paddle",
+          "paddleocr"
+        ],
+        "timeout_seconds": 14400,
+        "preinstall": [
+          {
+            "index_url": "https://www.paddlepaddle.org.cn/packages/stable/cpu/",
+            "packages": [
+              "paddlepaddle==3.2.0"
+            ]
+          }
+        ]
+      },
+      "note": "Pins PaddlePaddle CPU 3.2.0 and PaddleOCR 3.7.0 in an isolated runtime; English PP-OCRv6 assets and CPU forward self-test run in a serialized low-priority lane with 4.5 GiB free RAM, 6 GiB disk and CPU below 75%. Cached assets resume without reinstall. Self-test remains mandatory.",
+      "priority": 95,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "ollama_moondream_vision",
+      "title": "Ollama local runtime and Moondream vision model",
+      "kind": "ollama_model",
+      "automatic": true,
+      "worker_pool": "io",
+      "license": "Check exact pulled model digest/model card at install time",
+      "source_url": "https://ollama.com/library/moondream",
+      "note": "Uses official Ollama and Moondream local vision self-test in a serialized low-priority lane with 5.5 GiB free RAM, 5 GiB disk and CPU below 75%. Model is loaded one-at-a-time and released after self-test; cached assets resume without reinstall. Self-test remains mandatory.",
+      "priority": 100,
+      "min_free_disk_gb": 5.0,
+      "min_ram_gb": 5.5,
+      "max_cpu_percent_before_start": 75,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "activation_policy": "download_validate_then_load_on_demand",
+      "asset_stage": true,
+      "prepare_min_ram_gb": 3.0,
+      "prepare_max_cpu_percent": 75,
+      "first_run_excluded_reason": "CPU-only 16 GB baseline: research/large runtime; not required for production inference. Keep code path dormant; use verified ONNX CPU alternatives."
+    },
+    {
+      "item_id": "coco_val2017_dataset",
+      "title": "COCO 2017 public annotation metadata (images excluded)",
+      "kind": "coco_dataset",
+      "automatic": false,
+      "worker_pool": "io",
+      "min_free_disk_gb": 2.0,
+      "archives": [
+        {
+          "filename": "annotations_trainval2017.zip",
+          "url": "https://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+          "minimum_bytes": 200000000,
+          "maximum_bytes": 400000000,
+          "max_unpacked_bytes": 700000000,
+          "extract_dir": "annotations"
+        }
+      ],
+      "license": "Annotations and website: CC BY 4.0. Images remain subject to individual image-owner/Flickr terms.",
+      "source_url": "https://cocodataset.org/#home",
+      "note": "Manual optional import only. The COCO image archive is excluded for copyright reasons; annotations alone are not a self-contained detection benchmark. Automatic download is disabled to avoid a nonessential TLS endpoint failure during first-run setup.",
+      "priority": 42,
+      "min_ram_gb": 1.0,
+      "max_cpu_percent_before_start": 90,
+      "background_priority": "below_normal",
+      "resource_profile": "cpu_first",
+      "all_safe": false,
+      "first_run_excluded_reason": "Metadata-only COCO annotations; not a drone dataset and no matching images are included. Manual opt-in/import only; do not block first-run AI setup on the COCO CDN TLS endpoint."
+    }
+  ],
+  "hardware_policy": {
+    "default_profile": "auto",
+    "target_profile": "cpu_only_16gb_8core",
+    "cpu_only": true,
+    "max_parallel_installers": 1,
+    "max_concurrent_ai_jobs": 1,
+    "cpu_inference_threads": 3,
+    "max_background_cpu_percent": 70,
+    "heavy_models_require_available_ram_gb": 5.5,
+    "training_requires_available_ram_gb": 10.0,
+    "training_requires_cpu_percent_below": 45,
+    "retry_deferred_every_seconds": 60,
+    "download_resume": true,
+    "never_install_cuda_wheels": true,
+    "never_load_all_models_at_startup": true,
+    "notes": [
+      "Rev133.5 CPU-only 16 GB first-run excludes large research runtimes from automatic installation.",
+      "RT-DETRv4-S ONNX Runtime CPU is the default production detector; YOLOX-S/OpenCV DNN remains an automatic validated fallback. Optional runtimes must pass benchmark and exact model self-test.",
+      "Songdo Vision v2 train/test are separate resumable CC BY 4.0 assets; preserve test split and license provenance."
+    ]
+  }
+}

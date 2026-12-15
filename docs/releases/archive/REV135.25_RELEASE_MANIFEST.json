@@ -1,0 +1,81 @@
+{
+  "release": "Rev135.25",
+  "base_release": "Rev135.24",
+  "release_name": "Quality-First AI Trimmer Performance",
+  "baseline_file_count": 831,
+  "release_file_count": 835,
+  "added_files": [
+    "REV135.25_IMPLEMENTATION.md",
+    "REV135.25_RELEASE_MANIFEST.json",
+    "backend/tests/test_rev13525_trimmer_performance.py",
+    "frontend/scripts_test_rev13525_trimmer_performance.mjs"
+  ],
+  "changed_files": [
+    "README.md",
+    "REVNOTE.md",
+    "VERSION.txt",
+    "RELEASE_MANIFEST.md",
+    "backend/app/services/video_service.py",
+    "backend/app/services/ai_service.py",
+    "backend/app/services/shared_ai/pipeline.py",
+    "backend/app/services/shared_ai/detection.py",
+    "backend/app/services/shared_ai/evidence_store.py",
+    "backend/tests/test_rev1354_trimmer_throughput.py",
+    "frontend/src/trimmer/pages/Review.jsx",
+    "frontend/src/trimmer/styles/app.css",
+    "frontend/package.json"
+  ],
+  "removed_files": [],
+  "removed_count": 0,
+  "implementation": {
+    "pass5_decoder": "Verified sparse seeking with bounded sequential fallback; unverified/incomplete audits remain review-only.",
+    "detection_only": "Bypasses redundant outer Shared DAG transactions while preserving persistent detection cache, inference leases, scheduler, and single-flight.",
+    "fingerprints": "Reuses precomputed full-resolution frame digest and model fingerprint.",
+    "evidence_store": "Combines cache lookup and lease claim; persists detections and releases lease atomically.",
+    "observability": "Per-PASS timing and PASS 5 decoder-access metrics surfaced in Review."
+  },
+  "quality_preservation": {
+    "pass_1_to_8": "preserved",
+    "feature_sampling": "unchanged",
+    "focused_detection_samples": "3 base samples per candidate; up to 2 uncertainty refinements unchanged",
+    "candidate_pool": "unchanged",
+    "pass5_audit_fps": "2/3/5 FPS duration policy unchanged",
+    "quality_gates": "unchanged",
+    "incomplete_audit": "review_only"
+  },
+  "validation": {
+    "rev13525_trimmer_performance": "6/6 passed",
+    "rev1354_trimmer_throughput": "6/6 passed",
+    "rev13518_adaptive_concurrency": "10/10 passed",
+    "selected_backend_regressions": "22/22 passed across the three focused suites",
+    "rev66_real_worker_synthetic_smoke": "1/1 passed",
+    "rev66_probe_and_error_subset": "4/4 passed",
+    "python_compileall": "passed",
+    "backend_application_import": "passed (424 routes)",
+    "frontend_rev13525_source_contract": "passed",
+    "synthetic_10min_sparse_seek": "passed; 18,000 frames at 30 FPS, seek to frame 17,999, 17,998 frames skipped by verified seek, zero intermediate grab calls, ~0.0021 s positioning in this environment",
+    "vite_production_build": "not run: frontend/node_modules absent",
+    "windows_browser_e2e": "not run: target Windows PC unavailable",
+    "operational_drone_footage_benchmark": "not run: user footage/checkpoints and labelled benchmark set not present",
+    "rev66_real_worker_smoke_note": "Test assertion passed; a background AI Editorial retry logged after the temporary test database was torn down (no such table: source_videos). The combined runner did not exit cleanly, so this is not treated as production E2E certification.",
+    "full_backend_suite": "not run to completion; selected focused suites are reported individually"
+  },
+  "sha256_by_file": {
+    "REV135.25_IMPLEMENTATION.md": "6dbecead2b36f819defa11a4415322ea68bed7bd174abd4024e2ceceed82e514",
+    "backend/tests/test_rev13525_trimmer_performance.py": "4b58c42af892b7ce281680a2bc4580fa3d34e62a3ea9b54c97834a6881b36691",
+    "frontend/scripts_test_rev13525_trimmer_performance.mjs": "142cfec663a39fb20130d8e85e7e08157fd2fe269a9b6a1a31ebee58739c33e1",
+    "README.md": "f8cc7befdf904d9e0dfb412b7c7dea2a60dfbe5da7be9c2ed07715652fa8ec34",
+    "REVNOTE.md": "04247a21d58542bfb39f025f00437812870149cbb7eafaa1ec124088eb0ee8e2",
+    "VERSION.txt": "748403faee1a5148e69f00c9be4c0cc2625b7a106e289e7366ea6bc7768ebc1c",
+    "RELEASE_MANIFEST.md": "3e61234d37fe2b06938eba6cd157a9a3cf297a160443e4e1fa5dc9e30dc6e50c",
+    "backend/app/services/video_service.py": "4e839fffabda2e3c1835eda97d55c23bb59093cea1e35aa8d7dadacbf49cbf1b",
+    "backend/app/services/ai_service.py": "2bd691c0d9fc914544fcd00fc5e9ee42a77078375a92baed35812ba58782334a",
+    "backend/app/services/shared_ai/pipeline.py": "78e8f044bc490ed18d994629a7da160435f70180a2e2c2da83066954bab27e37",
+    "backend/app/services/shared_ai/detection.py": "cbba6fc8fb42de0946b1571d72619ee684dcf14fc676ca5ff97aa3b6da6e1635",
+    "backend/app/services/shared_ai/evidence_store.py": "dcd83e456fb998d9972669ee1a36585b9c49e2f6243abed4226e7188181c7912",
+    "backend/tests/test_rev1354_trimmer_throughput.py": "e4efe348d359ebc01078b42103572df6991033b1b0b5a31b1a2c86051e697774",
+    "frontend/src/trimmer/pages/Review.jsx": "d3a4e550c9d6445f0fa210c79bc55ea91af4e1bcdec0ea34636d465f8268cf5d",
+    "frontend/src/trimmer/styles/app.css": "da1ba5cbd7a020efe4f0b8cc7630fda89795f6f3b67a7f85cb46badf939e1589",
+    "frontend/package.json": "0db9f448955403bb24843c49babb6e7e8dcd1f707fd283ba6e581be02ff72b9c"
+  }
+}

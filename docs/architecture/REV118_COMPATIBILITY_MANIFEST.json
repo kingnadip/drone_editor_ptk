@@ -1,0 +1,1925 @@
+{
+  "schema_version": 1,
+  "baseline": "Rev118_Visual_Pipeline_Performance",
+  "baseline_application_version": "2.77.0",
+  "compatibility_policy": "Every Rev118 distributable file path must remain present unless an approved removal is recorded. API path/method surface must remain identical unless explicitly versioned and approved.",
+  "baseline_file_count": 449,
+  "baseline_files": [
+    ".gitignore",
+    "DroneVideoPlatform_Rev135.76.5_Patch36_HF16.bat",
+    "README.md",
+    "REV106_NAMING_AND_PIPELINE_EFFICIENCY.md",
+    "REV107_ANALYSIS_SPEED_FIX.md",
+    "REV108_BOUNDED_30_SAMPLE_QUALITY_AUDIT.md",
+    "REV113_AUDIT_REPORT_ID.md",
+    "REV113_STARTUP_HEALTH_REPAIR.md",
+    "REV74_NOTES.md",
+    "REV85_STARTUP_HEALTH_FIX.md",
+    "adobe/README_WORKSPACE.md",
+    "adobe/export_presets/.gitkeep",
+    "adobe/export_presets/README.md",
+    "adobe/fallback/.gitkeep",
+    "adobe/illustrator_assets/README.md",
+    "adobe/illustrator_assets/exported_pdf/.gitkeep",
+    "adobe/illustrator_assets/exported_png/.gitkeep",
+    "adobe/illustrator_assets/exported_svg/.gitkeep",
+    "adobe/illustrator_assets/source_ai/.gitkeep",
+    "adobe/master_library/03 MUSIC/README.txt",
+    "adobe/master_library/04 Graphics/README.txt",
+    "adobe/master_library/06 SFX/README.txt",
+    "adobe/master_library/07 Templates/README.txt",
+    "adobe/metadata_overlay_style.json",
+    "adobe/mogrt/.gitkeep",
+    "adobe/mogrt/README.md",
+    "adobe/monitoring_projects/README.txt",
+    "adobe/output/.gitkeep",
+    "adobe/plugin/DroneVisionPremiereBridge/index.html",
+    "adobe/plugin/DroneVisionPremiereBridge/index.js",
+    "adobe/plugin/DroneVisionPremiereBridge/manifest.json",
+    "adobe/plugin/DroneVisionPremiereBridge/style.css",
+    "adobe/plugin/README.md",
+    "adobe/premiere_templates/.gitkeep",
+    "adobe/premiere_templates/README.md",
+    "adobe/projects/.gitkeep",
+    "adobe/sequence_map.json",
+    "automation/DIAGNOSE_UXP.ps1",
+    "automation/INSTALL_UXP_BRIDGE.bat",
+    "automation/adobe_workspace.py",
+    "automation/auto_pipeline.py",
+    "automation/config.json",
+    "automation/install_automation.bat",
+    "automation/install_task.ps1",
+    "automation/remove_automation.bat",
+    "automation/remove_task.ps1",
+    "automation/run_backend_silent.bat",
+    "automation/run_once.bat",
+    "backend/.env.example",
+    "backend/app/__init__.py",
+    "backend/app/api/__init__.py",
+    "backend/app/api/media.py",
+    "backend/app/api/routes_adobe.py",
+    "backend/app/api/routes_ai_analysis.py",
+    "backend/app/api/routes_ai_connectors.py",
+    "backend/app/api/routes_batch.py",
+    "backend/app/api/routes_core.py",
+    "backend/app/api/routes_editorial.py",
+    "backend/app/api/routes_enhancement.py",
+    "backend/app/api/routes_final.py",
+    "backend/app/api/routes_integration.py",
+    "backend/app/api/routes_intelligence.py",
+    "backend/app/api/routes_sources.py",
+    "backend/app/api/routes_storage.py",
+    "backend/app/api/routes_system.py",
+    "backend/app/api/routes_training.py",
+    "backend/app/compiler/__init__.py",
+    "backend/app/compiler/media.py",
+    "backend/app/compiler/relink.py",
+    "backend/app/compiler/render.py",
+    "backend/app/compiler/router.py",
+    "backend/app/compiler/store.py",
+    "backend/app/core/__init__.py",
+    "backend/app/core/atomic_io.py",
+    "backend/app/core/config.py",
+    "backend/app/core/logging_setup.py",
+    "backend/app/core/templates_config.py",
+    "backend/app/database/__init__.py",
+    "backend/app/database/db.py",
+    "backend/app/database/schema.sql",
+    "backend/app/downloader/__init__.py",
+    "backend/app/downloader/config.py",
+    "backend/app/downloader/jobs.py",
+    "backend/app/downloader/localfs.py",
+    "backend/app/downloader/manifest.py",
+    "backend/app/downloader/naming.py",
+    "backend/app/downloader/parser.py",
+    "backend/app/downloader/router.py",
+    "backend/app/downloader/urls.py",
+    "backend/app/downloader/websocket.py",
+    "backend/app/downloader/ytdlp.py",
+    "backend/app/main.py",
+    "backend/app/models/__init__.py",
+    "backend/app/models/entities.py",
+    "backend/app/schemas/__init__.py",
+    "backend/app/schemas/models.py",
+    "backend/app/services/__init__.py",
+    "backend/app/services/aerial_ai_suite.py",
+    "backend/app/services/ai_analysis_queue.py",
+    "backend/app/services/ai_connectors.py",
+    "backend/app/services/ai_service.py",
+    "backend/app/services/alert_service.py",
+    "backend/app/services/archive_service.py",
+    "backend/app/services/batch_service.py",
+    "backend/app/services/cloud_source_ingestion.py",
+    "backend/app/services/dfine_detector.py",
+    "backend/app/services/duplicate_scan_queue.py",
+    "backend/app/services/editorial_pipeline.py",
+    "backend/app/services/enhancement_service.py",
+    "backend/app/services/event_metadata_service.py",
+    "backend/app/services/export_service.py",
+    "backend/app/services/hardware_service.py",
+    "backend/app/services/ingestion_intelligence.py",
+    "backend/app/services/integration_service.py",
+    "backend/app/services/maintenance_service.py",
+    "backend/app/services/media_library_service.py",
+    "backend/app/services/monitoring_intelligence.py",
+    "backend/app/services/monitoring_recognition_queue.py",
+    "backend/app/services/naming_service.py",
+    "backend/app/services/node_naming.py",
+    "backend/app/services/opencv_zoo_yolox.py",
+    "backend/app/services/places365_scene.py",
+    "backend/app/services/pretrained_visual_suite.py",
+    "backend/app/services/scene_relevance.py",
+    "backend/app/services/selection_service.py",
+    "backend/app/services/shot_quality_model.py",
+    "backend/app/services/source_identification_vision.py",
+    "backend/app/services/timeline_service.py",
+    "backend/app/services/traffic_intelligence.py",
+    "backend/app/services/trained_quality_pipeline.py",
+    "backend/app/services/transport/README.md",
+    "backend/app/services/transport/__init__.py",
+    "backend/app/services/transport/calibration.py",
+    "backend/app/services/transport/detector_registry.py",
+    "backend/app/services/transport/forecast.py",
+    "backend/app/services/transport/measurements.py",
+    "backend/app/services/transport/motion.py",
+    "backend/app/services/transport/pipeline.py",
+    "backend/app/services/transport/quality.py",
+    "backend/app/services/transport/road_reference.py",
+    "backend/app/services/transport/tracking.py",
+    "backend/app/services/video_fingerprint.py",
+    "backend/app/services/video_relevance.py",
+    "backend/app/services/video_service.py",
+    "backend/app/services/video_temporal_suite.py",
+    "backend/app/services/visdrone_dataset.py",
+    "backend/app/services/visual_condition.py",
+    "backend/app/services/youtube_source_service.py",
+    "backend/app/workers/__init__.py",
+    "backend/app/workers/batch_worker.py",
+    "backend/app/workers/source_monitor.py",
+    "backend/requirements-cv-optional.txt",
+    "backend/requirements-dev.txt",
+    "backend/requirements-dfine-optional.txt",
+    "backend/requirements-gpu-optional.txt",
+    "backend/requirements-onnxruntime-cpu-optional.txt",
+    "backend/requirements-yolo-training-optional.txt",
+    "backend/requirements.txt",
+    "backend/tests/test_histogram_legacy_dimensions.py",
+    "backend/tests/test_rev100_source_manager_auto_download_and_export.py",
+    "backend/tests/test_rev102_pipeline_overlay_source_export.py",
+    "backend/tests/test_rev106_naming_and_pipeline_efficiency.py",
+    "backend/tests/test_rev108_bounded_quality_sampling.py",
+    "backend/tests/test_rev109_training_route_and_rejection_overlay.py",
+    "backend/tests/test_rev110_candidate_cap_and_adaptive_audit.py",
+    "backend/tests/test_rev111_trimmer_rejection_overlay.py",
+    "backend/tests/test_rev112_road_detection_overlay.py",
+    "backend/tests/test_rev114_immediate_download_and_node_naming.py",
+    "backend/tests/test_rev115_concurrent_youtube_download.py",
+    "backend/tests/test_rev115_maintenance_retention.py",
+    "backend/tests/test_rev118_visual_pipeline_efficiency.py",
+    "backend/tests/test_rev25_operations.py",
+    "backend/tests/test_rev26_whatsapp_inventory.py",
+    "backend/tests/test_rev27_template_relevance.py",
+    "backend/tests/test_rev28_free_aerial_suite.py",
+    "backend/tests/test_rev29_temporal_bootstrap_and_routing.py",
+    "backend/tests/test_rev30_frontend_contracts.py",
+    "backend/tests/test_rev32_pipeline_revision.py",
+    "backend/tests/test_rev33_intelligence.py",
+    "backend/tests/test_rev34_duplicate_scan_queue.py",
+    "backend/tests/test_rev34_workflow_integration.py",
+    "backend/tests/test_rev36_install_preflight.py",
+    "backend/tests/test_rev37_shared_library.py",
+    "backend/tests/test_rev41_sampling.py",
+    "backend/tests/test_rev52_revisions.py",
+    "backend/tests/test_rev55_persistent_history.py",
+    "backend/tests/test_rev56_editorial_pipeline.py",
+    "backend/tests/test_rev57_transport_intelligence.py",
+    "backend/tests/test_rev58_free_ai_sources.py",
+    "backend/tests/test_rev59_review_candidates_and_integration.py",
+    "backend/tests/test_rev60_local_ai_restored.py",
+    "backend/tests/test_rev61_torch_free_install.py",
+    "backend/tests/test_rev62_startup_recovery.py",
+    "backend/tests/test_rev64_auto_editor_atomic_naming.py",
+    "backend/tests/test_rev66_trimmer_reliability.py",
+    "backend/tests/test_rev67_title_only_pipeline.py",
+    "backend/tests/test_rev69_adaptive_scan_reference_training.py",
+    "backend/tests/test_rev71_adaptive_sources_and_runtime.py",
+    "backend/tests/test_rev73_ai_fallback.py",
+    "backend/tests/test_rev74_source_automation.py",
+    "backend/tests/test_rev75_analysis_persistence_and_layouts.py",
+    "backend/tests/test_rev77_training_vision_ensemble.py",
+    "backend/tests/test_rev78_annotation_training_cleanup.py",
+    "backend/tests/test_rev79_cloud_sources_visdrone.py",
+    "backend/tests/test_rev80_launcher_youtube_reliability.py",
+    "backend/tests/test_rev82_strict_non_overlap_react_and_20gb.py",
+    "backend/tests/test_rev83_dense_frame_quality_gate.py",
+    "backend/tests/test_rev85_fast_startup_health.py",
+    "backend/tests/test_rev86_youtube_discovery_recovery.py",
+    "backend/tests/test_rev87_transport_intelligence_performance.py",
+    "backend/tests/test_rev89_download_queue_state.py",
+    "backend/tests/test_rev90_transport_precision_ui.py",
+    "backend/tests/test_rev91_quality_enhancement_youtube.py",
+    "backend/tests/test_rev93_quality_ui_sources.py",
+    "backend/tests/test_rev94_training_pipeline_integration.py",
+    "backend/tests/test_rev95_source_auto_pipeline.py",
+    "backend/tests/test_rev96_strict_blur_glitch_and_title_normalization.py",
+    "backend/tests/test_rev97_integrated_tracking_and_source_only.py",
+    "backend/tests/test_rev98_training_reference_to_quality_dataset.py",
+    "backend/tests/test_rev99_youtube_source_or_gate_and_naming.py",
+    "backend/youtube_bridge/index.mjs",
+    "backend/youtube_bridge/package.json",
+    "config/ai_model_manifest.json",
+    "docs/AI_LICENSE_MANIFEST.md",
+    "docs/AI_MODEL_SETUP.md",
+    "docs/AI_QUALITY_GUIDE.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CHANGELOG.md",
+    "docs/DATA_PERSISTENCE.md",
+    "docs/EDITORIAL_ARCHITECTURE.md",
+    "docs/README.md",
+    "docs/REV100_SOURCE_MANAGER_AUTO_DOWNLOAD_AND_AUTO_EXPORT.md",
+    "docs/REV101_SHARED_ADAPTIVE_AI_PIPELINE.md",
+    "docs/REV102_PIPELINE_OVERLAY_SOURCE_EXPORT_FIX.md",
+    "docs/REV103_CHANNEL_PROFILE_AND_DOWNLOAD_PROGRESS_FIX.md",
+    "docs/REV109_TRAINING_ROUTE_AND_TRIMMER_REJECTION_OVERLAY.md",
+    "docs/REV110_MAX40_CANDIDATES_ADAPTIVE_AUDIT.md",
+    "docs/REV111_TRIMMER_REJECTION_OVERLAY_AND_EFFICIENCY.md",
+    "docs/REV112_REALTIME_ROAD_OBJECT_OVERLAY.md",
+    "docs/REV113_AUDIT_REPORT_ID.md",
+    "docs/REV113_STARTUP_HEALTH_REPAIR.md",
+    "docs/REV114_IMMEDIATE_DOWNLOAD_AND_NODE_NAMING.md",
+    "docs/REV115_ASYNC_INTAKE_THROUGHPUT_AND_RETENTION.md",
+    "docs/REV116_UNIFIED_INTAKE_AND_ASYNC_PIPELINE.md",
+    "docs/REV117_FINAL_CONSOLIDATION.md",
+    "docs/REV118_VISUAL_PIPELINE_PERFORMANCE_AND_EVIDENCE_REUSE.md",
+    "docs/REV58_CHANGELOG.md",
+    "docs/REV59_CHANGELOG.md",
+    "docs/REV60_CHANGELOG.md",
+    "docs/REV61_CHANGELOG.md",
+    "docs/REV62_CHANGELOG.md",
+    "docs/REV63_CHANGELOG.md",
+    "docs/REV64_CHANGELOG.md",
+    "docs/REV65_CHANGELOG.md",
+    "docs/REV66_CHANGELOG.md",
+    "docs/REV67_CHANGELOG.md",
+    "docs/REV68_CHANGELOG.md",
+    "docs/REV70_CHANGELOG.md",
+    "docs/REV71_CHANGELOG.md",
+    "docs/REV72_CHANGELOG.md",
+    "docs/REV73_CHANGELOG.md",
+    "docs/REV75_CHANGELOG.md",
+    "docs/REV75_VIDEO_COMPOSITOR_RESEARCH.md",
+    "docs/REV76_CHANGELOG.md",
+    "docs/REV76_VIDEO_COMPOSITOR_RESEARCH.md",
+    "docs/REV77_CHANGELOG.md",
+    "docs/REV77_MODEL_TRAINING_AND_LIGHTING.md",
+    "docs/REV78_ANNOTATION_TRAINING_AUTOMATION_CLEANUP.md",
+    "docs/REV79_CLOUD_SOURCE_VISDRONE.md",
+    "docs/REV80_CHANGELOG.md",
+    "docs/REV82_CHANGELOG.md",
+    "docs/REV82_MODEL_READINESS.md",
+    "docs/REV83_CHANGELOG.md",
+    "docs/REV83_MODEL_READINESS.md",
+    "docs/REV84_CHANGELOG.md",
+    "docs/REV86_CHANGELOG.md",
+    "docs/REV87_TRANSPORT_INTELLIGENCE_PERFORMANCE.md",
+    "docs/REV88_YOUTUBE_DISCOVERY_FULL_SCOPE_RECOVERY.md",
+    "docs/REV89_DOWNLOAD_QUEUE_AND_STATUS_RECOVERY.md",
+    "docs/REV90_TRANSPORT_PRECISION_UI_NAMING.md",
+    "docs/REV91_ADAPTIVE_QUALITY_ENHANCEMENT.md",
+    "docs/REV92_TOLERANT_AUTO_SELECTION.md",
+    "docs/REV93_QUALITY_FALLBACK_BBOX_AND_SOURCE_CLEANUP.md",
+    "docs/REV94_INTEGRATED_TRAINING_PIPELINE.md",
+    "docs/REV95_AUTOMATED_SOURCE_PIPELINE_AND_BBOX.md",
+    "docs/REV96_STRICT_BLUR_GLITCH_AND_TITLE_NORMALIZATION.md",
+    "docs/REV97_END_TO_END_INTEGRATION.md",
+    "docs/REV97_VALIDATION_REPORT.md",
+    "docs/REV98_INTEGRATION_AUDIT_AND_ROADMAP.md",
+    "docs/REV98_VALIDATION_REPORT.md",
+    "docs/REV99_VALIDATION_REPORT.md",
+    "docs/REV99_YOUTUBE_SOURCE_OR_GATE_AND_CANONICAL_NAMING.md",
+    "docs/REVISION_HISTORY.md",
+    "docs/ROADMAP.md",
+    "docs/THIRD_PARTY_NOTICES_REV77.md",
+    "docs/TRANSPORT_DATA_DICTIONARY.md",
+    "docs/TRANSPORT_INTELLIGENCE_ARCHITECTURE.md",
+    "docs/UI_UX_AUDIT.md",
+    "docs/YOLOX_BOOTSTRAP_DIAGNOSTICS.md",
+    "examples/README.md",
+    "examples/exports/Clipped_18.11_07.30_TerminalPulogebang_Padat.json",
+    "frontend/analysis/index.html",
+    "frontend/compiler/index.html",
+    "frontend/downloader/index.html",
+    "frontend/index.html",
+    "frontend/offline/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/public/AI_Lokal_ONNX_Panduan.html",
+    "frontend/public/favicon.svg",
+    "frontend/public/sources-static/INSTALL_OLLAMA_VISION.bat",
+    "frontend/public/sources-static/design-system.css",
+    "frontend/public/sources-static/manual-rev16.html",
+    "frontend/public/sources-static/platform-shell.css",
+    "frontend/public/sources-static/platform-visual-contract.css",
+    "frontend/public/sources-static/privacy.html",
+    "frontend/public/sources-static/sources-dashboard.css",
+    "frontend/public/sources-static/sources-dashboard.js",
+    "frontend/scripts_build_frontend.mjs",
+    "frontend/sources/index.html",
+    "frontend/src/analysis/App.jsx",
+    "frontend/src/analysis/analysis.css",
+    "frontend/src/analysis/main.jsx",
+    "frontend/src/compiler/App.jsx",
+    "frontend/src/compiler/components/ExportDialog.jsx",
+    "frontend/src/compiler/components/Icon.jsx",
+    "frontend/src/compiler/components/Inspector.jsx",
+    "frontend/src/compiler/components/MediaBin.jsx",
+    "frontend/src/compiler/components/MissingMedia.jsx",
+    "frontend/src/compiler/components/Preview.jsx",
+    "frontend/src/compiler/components/ThemeButton.jsx",
+    "frontend/src/compiler/components/Timeline.jsx",
+    "frontend/src/compiler/lib/api.js",
+    "frontend/src/compiler/lib/model.js",
+    "frontend/src/compiler/lib/textDraw.js",
+    "frontend/src/compiler/lib/useEditor.js",
+    "frontend/src/compiler/main.jsx",
+    "frontend/src/compiler/styles/compiler.css",
+    "frontend/src/downloader/App.tsx",
+    "frontend/src/downloader/components/BatchSummary.tsx",
+    "frontend/src/downloader/components/DownloadHistory.tsx",
+    "frontend/src/downloader/components/DownloadQueue.tsx",
+    "frontend/src/downloader/components/DownloadSettings.tsx",
+    "frontend/src/downloader/components/Header.tsx",
+    "frontend/src/downloader/components/LocalFolderBrowser.tsx",
+    "frontend/src/downloader/components/PreviewTable.tsx",
+    "frontend/src/downloader/components/ReportInput.tsx",
+    "frontend/src/downloader/components/SettingsPanel.tsx",
+    "frontend/src/downloader/main.tsx",
+    "frontend/src/downloader/services/api.ts",
+    "frontend/src/downloader/services/websocket.ts",
+    "frontend/src/downloader/style.css",
+    "frontend/src/downloader/types/index.ts",
+    "frontend/src/downloader/utils/format.ts",
+    "frontend/src/downloader/vite-env.d.ts",
+    "frontend/src/menu/main.js",
+    "frontend/src/menu/menu.css",
+    "frontend/src/shared/Modal.tsx",
+    "frontend/src/shared/PlatformDialog.tsx",
+    "frontend/src/shared/PlatformShell.d.ts",
+    "frontend/src/shared/PlatformShell.jsx",
+    "frontend/src/shared/design-system.css",
+    "frontend/src/shared/platform-shell.css",
+    "frontend/src/shared/platform-visual-contract.css",
+    "frontend/src/shared/theme.d.ts",
+    "frontend/src/shared/theme.js",
+    "frontend/src/shared/useAccessibleDialog.d.ts",
+    "frontend/src/shared/useAccessibleDialog.js",
+    "frontend/src/sources/main.js",
+    "frontend/src/sources/sources.css",
+    "frontend/src/trimmer/App.jsx",
+    "frontend/src/trimmer/components/AnnotationCanvas.jsx",
+    "frontend/src/trimmer/components/BatchActions.jsx",
+    "frontend/src/trimmer/components/BatchFromDownloadModal.jsx",
+    "frontend/src/trimmer/components/CreateBatchModal.jsx",
+    "frontend/src/trimmer/components/DurationSlider.jsx",
+    "frontend/src/trimmer/components/ImportDownloadsModal.jsx",
+    "frontend/src/trimmer/components/RouteDiagram.jsx",
+    "frontend/src/trimmer/components/ScoreChart.jsx",
+    "frontend/src/trimmer/components/SegmentSelector.jsx",
+    "frontend/src/trimmer/components/Sidebar.jsx",
+    "frontend/src/trimmer/components/Timeline.jsx",
+    "frontend/src/trimmer/components/VideoPlayer.jsx",
+    "frontend/src/trimmer/components/ui.jsx",
+    "frontend/src/trimmer/hooks/useApi.js",
+    "frontend/src/trimmer/main.jsx",
+    "frontend/src/trimmer/pages/BatchDetail.jsx",
+    "frontend/src/trimmer/pages/Batches.jsx",
+    "frontend/src/trimmer/pages/Dashboard.jsx",
+    "frontend/src/trimmer/pages/Exports.jsx",
+    "frontend/src/trimmer/pages/Intelligence.jsx",
+    "frontend/src/trimmer/pages/Models.jsx",
+    "frontend/src/trimmer/pages/Operations.jsx",
+    "frontend/src/trimmer/pages/Projects.jsx",
+    "frontend/src/trimmer/pages/Review.jsx",
+    "frontend/src/trimmer/pages/Settings.jsx",
+    "frontend/src/trimmer/pages/Templates.jsx",
+    "frontend/src/trimmer/pages/intelligence.css",
+    "frontend/src/trimmer/services/api.js",
+    "frontend/src/trimmer/styles/app.css",
+    "frontend/trimmer/index.html",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts",
+    "scripts/ollama_setup.py",
+    "scripts/ops/BOOTSTRAP_YOLOX_EVALUATION.bat",
+    "scripts/ops/CHECK_AI_LOCAL.bat",
+    "scripts/ops/CLEANUP_PERMANENT.bat",
+    "scripts/ops/DIAGNOSE.bat",
+    "scripts/ops/INSTALL_AI_FREE.bat",
+    "scripts/ops/INSTALL_AI_LOCAL.bat",
+    "scripts/ops/INSTALL_AI_PIPELINE_AUTO.bat",
+    "scripts/ops/INSTALL_AUTOMATION.bat",
+    "scripts/ops/INSTALL_CV_OPTIONAL.bat",
+    "scripts/ops/INSTALL_OLLAMA_VISION.bat",
+    "scripts/ops/INSTALL_ONNXRUNTIME_CPU_OPTIONAL.bat",
+    "scripts/ops/INSTALL_ONNXRUNTIME_GPU_OPTIONAL.bat",
+    "scripts/ops/INSTALL_PRETRAINED_VISION_AUTO.bat",
+    "scripts/ops/INSTALL_PRETRAINED_VISION_CPU.bat",
+    "scripts/ops/INSTALL_YOLO_TRAINING_OPTIONAL.bat",
+    "scripts/ops/INSTALL_YOUTUBE_RUNTIME.bat",
+    "scripts/ops/RUN_AUTOMATION.bat",
+    "scripts/ops/RUN_AUTOMATION_ONCE.bat",
+    "scripts/ops/STOP_BACKEND.bat",
+    "scripts/ops/__init__.py",
+    "scripts/ops/check_ai_local.py",
+    "scripts/ops/cleanup_permanent.py",
+    "scripts/ops/diagnose_platform.py",
+    "scripts/ops/install_pretrained_vision.py",
+    "scripts/ops/prepare_ai_pipeline.py",
+    "scripts/ops/prepare_persistent_data.py",
+    "scripts/ops/startup.py",
+    "scripts/ops/torch_runtime_probe.py",
+    "scripts/ops/verify_visual_runtime.py",
+    "scripts/validate_onnx_model.py",
+    "start-dev.bat",
+    "start.bat",
+    "training/shot_quality/ARCHITECTURE_GUIDE.md",
+    "training/shot_quality/DATASET_SOURCES.md",
+    "training/shot_quality/README.md",
+    "training/shot_quality/requirements.txt",
+    "training/shot_quality/temporal_models.py",
+    "training/shot_quality/train_export.py",
+    "training/yolo/README.md",
+    "training/yolo/dataset.yaml.example",
+    "training/yolo/extract_frames.py",
+    "training/yolo/train_export.py",
+    "training/yolox/dvp_yolox_exp.py",
+    "training/yolox/evaluate_onnx_metrics.py",
+    "training/yolox/train_local.py"
+  ],
+  "baseline_api_route_method_count": 309,
+  "baseline_api_routes": [
+    {
+      "path": "/api/adobe/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/adobe/heartbeat",
+      "method": "POST"
+    },
+    {
+      "path": "/api/adobe/jobs/{job_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/adobe/jobs/{job_id}/status",
+      "method": "POST"
+    },
+    {
+      "path": "/api/adobe/next",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai/connectors",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai/connectors/aerial-suite",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai/connectors/aerial-suite/install",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai/connectors/aerial-suite/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai/connectors/classify-source",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai/connectors/models",
+      "method": "GET"
+    },
+    {
+      "path": "/api/ai/connectors/repair",
+      "method": "POST"
+    },
+    {
+      "path": "/api/ai/connectors/settings",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/ai/connectors/test",
+      "method": "POST"
+    },
+    {
+      "path": "/api/analysis/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/analysis/previews/{filename}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/analysis/queue",
+      "method": "GET"
+    },
+    {
+      "path": "/api/analysis/reports/{key}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/analysis/scan",
+      "method": "POST"
+    },
+    {
+      "path": "/api/analysis/worker/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/batches/{batch_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches/{batch_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/batches/{batch_id}/cancel",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/export-all",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/final-videos",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches/{batch_id}/final-videos",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/items",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches/{batch_id}/mark-reviewed",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/pause",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/report",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches/{batch_id}/resume",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/verify-all",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/videos",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/videos/paths",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/videos/reorder",
+      "method": "POST"
+    },
+    {
+      "path": "/api/batches/{batch_id}/videos/{video_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/batches/{batch_id}/zip",
+      "method": "GET"
+    },
+    {
+      "path": "/api/batches/{batch_id}/zip/summary",
+      "method": "GET"
+    },
+    {
+      "path": "/api/candidates/{candidate_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/candidates/{candidate_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/candidates/{candidate_id}/reset",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/layouts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/media",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/media/check",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/find",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/register",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/relink",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/status",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/upload",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/media/{mid}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/compiler/media/{mid}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/media/{mid}/file",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/media/{mid}/thumb",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/media/{mid}/wave",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/open-location",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/pick-file",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/pick-folder",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/import",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/apply-layout",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/duplicate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/estimate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/rename",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/render",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/projects/{pid}/renders",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/renders/{jid}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/renders/{jid}/cancel",
+      "method": "POST"
+    },
+    {
+      "path": "/api/compiler/renders/{jid}/download",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/renders/{jid}/stream",
+      "method": "GET"
+    },
+    {
+      "path": "/api/compiler/system",
+      "method": "GET"
+    },
+    {
+      "path": "/api/dashboard",
+      "method": "GET"
+    },
+    {
+      "path": "/api/dataset/export",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/batches",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/batches",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/batches/{batch_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/batches/{batch_id}/cancel",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/batches/{batch_id}/jobs/{job_id}/cancel",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/batches/{batch_id}/jobs/{job_id}/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/batches/{batch_id}/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/files",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/downloader/files",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/local/folders",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/local/folders",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/local/open",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/local/pick",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/local/roots",
+      "method": "GET"
+    },
+    {
+      "path": "/api/downloader/local/validate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/naming/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/parse",
+      "method": "POST"
+    },
+    {
+      "path": "/api/downloader/validate-url",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/plans",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/plans",
+      "method": "POST"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}/compiler-project",
+      "method": "POST"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}/download",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}/otio",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}/quality-check",
+      "method": "POST"
+    },
+    {
+      "path": "/api/editorial/plans/{plan_id}/selection",
+      "method": "POST"
+    },
+    {
+      "path": "/api/editorial/presets",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/templates",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/templates/{kind}",
+      "method": "POST"
+    },
+    {
+      "path": "/api/editorial/templates/{kind}/{template_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/editorial/videos",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/videos/{video_id}/auto-status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/editorial/videos/{video_id}/evidence",
+      "method": "GET"
+    },
+    {
+      "path": "/api/enhancement/previews/{preview_id}/{kind}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/enhancement/videos/{video_id}/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/enhancement/videos/{video_id}/selection",
+      "method": "POST"
+    },
+    {
+      "path": "/api/exports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/exports/{export_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/exports/{export_id}/download",
+      "method": "GET"
+    },
+    {
+      "path": "/api/exports/{export_id}/stream",
+      "method": "GET"
+    },
+    {
+      "path": "/api/final-videos",
+      "method": "GET"
+    },
+    {
+      "path": "/api/final-videos",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/allocations",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/export",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/export-info",
+      "method": "GET"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/metadata",
+      "method": "GET"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/reorder",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/segments",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}/replace",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/segments/{segment_id}/reset",
+      "method": "POST"
+    },
+    {
+      "path": "/api/final-videos/{final_video_id}/select-segments",
+      "method": "POST"
+    },
+    {
+      "path": "/api/hardware",
+      "method": "GET"
+    },
+    {
+      "path": "/api/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/integration/batch-from-download",
+      "method": "POST"
+    },
+    {
+      "path": "/api/integration/batches/{batch_id}/import",
+      "method": "POST"
+    },
+    {
+      "path": "/api/integration/downloads",
+      "method": "GET"
+    },
+    {
+      "path": "/api/integration/downloads/{dl_batch_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/integration/folder",
+      "method": "GET"
+    },
+    {
+      "path": "/api/integration/library",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/ai-runtime",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/ai-runtime/prepare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/ai-runtime/prepare-yolox-evaluation",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/calibrations",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/calibrations",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/calibrations/{node_key}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/intelligence/calibrations/{node_key}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/duplicates/fingerprint-scan",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/duplicates/queue",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/duplicates/queue",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/duplicates/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/duplicates/reports/{video_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/duplicates/retry-failed",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/duplicates/retry/{video_id}",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/metadata/compare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/metadata/normalize",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/metadata/queue",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/metadata/queue",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/metadata/retry-failed",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/metadata/retry/{video_id}",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/road-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/road-references",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/road-references/{node_key}/{scene_key}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/intelligence/road-references/{node_key}/{scene_key}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/analyze",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}/export.xlsx",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}/feedback",
+      "method": "POST"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}/report",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}/snapshots/{filename}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/jobs/{job_id}/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/sessions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/sessions/{job_id}/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/traffic/sessions/{job_id}/windows",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/transport/architecture",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/videos",
+      "method": "GET"
+    },
+    {
+      "path": "/api/intelligence/videos/{video_id}/frame",
+      "method": "GET"
+    },
+    {
+      "path": "/api/location-groups",
+      "method": "POST"
+    },
+    {
+      "path": "/api/location-groups/{group_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/location-groups/{group_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/location-groups/{group_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/meta",
+      "method": "GET"
+    },
+    {
+      "path": "/api/models",
+      "method": "GET"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/detector/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/install-default",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/pretrained/retry-install",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/temporal-video",
+      "method": "GET"
+    },
+    {
+      "path": "/api/models/temporal-video/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/upload",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models/{model_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/open-folder",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects/{project_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/projects/{project_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/{project_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/projects/{project_id}/zip",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/{project_id}/zip/summary",
+      "method": "GET"
+    },
+    {
+      "path": "/api/settings",
+      "method": "GET"
+    },
+    {
+      "path": "/api/settings",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/sources",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/cloud/import",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/cloud/jobs",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/cloud/jobs/{job_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/folder",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/institution",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/institution/pending",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/sources/institution/pending",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/institution/poll",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/institution/test",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/monitor/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/alerts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/alerts/{alert_id}/ack",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/channels",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/channels/{channel_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/sources/youtube/decisions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/discover",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/health",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/inspect",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/key",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/youtube/manager/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/node-keywords",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/youtube/refresh",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/report-intake",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/report-video-jobs",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/report-video-jobs/{job_id}/authorize",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/resolve-channel",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/settings",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/youtube/sources",
+      "method": "GET"
+    },
+    {
+      "path": "/api/sources/youtube/sources",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/import-list",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/run-due",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}/authorize-download",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}/enabled",
+      "method": "PUT"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}/identify",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/sources/{source_id}/run",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/test-key",
+      "method": "POST"
+    },
+    {
+      "path": "/api/sources/youtube/videos",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/sources/youtube/videos/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/storage/cleanup",
+      "method": "POST"
+    },
+    {
+      "path": "/api/storage/cleanup-preview",
+      "method": "GET"
+    },
+    {
+      "path": "/api/system/batches/{batch_id}/retry-failed",
+      "method": "POST"
+    },
+    {
+      "path": "/api/system/diagnostics",
+      "method": "GET"
+    },
+    {
+      "path": "/api/system/exports/{export_id}/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/system/frontend-status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/system/jobs",
+      "method": "GET"
+    },
+    {
+      "path": "/api/templates",
+      "method": "GET"
+    },
+    {
+      "path": "/api/templates/{code}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/annotation-workspace",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/annotations",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/annotations",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/annotations/auto-label",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/datasets/versions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/datasets/versions",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/datasets/versions/{version_id}/activate",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/datasets/versions/{version_id}/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/datasets/versions/{version_id}/train-yolox",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/examples",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/examples/from-platform",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/examples/{example_id}",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/training/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/pipeline/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/reference-imports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/reference-imports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/reference-imports/{job_id}/frames/{video_id}/{filename}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/reference-imports/{job_id}/items",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/reference-imports/{job_id}/items/{video_id}/review",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/reference-imports/{job_id}/items/{video_id}/shot-quality-label",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/reference-imports/{job_id}/retry",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/reindex",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/shot-quality",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/shot-quality/examples",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/shot-quality/train",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/shot-quality/training/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/visdrone/install",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/visdrone/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/training/yolox/jobs/{job_id}/promote",
+      "method": "POST"
+    },
+    {
+      "path": "/api/training/yolox/training/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/videos/{video_id}",
+      "method": "GET"
+    },
+    {
+      "path": "/api/videos/{video_id}",
+      "method": "PATCH"
+    },
+    {
+      "path": "/api/videos/{video_id}/analyze",
+      "method": "POST"
+    },
+    {
+      "path": "/api/videos/{video_id}/candidates",
+      "method": "GET"
+    },
+    {
+      "path": "/api/videos/{video_id}/candidates",
+      "method": "POST"
+    },
+    {
+      "path": "/api/videos/{video_id}/reviewed",
+      "method": "POST"
+    },
+    {
+      "path": "/api/videos/{video_id}/stream",
+      "method": "GET"
+    },
+    {
+      "path": "/api/videos/{video_id}/thumbnail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/videos/{video_id}/verify-all",
+      "method": "POST"
+    },
+    {
+      "path": "/docs",
+      "method": "GET"
+    },
+    {
+      "path": "/docs",
+      "method": "HEAD"
+    },
+    {
+      "path": "/docs/oauth2-redirect",
+      "method": "GET"
+    },
+    {
+      "path": "/docs/oauth2-redirect",
+      "method": "HEAD"
+    },
+    {
+      "path": "/openapi.json",
+      "method": "GET"
+    },
+    {
+      "path": "/openapi.json",
+      "method": "HEAD"
+    },
+    {
+      "path": "/redoc",
+      "method": "GET"
+    },
+    {
+      "path": "/redoc",
+      "method": "HEAD"
+    },
+    {
+      "path": "/sources",
+      "method": "GET"
+    },
+    {
+      "path": "/sources/",
+      "method": "GET"
+    },
+    {
+      "path": "/{full_path:path}",
+      "method": "GET"
+    }
+  ],
+  "reviewed_content_changes_in_rev119": [
+    "README.md",
+    "backend/app/core/config.py",
+    "backend/app/services/ai_analysis_queue.py",
+    "backend/app/services/traffic_intelligence.py",
+    "config/ai_model_manifest.json",
+    "docs/ARCHITECTURE.md",
+    "docs/CHANGELOG.md",
+    "docs/REVISION_HISTORY.md",
+    "frontend/package-lock.json",
+    "frontend/package.json"
+  ],
+  "baseline_python_symbols": {
+    "backend/app/core/config.py": [
+      "Paths",
+      "_data_dir"
+    ],
+    "backend/app/services/ai_analysis_queue.py": [
+      "_age_seconds",
+      "_analyze",
+      "_apply_visual_traffic_naming",
+      "_confirmed_noncanonical_source",
+      "_defer_job",
+      "_delay",
+      "_discover_library_impl",
+      "_discovery",
+      "_document_key",
+      "_duplicate_scan_pending",
+      "_is_eligible_transport_drone",
+      "_key",
+      "_load_detector",
+      "_mark_failure",
+      "_max_attempts",
+      "_next_job",
+      "_now",
+      "_process_one_claimed",
+      "_read",
+      "_reports",
+      "_resolve_detection_label",
+      "_run_requested_discovery",
+      "_save_state",
+      "_signature",
+      "_state",
+      "_trimmer_analysis_pending",
+      "_trimmer_reuse_report",
+      "_worker_count",
+      "_worker_loop",
+      "_write",
+      "discover_library",
+      "duration_aware_sample_positions",
+      "get_item_for_path",
+      "get_preview",
+      "get_report",
+      "process_one",
+      "purge_path",
+      "queue_status",
+      "request_discovery",
+      "start_worker",
+      "stop_worker"
+    ],
+    "backend/app/services/traffic_intelligence.py": [
+      "_IoUTracker",
+      "_build_transport_report_from_shared_evidence",
+      "_build_transport_sample_times",
+      "_canonical_road_vehicle",
+      "_confidence_index",
+      "_detect_camera_motion",
+      "_ensure_dirs",
+      "_estimate_camera_transform",
+      "_project_to_polyline",
+      "_read_job_state",
+      "_run_job",
+      "_safe_key",
+      "_save_job_state",
+      "_shared_ai_analysis_report",
+      "_submit_shared_evidence_job",
+      "_tracking_identity_continuity",
+      "_traffic_condition_recommendation",
+      "_transform_box_xyxy",
+      "_transform_points",
+      "_vehicle_class_ids",
+      "analyze_video",
+      "get_calibration",
+      "get_job",
+      "get_job_report",
+      "get_job_status",
+      "list_calibrations",
+      "list_reports",
+      "save_calibration",
+      "snapshot_path",
+      "submit_job",
+      "validate_calibration"
+    ]
+  },
+  "retired_files": {
+    "backend/app/services/aerial_ai_suite.py": "Retired aerial/GIS connector runtime; no longer part of active product routes.",
+    "backend/app/services/places365_scene.py": "Retired legacy scene classifier dependency; not required by the active visual evidence pipeline.",
+    "backend/app/services/visdrone_dataset.py": "Retired automatic VisDrone dataset provisioning; operator drone datasets are protected from cleanup.",
+    "backend/tests/test_rev28_free_aerial_suite.py": "Legacy tests for the retired aerial suite connector.",
+    "backend/tests/test_rev79_cloud_sources_visdrone.py": "Legacy tests for retired VisDrone provisioning.",
+    "REV106_NAMING_AND_PIPELINE_EFFICIENCY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV106_NAMING_AND_PIPELINE_EFFICIENCY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV107_ANALYSIS_SPEED_FIX.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV107_ANALYSIS_SPEED_FIX.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV108_BOUNDED_30_SAMPLE_QUALITY_AUDIT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV108_BOUNDED_30_SAMPLE_QUALITY_AUDIT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV113_AUDIT_REPORT_ID.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV113_AUDIT_REPORT_ID.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV113_STARTUP_HEALTH_REPAIR.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV113_STARTUP_HEALTH_REPAIR.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV74_NOTES.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV74_NOTES.md. Konten historisnya dipertahankan di arsip referensi.",
+    "REV85_STARTUP_HEALTH_FIX.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber REV85_STARTUP_HEALTH_FIX.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/README_WORKSPACE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/README_WORKSPACE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/export_presets/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/export_presets/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/illustrator_assets/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/illustrator_assets/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/mogrt/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/mogrt/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/plugin/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/plugin/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "adobe/premiere_templates/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber adobe/premiere_templates/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "backend/app/services/transport/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber backend/app/services/transport/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/AI_LICENSE_MANIFEST.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/AI_LICENSE_MANIFEST.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/AI_MODEL_SETUP.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/AI_MODEL_SETUP.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/AI_QUALITY_GUIDE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/AI_QUALITY_GUIDE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/ARCHITECTURE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/ARCHITECTURE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/DATA_PERSISTENCE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/DATA_PERSISTENCE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/EDITORIAL_ARCHITECTURE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/EDITORIAL_ARCHITECTURE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV100_SOURCE_MANAGER_AUTO_DOWNLOAD_AND_AUTO_EXPORT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV100_SOURCE_MANAGER_AUTO_DOWNLOAD_AND_AUTO_EXPORT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV101_SHARED_ADAPTIVE_AI_PIPELINE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV101_SHARED_ADAPTIVE_AI_PIPELINE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV102_PIPELINE_OVERLAY_SOURCE_EXPORT_FIX.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV102_PIPELINE_OVERLAY_SOURCE_EXPORT_FIX.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV103_CHANNEL_PROFILE_AND_DOWNLOAD_PROGRESS_FIX.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV103_CHANNEL_PROFILE_AND_DOWNLOAD_PROGRESS_FIX.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV109_TRAINING_ROUTE_AND_TRIMMER_REJECTION_OVERLAY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV109_TRAINING_ROUTE_AND_TRIMMER_REJECTION_OVERLAY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV110_MAX40_CANDIDATES_ADAPTIVE_AUDIT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV110_MAX40_CANDIDATES_ADAPTIVE_AUDIT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV111_TRIMMER_REJECTION_OVERLAY_AND_EFFICIENCY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV111_TRIMMER_REJECTION_OVERLAY_AND_EFFICIENCY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV112_REALTIME_ROAD_OBJECT_OVERLAY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV112_REALTIME_ROAD_OBJECT_OVERLAY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV113_AUDIT_REPORT_ID.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV113_AUDIT_REPORT_ID.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV113_STARTUP_HEALTH_REPAIR.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV113_STARTUP_HEALTH_REPAIR.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV114_IMMEDIATE_DOWNLOAD_AND_NODE_NAMING.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV114_IMMEDIATE_DOWNLOAD_AND_NODE_NAMING.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV115_ASYNC_INTAKE_THROUGHPUT_AND_RETENTION.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV115_ASYNC_INTAKE_THROUGHPUT_AND_RETENTION.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV116_UNIFIED_INTAKE_AND_ASYNC_PIPELINE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV116_UNIFIED_INTAKE_AND_ASYNC_PIPELINE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV117_FINAL_CONSOLIDATION.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV117_FINAL_CONSOLIDATION.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV118_VISUAL_PIPELINE_PERFORMANCE_AND_EVIDENCE_REUSE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV118_VISUAL_PIPELINE_PERFORMANCE_AND_EVIDENCE_REUSE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV58_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV58_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV59_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV59_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV60_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV60_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV61_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV61_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV62_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV62_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV63_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV63_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV64_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV64_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV65_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV65_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV66_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV66_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV67_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV67_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV68_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV68_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV70_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV70_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV71_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV71_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV72_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV72_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV73_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV73_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV75_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV75_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV75_VIDEO_COMPOSITOR_RESEARCH.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV75_VIDEO_COMPOSITOR_RESEARCH.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV76_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV76_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV76_VIDEO_COMPOSITOR_RESEARCH.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV76_VIDEO_COMPOSITOR_RESEARCH.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV77_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV77_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV77_MODEL_TRAINING_AND_LIGHTING.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV77_MODEL_TRAINING_AND_LIGHTING.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV78_ANNOTATION_TRAINING_AUTOMATION_CLEANUP.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV78_ANNOTATION_TRAINING_AUTOMATION_CLEANUP.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV79_CLOUD_SOURCE_VISDRONE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV79_CLOUD_SOURCE_VISDRONE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV80_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV80_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV82_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV82_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV82_MODEL_READINESS.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV82_MODEL_READINESS.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV83_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV83_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV83_MODEL_READINESS.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV83_MODEL_READINESS.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV84_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV84_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV86_CHANGELOG.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV86_CHANGELOG.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV87_TRANSPORT_INTELLIGENCE_PERFORMANCE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV87_TRANSPORT_INTELLIGENCE_PERFORMANCE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV88_YOUTUBE_DISCOVERY_FULL_SCOPE_RECOVERY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV88_YOUTUBE_DISCOVERY_FULL_SCOPE_RECOVERY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV89_DOWNLOAD_QUEUE_AND_STATUS_RECOVERY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV89_DOWNLOAD_QUEUE_AND_STATUS_RECOVERY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV90_TRANSPORT_PRECISION_UI_NAMING.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV90_TRANSPORT_PRECISION_UI_NAMING.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV91_ADAPTIVE_QUALITY_ENHANCEMENT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV91_ADAPTIVE_QUALITY_ENHANCEMENT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV92_TOLERANT_AUTO_SELECTION.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV92_TOLERANT_AUTO_SELECTION.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV93_QUALITY_FALLBACK_BBOX_AND_SOURCE_CLEANUP.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV93_QUALITY_FALLBACK_BBOX_AND_SOURCE_CLEANUP.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV94_INTEGRATED_TRAINING_PIPELINE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV94_INTEGRATED_TRAINING_PIPELINE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV95_AUTOMATED_SOURCE_PIPELINE_AND_BBOX.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV95_AUTOMATED_SOURCE_PIPELINE_AND_BBOX.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV96_STRICT_BLUR_GLITCH_AND_TITLE_NORMALIZATION.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV96_STRICT_BLUR_GLITCH_AND_TITLE_NORMALIZATION.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV97_END_TO_END_INTEGRATION.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV97_END_TO_END_INTEGRATION.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV97_VALIDATION_REPORT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV97_VALIDATION_REPORT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV98_INTEGRATION_AUDIT_AND_ROADMAP.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV98_INTEGRATION_AUDIT_AND_ROADMAP.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV98_VALIDATION_REPORT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV98_VALIDATION_REPORT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV99_VALIDATION_REPORT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV99_VALIDATION_REPORT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REV99_YOUTUBE_SOURCE_OR_GATE_AND_CANONICAL_NAMING.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REV99_YOUTUBE_SOURCE_OR_GATE_AND_CANONICAL_NAMING.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/REVISION_HISTORY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/REVISION_HISTORY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/ROADMAP.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/ROADMAP.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/THIRD_PARTY_NOTICES_REV77.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/THIRD_PARTY_NOTICES_REV77.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/TRANSPORT_DATA_DICTIONARY.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/TRANSPORT_DATA_DICTIONARY.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/TRANSPORT_INTELLIGENCE_ARCHITECTURE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/TRANSPORT_INTELLIGENCE_ARCHITECTURE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/UI_UX_AUDIT.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/UI_UX_AUDIT.md. Konten historisnya dipertahankan di arsip referensi.",
+    "docs/YOLOX_BOOTSTRAP_DIAGNOSTICS.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber docs/YOLOX_BOOTSTRAP_DIAGNOSTICS.md. Konten historisnya dipertahankan di arsip referensi.",
+    "examples/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber examples/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "scripts/ops/INSTALL_AI_FREE.bat": "Installer lama dikonsolidasikan ke SETUP_AI_STACK.bat dan scripts/ops/ai_setup_menu.ps1 dengan profil runtime terpusat; tidak dibuat installer paralel agar runtime tidak saling bertabrakan.",
+    "scripts/ops/INSTALL_AI_LOCAL.bat": "Installer lama dikonsolidasikan ke SETUP_AI_STACK.bat dan scripts/ops/ai_setup_menu.ps1 dengan profil runtime terpusat; tidak dibuat installer paralel agar runtime tidak saling bertabrakan.",
+    "scripts/ops/INSTALL_AI_PIPELINE_AUTO.bat": "Installer lama dikonsolidasikan ke SETUP_AI_STACK.bat dan scripts/ops/ai_setup_menu.ps1 dengan profil runtime terpusat; tidak dibuat installer paralel agar runtime tidak saling bertabrakan.",
+    "scripts/ops/INSTALL_PRETRAINED_VISION_AUTO.bat": "Installer lama dikonsolidasikan ke SETUP_AI_STACK.bat dan scripts/ops/ai_setup_menu.ps1 dengan profil runtime terpusat; tidak dibuat installer paralel agar runtime tidak saling bertabrakan.",
+    "scripts/ops/INSTALL_PRETRAINED_VISION_CPU.bat": "Installer lama dikonsolidasikan ke SETUP_AI_STACK.bat dan scripts/ops/ai_setup_menu.ps1 dengan profil runtime terpusat; tidak dibuat installer paralel agar runtime tidak saling bertabrakan.",
+    "training/shot_quality/ARCHITECTURE_GUIDE.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber training/shot_quality/ARCHITECTURE_GUIDE.md. Konten historisnya dipertahankan di arsip referensi.",
+    "training/shot_quality/DATASET_SOURCES.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber training/shot_quality/DATASET_SOURCES.md. Konten historisnya dipertahankan di arsip referensi.",
+    "training/shot_quality/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber training/shot_quality/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "training/yolo/README.md": "Konten historis dikonsolidasikan dan tetap tersedia di docs/REFERENCE_ARCHIVE.md; cari path/nama sumber training/yolo/README.md. Konten historisnya dipertahankan di arsip referensi.",
+    "automation/install_automation.bat": "Legacy standalone automation installer superseded by the single canonical start.bat and explicit maintenance operations; no recurring CMD launcher is used.",
+    "automation/run_backend_silent.bat": "Legacy duplicate backend launcher superseded by the managed lifecycle supervisor invoked from start.bat.",
+    "backend/requirements-cv-optional.txt": "Legacy optional dependency list consolidated into the core backend requirements and isolated AI provisioning manifest; no active capability is removed.",
+    "frontend/public/sources-static/INSTALL_OLLAMA_VISION.bat": "Legacy browser-downloadable installer retired; Ollama/Moondream is provisioned by the isolated backend AI control plane with validation and retry.",
+    "scripts/ops/BOOTSTRAP_YOLOX_EVALUATION.bat": "Legacy standalone YOLOX evaluation bootstrap consolidated into the isolated training and evaluation workflows.",
+    "scripts/ops/CHECK_AI_LOCAL.bat": "Legacy duplicate AI diagnostic launcher superseded by the current AI Manager and scripts/ops diagnostic commands.",
+    "scripts/ops/INSTALL_AUTOMATION.bat": "Legacy standalone automation installer superseded by start.bat lifecycle and maintenance integration.",
+    "scripts/ops/INSTALL_CV_OPTIONAL.bat": "Legacy CV installer superseded by managed AI provisioning and core dependency setup.",
+    "scripts/ops/INSTALL_OLLAMA_VISION.bat": "Legacy Ollama installer superseded by the isolated Ollama/Moondream provisioning workflow with persistent state and self-test.",
+    "scripts/ops/INSTALL_ONNXRUNTIME_CPU_OPTIONAL.bat": "Legacy ONNX CPU installer superseded by the mandatory core runtime setup and ONNX runtime validation.",
+    "scripts/ops/INSTALL_ONNXRUNTIME_GPU_OPTIONAL.bat": "Legacy ONNX GPU installer superseded by runtime capability detection and isolated optional GPU provisioning.",
+    "scripts/ops/INSTALL_YOLO_TRAINING_OPTIONAL.bat": "Legacy YOLO training installer superseded by the current isolated YOLOX and RT-DETRv4 training workers.",
+    "scripts/ops/INSTALL_YOUTUBE_RUNTIME.bat": "Legacy YouTube runtime installer superseded by the unified start.bat setup for yt-dlp and JavaScript runtime.",
+    "scripts/ops/RUN_AUTOMATION.bat": "Legacy duplicate recurring automation launcher retired to prevent parallel CMD windows; resident backend workers provide the active automation.",
+    "scripts/ops/RUN_AUTOMATION_ONCE.bat": "Legacy standalone automation launcher superseded by the resident maintenance and workflow controls.",
+    "scripts/ops/STOP_BACKEND.bat": "Legacy backend-only stop launcher superseded by the root stop.bat lifecycle controller.",
+    "start-dev.bat": "Legacy development launcher retired; start.bat is the sole supported root startup entry point.",
+    "DroneVideoPlatform_Rev135.76.5_Patch36_HF16.bat": "The numbered operator menu launcher is version-specific and is intentionally replaced by DroneVideoPlatform_Rev135.76.8_Patch39_HF19.bat; the stable start.bat direct launcher remains."
+  },
+  "retired_api_routes": {
+    "/api/ai/connectors/aerial-suite:GET": "Retired aerial/GIS connector surface.",
+    "/api/ai/connectors/aerial-suite/install:POST": "Retired aerial/GIS connector provisioning.",
+    "/api/ai/connectors/aerial-suite/retry:POST": "Retired aerial/GIS connector provisioning.",
+    "/api/ai/connectors/classify-source:POST": "Retired legacy aerial source classifier.",
+    "/api/training/visdrone/install:POST": "Automatic VisDrone dataset provisioning retired; operator datasets are not auto-downloaded.",
+    "/api/training/visdrone/status:GET": "Automatic VisDrone dataset provisioning retired; operator datasets are not auto-downloaded."
+  },
+  "retirement_policy": "The active API surface is the Rev118 baseline minus only the explicitly listed retired aerial/GIS/VisDrone components. Retirement is documented; no operator-owned drone dataset is removed."
+}

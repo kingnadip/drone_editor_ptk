@@ -1,0 +1,5 @@
+..............................................                           [100%]
+46 passed in 2.40s
+Python compileall: passed
+JSX syntax (TypeScript parser): AutoGIS.jsx, UAIPOperations.jsx, UAIPControlPlane.jsx passed
+Scope: synthetic SQLite/RTree fixtures; Linux focused tests. No actual PBF download/build, no Windows validation, no actual frontend production build, no drone accuracy benchmark.

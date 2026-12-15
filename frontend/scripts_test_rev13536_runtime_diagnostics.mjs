@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const root=process.cwd();
+const api=readFileSync(resolve(root,'src/trimmer/services/api.js'),'utf8');
+const page=readFileSync(resolve(root,'src/trimmer/pages/Operations.jsx'),'utf8');
+const backend=readFileSync(resolve(root,'../backend/app/api/routes_system.py'),'utf8');
+assert.ok(api.includes('systemRuntimeCapabilities: (opts) => get("/system/runtime-capabilities", opts)'));
+assert.ok(backend.includes('@router.get("/runtime-capabilities")'));
+assert.ok(page.includes('Runtime AI & akselerasi'));
+assert.ok(page.includes('hardware_acceleration_methods'));
+assert.ok(page.includes('role_metrics'));
+assert.ok(page.includes('tidak mengaktifkan provider'));
+console.log('[REV135.36] PASS — runtime provider diagnostics, per-role admission telemetry, and no-auto-activation UI contract.');

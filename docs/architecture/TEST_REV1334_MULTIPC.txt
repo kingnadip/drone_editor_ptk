@@ -1,0 +1,6 @@
+........................................................................ [ 38%]
+........................................................................ [ 77%]
+...........................................                              [100%]
+187 passed, 1 warning in 10.73s
+
+Source asset, consistency, layout and standalone page JavaScript syntax: PASS. Framework audit blocked: missing postcss (ERR_MODULE_NOT_FOUND). Native Windows/actual multi-host network/complete Vite build not tested.

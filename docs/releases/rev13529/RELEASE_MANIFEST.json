@@ -1,0 +1,42 @@
+{
+  "release": "Rev135.29",
+  "application_version": "2.92.0",
+  "database_schema_version": 15,
+  "baseline": "Rev135.28",
+  "baseline_file_count": 871,
+  "baseline_files_preserved": 871,
+  "removed_baseline_files": [],
+  "added_files": [
+    "backend/app/database/maintenance.py",
+    "backend/tests/test_rev13529_preview_admission.py",
+    "backend/tests/test_rev13529_telegram_outbox.py",
+    "docs/releases/rev13529/IMPLEMENTATION.md",
+    "docs/releases/rev13529/MIGRATION.md",
+    "docs/releases/rev13529/OPERATIONS_ROADMAP.md",
+    "docs/releases/rev13529/RELEASE_MANIFEST.json",
+    "docs/releases/rev13529/TEST_REPORT.md",
+    "frontend/scripts_test_rev13529_24x7_reliability.mjs"
+  ],
+  "compatibility": {
+    "existing_features_removed": false,
+    "local_sqlite_per_pc": true,
+    "postgresql_strategi_read_only": true,
+    "telegram_inbound_commands_enabled": false,
+    "automatic_multi_pc_owner_reassignment_enabled": false
+  },
+  "verification": {
+    "python_compileall": "passed",
+    "targeted_backend_regression": "69 passed",
+    "multi_pc_telegram_subset": "37 passed",
+    "frontend_contracts": "passed",
+    "sqlite_migration_from_rev13528_schema": "passed",
+    "sqlite_passive_wal_maintenance": "passed",
+    "operations_health_endpoint_smoke": "passed",
+    "fastapi_routes": 431,
+    "synthetic_ffmpeg_preview_720p_to_480p": "passed",
+    "full_backend_suite": "not_completed_within_300_seconds; separate Rev118 compatibility test has 2 inherited failures in Rev135.28 baseline",
+    "vite_production_build": "not_run; frontend node_modules unavailable",
+    "windows_browser_e2e": "not_run",
+    "new_rev13529_unit_tests": "10 passed"
+  }
+}

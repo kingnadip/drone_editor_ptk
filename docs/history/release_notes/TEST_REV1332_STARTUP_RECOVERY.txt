@@ -1,0 +1,32 @@
+.......................                                                  [100%]
+23 passed in 1.36s
+PASS actual FastAPI/Uvicorn run 1: /api/health 200, /api/live 200, / 200; 1.63s to health + probes (isolated test data, provisioning and legacy workers disabled).
+PASS actual FastAPI/Uvicorn run 2: /api/health 200, /api/live 200, / 200; 1.41s to health + probes (isolated test data, provisioning and legacy workers disabled).
+PASS persistent SQLite database reopened after process restart; source and user files untouched.
+................................                                         [100%]
+32 passed in 1.66s
+[PASS] OBSTRUCTION is declared exactly once in REJECTION_LABELS
+[PASS] CAMERA_RETREATING is declared exactly once in REJECTION_LABELS
+[PASS] PlatformShell retains runtime module scope
+[PASS] Downloader retains its full-height workspace wrapper and shared layout scope
+[PASS] built CSS audit checks the actual dashboard hero selector
+[PASS] built JS audit checks the runtime module scope separately
+[PASS] audit does not require an invalid combined CSS selector
+[PASS] frontend package version is synchronized to 2.91.0
+[PASS] Python backend fingerprint inventory includes the build-contract script
+[PASS] JavaScript manifest inventory includes the same build-contract script
+[PASS] Python backend fingerprint inventory includes the Rev127.5 layout regression script
+[PASS] JavaScript manifest inventory includes the Rev127.5 layout regression script
+[PASS] Python backend fingerprint inventory includes the unified framework regression script
+[PASS] JavaScript manifest inventory includes the unified framework regression script
+[PASS] canonical UI primary token exists
+[PASS] success semantic token remains green
+[PASS] warning semantic token remains gold
+[PASS] preflight failures emit a machine-readable build-stage marker
+[PASS] motion audit has a distinct preflight exit code
+[PASS] launcher classifies motion audit failures separately from Vite compilation
+[PASS] launcher classifies UI and layout audits separately
+[PASS] launcher classifies unified framework audit failures separately
+[PASS] launcher can classify legacy motion-audit logs without the new marker
+[PASS] startup explicitly verifies the TypeScript runtime required by the UI contract audit
+Rev130.1 inherited build-contract regression: PASS

@@ -1,0 +1,22 @@
+version: uaip.workflows.v1
+worker_pools:
+  cpu: {max_workers: 2, purpose: [opencv, decode, quality, geometry]}
+  gpu: {max_workers: 1, purpose: [detector, segmentation, depth, temporal]}
+  io: {max_workers: 4, purpose: [download, registry, metadata]}
+  training: {max_workers: 1, purpose: [fine_tuning, evaluation]}
+  render: {max_workers: 1, purpose: [ffmpeg, export]}
+workflows:
+  system_diagnostics:
+    tasks: [{key: diagnostics, handler: uaip.system_diagnostics, pool: io}]
+  artifact_integrity:
+    tasks: [{key: verify_artifacts, handler: uaip.artifact_integrity, pool: io}]
+  video_analysis:
+    compatibility: Rev132.1 ai_analysis_queue + shared_ai evidence DAG
+    artifact_inputs: [media_asset, frame_evidence]
+    artifact_outputs: [detection, context_transport, tracking, traffic, quality, report]
+    state: legacy_adapter_preserved
+  video_trimming:
+    compatibility: Rev132.1 batch_worker + editorial_pipeline
+    artifact_inputs: [media_asset, detection, quality, scene, tracking]
+    artifact_outputs: [candidate_segments, editorial_timeline, render]
+    state: legacy_adapter_preserved

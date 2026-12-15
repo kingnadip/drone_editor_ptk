@@ -1,0 +1,21 @@
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+backend/tests/test_rev1332_gis_map.py::test_map_static_routes_no_vite
+  /mnt/data/rev13335_work/DroneVideoPlatform_Rev133.3.4_UAIP/backend/app/api/routes_training.py:1281: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @router.on_event("startup")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 1 warning in 3.95s
+
+> drone-video-platform-frontend@2.91.0 audit:assets
+> node scripts_audit_local_assets.mjs
+
+[ASSET-AUDIT] Mode: source tree; version 2.91.0
+[ASSET-AUDIT] HTML=11 CSS=30 JS/TS=82 resource references=73; shared component/entry checks=20
+[ASSET-AUDIT] PASS — checked local resource resolution, one visual framework, shared static Sources mirror and all rendered module component families.

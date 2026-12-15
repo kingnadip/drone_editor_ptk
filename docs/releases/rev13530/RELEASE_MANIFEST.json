@@ -1,0 +1,43 @@
+{
+  "release": "Rev135.30",
+  "application_version": "2.93.0",
+  "baseline": "Rev135.29",
+  "database_schema_version": 15,
+  "database_migration_required": false,
+  "features": [
+    "immediate_per_video_trimmer_export",
+    "three_worker_production_export_executor",
+    "render_priority_admission_reservation",
+    "bounded_analysis_and_export_admission",
+    "adaptive_up_to_three_video_analysis",
+    "unique_node_first_same_node_second_third_pass",
+    "parallel_editorial_plan_and_render_coordinators",
+    "background_optional_proxy_generation",
+    "per_video_export_status_and_download_link"
+  ],
+  "validation": {
+    "targeted_backend_tests": 60,
+    "python_compileall": "PASS",
+    "additional_compatibility_tests": 32,
+    "selected_backend_test_executions_total": 92,
+    "frontend_source_contract": "PASS"
+  },
+  "compatibility": {
+    "features_removed": [],
+    "database_schema_changed": false,
+    "user_data_deleted": false
+  },
+  "package_files": 887,
+  "baseline_files_retained": 880,
+  "new_files_added": 7,
+  "baseline_files_removed": 0,
+  "new_files": [
+    "backend/tests/test_rev13530_parallel_export.py",
+    "docs/releases/rev13530/IMPLEMENTATION.md",
+    "docs/releases/rev13530/MIGRATION.md",
+    "docs/releases/rev13530/RELEASE_MANIFEST.json",
+    "docs/releases/rev13530/TEST_REPORT.md",
+    "docs/releases/rev13530/WORKFLOW_AND_ROADMAP.md",
+    "frontend/scripts_test_rev13530_parallel_export.mjs"
+  ]
+}

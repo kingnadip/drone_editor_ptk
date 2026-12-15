@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {rippleDelete,isTrackLocked,institutionalDayLabel} from './src/compiler/lib/model.js';
+const p={tracks:[{id:'V1',locked:false},{id:'T1',locked:false}],clips:[{id:'a',track:'V1',start:0,duration:3},{id:'b',track:'V1',start:3,duration:2},{id:'c',track:'T1',start:3,duration:4}]};
+const result=rippleDelete(p,'a');assert.equal(result.project.clips.find(c=>c.id==='b').start,0);assert.equal(result.project.clips.find(c=>c.id==='c').start,3);assert.equal(p.clips[1].start,3);
+assert.ok(rippleDelete({...p,tracks:[{id:'V1',locked:true}]},'a').error);assert.ok(rippleDelete({...p,clips:[...p.clips,{id:'d',track:'V1',start:2,duration:2}]},'a').error);assert.ok(rippleDelete({...p,clips:p.clips.map(c=>c.id==='b'?{...c,transition:'crossfade'}:c)},'a').error);
+assert.equal(isTrackLocked(p,'unknown'),true);assert.equal(isTrackLocked(p,'V1'),false);
+assert.equal(institutionalDayLabel('2025-12-19','2025-12-25'),'H-6');assert.equal(institutionalDayLabel('2025-12-26','2025-12-25'),'H+1');assert.equal(institutionalDayLabel('2025-12-25','2025-12-25'),'H');assert.equal(institutionalDayLabel('2026-02-29','2026-02-25'),null);assert.equal(institutionalDayLabel('2028-02-29','2028-02-28'),'H+1');
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const app=read('./src/compiler/App.jsx'),css=read('./src/shared/platform-framework.css');
+for(const needle of ['dvc-workspace-${workspace}','doRippleDelete','dry_run: true','safeArea={safeArea}','dvc-layout-fields']) assert.ok(app.includes(needle),needle);
+for(const needle of ['.dvc-workspace-preview','.dvc-workspace-timeline','.dvc-review-workspace','input[type=range]']) assert.ok(css.includes(needle),needle);
+assert.equal(css,read('./public/sources-static/platform-framework.css'));
+assert.ok(read('./src/compiler/components/Timeline.jsx').includes('patch = { start: round3(frameTime(ns)), track: c.track }'));
+console.log('PASS editor model: track-local ripple, lock/overlap/crossfade guard, H calendar; workspace source contract and CSS mirror');

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "default": "auto",
+  "profiles": {
+    "cpu_only_16gb_8core": {
+      "match": {
+        "gpu": false,
+        "ram_total_gb_min": 12,
+        "ram_total_gb_max": 20,
+        "logical_cores_min": 6,
+        "logical_cores_max": 10
+      },
+      "execution": {
+        "inference_batch_size": 1,
+        "cpu_inference_threads": 2,
+        "concurrent_ai_jobs": 1,
+        "concurrent_installers": 1,
+        "max_io_workers": 1,
+        "training_workers_when_idle": 0,
+        "frame_cache_mb": 64,
+        "max_loaded_neural_models": 1,
+        "cpu_inference_threads_when_idle": 4
+      },
+      "analysis": {
+        "feature_fps_max": 1.55,
+        "detector_fps_max": 0.7,
+        "busy_feature_fps_max": 1.55,
+        "busy_detector_fps_max": 0.7,
+        "feature_width": 416,
+        "tile_size": 800,
+        "max_tiles_per_frame": 24,
+        "focused_review_samples": 3,
+        "keep_original_resolution_for_tiled_detection": true,
+        "resource_strategy": "admission_not_quality_reduction"
+      },
+      "background": {
+        "process_priority": "below_normal",
+        "start_when_cpu_below_percent": 88,
+        "heavy_models_available_ram_gb": 5.5,
+        "training_available_ram_gb": 8.0,
+        "training_cpu_below_percent": 45,
+        "retry_deferred_seconds": 60,
+        "retry_transient_network_failures": true,
+        "network_failure_backoff_seconds": 1800,
+        "network_failure_backoff_max_seconds": 28800,
+        "heavy_models_cpu_below_percent": 75
+      },
+      "models": {
+        "production_detector": "libre_rtdetrv4_s_coco",
+        "preferred_cpu_backend": "onnxruntime_cpu",
+        "fallback_backends": [
+          "opencv_dnn_cpu_reference",
+          "openvino_if_validated"
+        ],
+        "secondary_models": [
+          "yolo11n_agpl",
+          "moondream_vision"
+        ],
+        "secondary_activation": "on_demand",
+        "fallback_detectors": [
+          "opencv_zoo_yolox_s"
+        ]
+      }
+    },
+    "cpu_only_compact": {
+      "match": {
+        "gpu": false,
+        "ram_total_gb_max": 12,
+        "logical_cores_max": 10
+      },
+      "inherit": "cpu_only_16gb_8core",
+      "execution": {
+        "cpu_inference_threads": 2,
+        "concurrent_ai_jobs": 1,
+        "concurrent_installers": 1,
+        "frame_cache_mb": 64
+      },
+      "analysis": {
+        "feature_fps_max": 1.55,
+        "detector_fps_max": 0.7,
+        "max_tiles_per_frame": 24,
+        "busy_feature_fps_max": 1.55,
+        "busy_detector_fps_max": 0.7,
+        "feature_width": 416,
+        "tile_size": 800,
+        "focused_review_samples": 3,
+        "resource_strategy": "admission_not_quality_reduction"
+      },
+      "background": {
+        "heavy_models_available_ram_gb": 5.5,
+        "training_available_ram_gb": 9.0,
+        "heavy_models_cpu_below_percent": 75
+      }
+    }
+  }
+}

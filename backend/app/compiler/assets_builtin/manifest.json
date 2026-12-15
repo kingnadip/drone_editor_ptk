@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "shape_panel_dark",
+      "name": "Panel gelap",
+      "description": "Panel rounded transparan untuk label / statistik",
+      "category": "shape",
+      "filename": "panel_dark.png"
+    },
+    {
+      "id": "shape_panel_light",
+      "name": "Panel terang",
+      "description": "Panel terang dengan aksen biru",
+      "category": "shape",
+      "filename": "panel_light.png"
+    },
+    {
+      "id": "shape_bar_cyan",
+      "name": "Bar cyan",
+      "description": "Aksen horizontal tipis",
+      "category": "shape",
+      "filename": "bar_cyan.png"
+    },
+    {
+      "id": "shape_divider_white",
+      "name": "Divider putih",
+      "description": "Garis pemisah horizontal",
+      "category": "shape",
+      "filename": "divider_white.png"
+    },
+    {
+      "id": "shape_divider_cyan",
+      "name": "Divider cyan",
+      "description": "Garis pemisah cyan",
+      "category": "shape",
+      "filename": "divider_cyan.png"
+    },
+    {
+      "id": "shape_ring_white",
+      "name": "Ring putih",
+      "description": "Lingkaran outline tanpa teks",
+      "category": "shape",
+      "filename": "ring_white.png"
+    },
+    {
+      "id": "shape_corner_frame",
+      "name": "Corner frame",
+      "description": "Empat sudut frame transparan",
+      "category": "shape",
+      "filename": "corner_frame.png"
+    },
+    {
+      "id": "shape_chevron_blue",
+      "name": "Chevron biru",
+      "description": "Pita geometris biru tanpa tulisan",
+      "category": "shape",
+      "filename": "chevron_blue.png"
+    },
+    {
+      "id": "shape_badge_blue",
+      "name": "Badge biru",
+      "description": "Badge kapsul untuk elemen angka / status",
+      "category": "shape",
+      "filename": "badge_blue.png"
+    },
+    {
+      "id": "shape_dot_grid",
+      "name": "Dot grid",
+      "description": "Grid titik dekoratif transparan",
+      "category": "shape",
+      "filename": "dot_grid.png"
+    },
+    {
+      "id": "shape_pelabuhan_gilimanuk_info_panel",
+      "name": "Panel Informasi Gilimanuk",
+      "description": "Panel broadcast transparan dengan ruang label periode, tanggal, jam, penumpang, dan kendaraan; tanpa teks atau logo baked-in.",
+      "category": "broadcast-panel",
+      "filename": "pelabuhan_gilimanuk_info_panel.png"
+    }
+  ]
+}

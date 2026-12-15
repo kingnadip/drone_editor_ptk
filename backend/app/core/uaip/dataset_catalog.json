@@ -1,0 +1,508 @@
+[
+  {
+    "dataset_id": "coco",
+    "name": "COCO 2017 annotations (metadata only)",
+    "version": "2017",
+    "license": "Annotations: CC BY 4.0; images excluded from automatic download",
+    "status": "manual_optional",
+    "purpose": [
+      "general_detection",
+      "person",
+      "car",
+      "bus",
+      "truck",
+      "train",
+      "airplane",
+      "boat"
+    ],
+    "source_url": "https://cocodataset.org/#home",
+    "metadata": {
+      "provisioning_item": "coco_val2017_dataset",
+      "download_urls": [
+        "https://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+      ],
+      "scope": "annotation_metadata_only",
+      "image_rights": "Image copyright remains with individual owners and subject to Flickr terms.",
+      "annotation_license": "CC BY 4.0",
+      "domain_note": "General objects, not aerial/drone-domain ground truth.",
+      "images_included": false,
+      "images_policy": "Image archive excluded; COCO Consortium does not own image copyrights and Flickr/image-owner terms apply.",
+      "automatic_download": false,
+      "limitation": "Annotations only; matching images are not included. Not needed for aerial/drone transport detection.",
+      "ingestion_policy": "Manual optional import only; not included in all-safe provisioning."
+    }
+  },
+  {
+    "dataset_id": "songdo_vision_2026_v2",
+    "name": "Songdo Vision v2 — 4K drone traffic vehicle detection",
+    "version": "2026-v2",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "aerial_vehicle_detection",
+      "car",
+      "bus",
+      "truck",
+      "motorcycle",
+      "small_object_detection"
+    ],
+    "source_url": "https://zenodo.org/records/21728430",
+    "metadata": {
+      "data_type": "annotated_rgb_frames",
+      "frames": 5419,
+      "resolution": "4K 3840x2160",
+      "instances": 274190,
+      "classes": [
+        "car",
+        "bus",
+        "truck",
+        "motorcycle"
+      ],
+      "formats": [
+        "COCO",
+        "YOLO",
+        "Pascal VOC"
+      ],
+      "download_size_gb": 16.1,
+      "commercial_use": "permitted_with_attribution",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Manual download and checksum/format validation; keep source split and citation.",
+      "notes": "Excellent high-altitude bird's-eye vehicle detector data. Frames, not full raw video; do not treat as temporal motion labels.",
+      "citation": "Fonod et al., Songdo Vision v2, Zenodo 10.5281/zenodo.13828407; CC BY 4.0.",
+      "download_policy": "Manual download and upload only; complete dataset exceeds 10 GB."
+    }
+  },
+  {
+    "dataset_id": "au_air_ccby4",
+    "name": "AU-AIR — Multi-modal UAV Low-Altitude Traffic Surveillance",
+    "version": "2019",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "aerial_vehicle_detection",
+      "traffic_surveillance",
+      "uav_metadata",
+      "gps_imu",
+      "vehicle_classes"
+    ],
+    "source_url": "https://bozcani.github.io/auairdataset/",
+    "metadata": {
+      "data_type": "raw_video_and_annotated_frames",
+      "video_hours": 2,
+      "labelled_frames": 32823,
+      "object_instances": 132034,
+      "classes": [
+        "car",
+        "truck",
+        "van",
+        "bus",
+        "motorcycle",
+        "bicycle",
+        "pedestrian",
+        "tricycle"
+      ],
+      "commercial_use": "permitted_with_attribution",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Manual download; preserve video/frame-level metadata and original train/test split.",
+      "notes": "Best direct match for drone traffic video, with time/GPS/IMU/attitude/altitude metadata.",
+      "download_size_gb_estimate": 2.2,
+      "download_provider": "Google Drive public author links",
+      "download_policy": "Automatic only while the complete selected package is <=10 GB; resumes partial files."
+    }
+  },
+  {
+    "dataset_id": "mobdrone_ccby",
+    "name": "MOBDrone — Drone-view Man Overboard Dataset",
+    "version": "1.0.0",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "aerial_person_detection",
+      "boat_detection",
+      "small_object_detection",
+      "rescue"
+    ],
+    "source_url": "https://zenodo.org/records/5996890",
+    "metadata": {
+      "data_type": "full_hd_video_and_annotated_frames",
+      "video_clips": 66,
+      "video_size_gb": 5.5,
+      "frames": 126170,
+      "bounding_boxes_over": 180000,
+      "image_archive_size_gb": 243,
+      "classes": [
+        "person",
+        "boat",
+        "lifebuoy",
+        "surfboard",
+        "wood"
+      ],
+      "commercial_use": "permitted_with_attribution",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Prefer the 5.5 GB video archive for temporal quality training; images archive is very large.",
+      "notes": "Drone video and frame annotations; maritime rather than road traffic.",
+      "download_provider": "Zenodo REST API",
+      "download_scope": "MOBDrone_videos.zip plus 3 COCO annotation JSON files",
+      "excluded_assets": [
+        "images.zip (243 GB)"
+      ],
+      "download_policy": "Automatic package <=10 GB; excludes the 243 GB extracted-frame image archive.",
+      "download_size_gb_estimate": 5.66
+    }
+  },
+  {
+    "dataset_id": "m3ot_ccby4",
+    "name": "M3OT — Multi-Drone Multi-Modality Vehicle Tracking",
+    "version": "2025",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "aerial_vehicle_detection",
+      "multi_object_tracking",
+      "rgb_thermal_fusion",
+      "night_traffic"
+    ],
+    "source_url": "https://figshare.com/articles/dataset/M3OT_A_Multi-Drone_Multi-Modality_dataset_for_Multi-Object_Tracking/28308887",
+    "metadata": {
+      "data_type": "annotated_rgb_ir_frame_sequences_extracted_from_8h_video",
+      "video_hours": 8,
+      "frames": 21580,
+      "paired_rgb_ir_frames": 10790,
+      "bounding_boxes": 220000,
+      "drone_altitude_m": [
+        100,
+        120
+      ],
+      "commercial_use": "permitted_with_attribution",
+      "automatic_download": "dynamic_if_under_10_gib",
+      "production_eligible": false,
+      "ingestion_policy": "Use the official Figshare record and its CC BY 4.0 dataset license; keep RGB/IR pair identity.",
+      "notes": "21,580 annotated RGB/IR frames extracted from eight hours of drone recordings; the public record is frame-based rather than a guaranteed downloadable continuous-video archive. Strong for vehicle detection/tracking and dusk/night robustness.",
+      "download_provider": "Figshare public API",
+      "download_policy": "Resolve exact file inventory and aggregate size at runtime; automatic only <=10 GB.",
+      "download_size_gb_estimate": 9.51
+    }
+  },
+  {
+    "dataset_id": "songdo_traffic_ccby4",
+    "name": "Songdo Traffic — Georeferenced Drone Vehicle Trajectories",
+    "version": "2025-v2",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "aerial_traffic_trajectories",
+      "vehicle_tracking",
+      "speed_estimation",
+      "acceleration",
+      "lane_analysis"
+    ],
+    "source_url": "https://zenodo.org/records/17924857",
+    "metadata": {
+      "data_type": "georeferenced_vehicle_trajectories",
+      "trajectory_count_approx": 700000,
+      "sampling_hz": 29.97,
+      "commercial_use": "permitted_with_attribution",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Trajectory/metadata validation only unless separate raw video rights are obtained.",
+      "notes": "Trajectory CSVs and georeferenced traffic metadata are the core record; the companion Hugging Face release lists sample videos and orthophotos. Verify the exact video-file inventory in the chosen release before treating it as a complete raw-video training set.",
+      "download_size_gb_estimate": 41.0,
+      "download_provider": "Zenodo REST API",
+      "download_scope": "Trajectory ZIPs, segmentations, license and README only; no sample videos or orthophotos by default.",
+      "download_policy": "Full 41.0 GB record is manual-only; do not download all trajectory archives automatically."
+    }
+  },
+  {
+    "dataset_id": "uavid_ncsa4",
+    "name": "UAVid — Urban UAV Semantic Segmentation",
+    "version": "2020",
+    "license": "CC BY-NC-SA 4.0",
+    "status": "catalogued_research_only",
+    "purpose": [
+      "aerial_semantic_segmentation",
+      "road_scene",
+      "building",
+      "car",
+      "vegetation"
+    ],
+    "source_url": "https://research.utwente.nl/en/datasets/uavid-dataset/",
+    "metadata": {
+      "data_type": "uav_video_sequences_and_pixel_masks",
+      "sequence_count": 42,
+      "commercial_use": "not_permitted",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Research-only sandbox; do not merge into commercial production model.",
+      "notes": "42 urban UAV sequences; annotated frames/masks are public, while original video files are provided upon request. Research-only due to NC-SA 4.0."
+    }
+  },
+  {
+    "dataset_id": "midair_ncsa4",
+    "name": "Mid-Air — Multi-modal Low-Altitude Drone Flight Dataset",
+    "version": "2019",
+    "license": "CC BY-NC-SA 4.0",
+    "status": "catalogued_research_only",
+    "purpose": [
+      "camera_motion",
+      "visual_inertial",
+      "depth",
+      "semantic_segmentation",
+      "weather_robustness"
+    ],
+    "source_url": "https://midair.ulg.ac.be/",
+    "metadata": {
+      "data_type": "synthetic_drone_flight_rgb_depth_imu_gnss",
+      "frames_over": 420000,
+      "commercial_use": "not_permitted",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Research-only; synthetic domain, keep separate from real traffic footage.",
+      "notes": "Strong source for camera motion/IMU and weather robustness, not real road-traffic appearance."
+    }
+  },
+  {
+    "dataset_id": "webuav3m_ncsa4",
+    "name": "WebUAV-3M — Large-Scale UAV Multi-Object Tracking",
+    "version": "2023",
+    "license": "CC BY-NC-SA 4.0",
+    "status": "catalogued_research_only",
+    "purpose": [
+      "aerial_multi_object_tracking",
+      "vehicle_tracking",
+      "night_tracking",
+      "motion_attributes"
+    ],
+    "source_url": "https://github.com/983632847/WebUAV-3M",
+    "metadata": {
+      "data_type": "large_scale_uav_tracking_video_and_annotations",
+      "frames_over": 3000000,
+      "commercial_use": "not_permitted",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Research-only; preserve the non-commercial share-alike license and official split.",
+      "notes": "Good for tracking diversity and motion attributes, but not cleared for commercial production training."
+    }
+  },
+  {
+    "dataset_id": "okutama_action_nc",
+    "name": "Okutama-Action — Aerial View Action Video Dataset",
+    "version": "2017",
+    "license": "CC BY-NC-SA 3.0",
+    "status": "catalogued_research_only",
+    "purpose": [
+      "aerial_action_recognition",
+      "camera_motion",
+      "temporal_context",
+      "pedestrian"
+    ],
+    "source_url": "https://okutama-action.org/",
+    "metadata": {
+      "data_type": "annotated_aerial_video_sequences",
+      "sequence_count": 43,
+      "average_sequence_minutes": 1,
+      "commercial_use": "not_permitted",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Research-only; do not include in commercial model training without separate permission.",
+      "notes": "Includes abrupt camera movement and 4K footage; useful to evaluate temporal robustness."
+    }
+  },
+  {
+    "dataset_id": "visdrone_release_rights_pending",
+    "name": "VisDrone Benchmark — Aerial Detection/Tracking",
+    "version": "2019-2021",
+    "license": "Release-specific terms; commercial rights not established",
+    "status": "manual_rights_review_required",
+    "purpose": [
+      "aerial_vehicle_detection",
+      "pedestrian_detection",
+      "single_object_tracking",
+      "multi_object_tracking",
+      "crowd_counting"
+    ],
+    "source_url": "https://aiskyeye.com/",
+    "metadata": {
+      "data_type": "aerial_images_and_video_sequences",
+      "video_clips": 288,
+      "commercial_use": "unverified_or_academic_only",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Do not import into production training until the exact release's copyright/license is confirmed with the authors.",
+      "notes": "Widely used benchmark; free download is not equivalent to commercial reuse permission.",
+      "download_size_gb_estimate": 1.79,
+      "download_provider": "Official VisDrone repository Google Drive links",
+      "download_scope": "DET trainset, valset, test-dev only",
+      "download_policy": "Research staging only; exact release license remains unconfirmed and production training stays blocked."
+    }
+  },
+  {
+    "dataset_id": "uavdt_rights_pending",
+    "name": "UAVDT — UAV Benchmark for Vehicle Detection and Tracking",
+    "version": "2018",
+    "license": "CC BY 4.0 (Zenodo record 14575517)",
+    "status": "manual_rights_review_required",
+    "purpose": [
+      "aerial_vehicle_detection",
+      "vehicle_tracking",
+      "weather_variation",
+      "altitude_variation"
+    ],
+    "source_url": "https://zenodo.org/records/14575517",
+    "metadata": {
+      "data_type": "uav_video_and_annotated_frames",
+      "video_hours_approx": 10,
+      "annotated_frames_approx": 80000,
+      "commercial_use": "CC BY 4.0 with attribution; operator review required",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Manual rights review required before training any production model.",
+      "notes": "Useful benchmark but do not classify as 100% commercially free without written license confirmation.",
+      "zenodo_record": "14575517",
+      "zenodo_record_license": "CC BY 4.0",
+      "download_size_gb": 4.0,
+      "download_provider": "Zenodo REST API",
+      "download_policy": "Downloads the 4.0 GB UAVDT.zip from the public Zenodo record; license and upstream provenance must be reviewed before training.",
+      "download_size_gb_estimate": 4.0
+    }
+  },
+  {
+    "dataset_id": "uav123_rights_pending",
+    "name": "UAV123 — UAV Single-Object Tracking Benchmark",
+    "version": "2016",
+    "license": "License terms not clearly stated on public benchmark page",
+    "status": "manual_rights_review_required",
+    "purpose": [
+      "uav_single_object_tracking",
+      "camera_motion",
+      "scale_change"
+    ],
+    "source_url": "https://www.robots.ox.ac.uk/~joao/cir/",
+    "metadata": {
+      "data_type": "uav_video_sequences",
+      "sequence_count": 123,
+      "commercial_use": "unverified",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Manual rights review required before training any production model.",
+      "notes": "Useful tracking benchmark; not a clearly licensed commercial dataset."
+    }
+  },
+  {
+    "dataset_id": "dronecrowd_research",
+    "name": "DroneCrowd — ECCV2020 UAV Crowd Counting Challenge",
+    "version": "eccv2020-challenge",
+    "license": "Benchmark/research terms; confirm exact rights before production use",
+    "status": "manual_rights_review_required",
+    "purpose": [
+      "aerial_crowd_counting",
+      "pedestrian_detection",
+      "multi_object_tracking"
+    ],
+    "source_url": "https://github.com/VisDrone/VisDrone-Dataset",
+    "metadata": {
+      "data_type": "drone_video_frames_and_head_annotations",
+      "video_clips": 112,
+      "frames": 33600,
+      "trajectories": 20800,
+      "download_size_gb": 1.03,
+      "commercial_use": "unverified",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Challenge subset download is available from the official VisDrone repository; exact data license must be confirmed before training.",
+      "download_size_gb_estimate": 1.03
+    }
+  },
+  {
+    "dataset_id": "dewil_rights_pending",
+    "name": "DEWIL — Stabilized Drone Video Dataset",
+    "version": "2024-v1",
+    "license": "CC BY 4.0 (Zenodo record 15736122)",
+    "status": "catalogued_open",
+    "purpose": [
+      "camera_motion",
+      "video_stabilization",
+      "temporal_consistency"
+    ],
+    "source_url": "https://zenodo.org/records/15736122",
+    "metadata": {
+      "data_type": "stabilized_drone_video",
+      "video_count": 14,
+      "download_size_gb": 0.483,
+      "commercial_use": "CC BY 4.0 with attribution; operator review required",
+      "automatic_download": true,
+      "production_eligible": false,
+      "ingestion_policy": "Public Zenodo archive; retain rights as permission_required until record license is reviewed.",
+      "download_size_gb_estimate": 0.483
+    }
+  },
+  {
+    "dataset_id": "dut_vtuav_rights_pending",
+    "name": "DUT-VTUAV — Visible-Thermal UAV Tracking",
+    "version": "2022",
+    "license": "License requires author/source confirmation",
+    "status": "manual_rights_review_required",
+    "purpose": [
+      "visible_thermal_tracking",
+      "multi_object_tracking",
+      "rgb_thermal_fusion"
+    ],
+    "source_url": "https://zhang-pengyu.github.io/DUT-VTUAV/",
+    "metadata": {
+      "data_type": "paired_rgb_thermal_video_sequences",
+      "sequence_count": 500,
+      "rgb_thermal_pairs_approx": 1700000,
+      "commercial_use": "unverified",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "Large multi-file Google Drive release; manual selection and rights confirmation required."
+    }
+  },
+  {
+    "dataset_id": "mini_drone_epfl_research",
+    "name": "EPFL Mini-drone Video Dataset",
+    "version": "2015",
+    "license": "EPFL research-purpose only; no commercial distribution",
+    "status": "catalogued_research_only",
+    "purpose": [
+      "parking_behavior",
+      "aerial_surveillance",
+      "privacy_roi",
+      "vehicle_activity"
+    ],
+    "source_url": "https://www.epfl.ch/labs/mmspg/downloads/mini-drone/",
+    "metadata": {
+      "data_type": "full_hd_video_and_xml_roi_annotations",
+      "video_count": 38,
+      "commercial_use": "not_permitted",
+      "automatic_download": false,
+      "production_eligible": false,
+      "ingestion_policy": "FTP access documented by EPFL; use dedicated FTP client and preserve privacy-sensitive ROI metadata."
+    }
+  },
+  {
+    "dataset_id": "songdo_traffic_sample_ccby4",
+    "name": "Songdo Traffic — one-day sample (2022-10-04)",
+    "version": "2025-v2-day-2022-10-04",
+    "license": "CC BY 4.0",
+    "status": "catalogued_open",
+    "purpose": [
+      "vehicle_trajectory",
+      "speed_acceleration_analysis",
+      "lane_mapping",
+      "traffic_flow"
+    ],
+    "source_url": "https://zenodo.org/records/17924857",
+    "metadata": {
+      "data_type": "georeferenced_vehicle_trajectories_and_orthophoto_metadata",
+      "trajectory_archive_count": 20,
+      "scope": "One day (2022-10-04), not the complete 4-day record",
+      "download_size_gb_estimate": 4.7,
+      "automatic_download": true,
+      "download_provider": "Zenodo REST API",
+      "download_policy": "One-day 20-intersection subset plus orthophotos, master frames, segmentations and license/README; exact aggregate size checked before download; maximum 10 GB."
+    }
+  }
+]

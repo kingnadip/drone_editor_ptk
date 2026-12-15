@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>DroneVision Premiere Bridge</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">DRONE VIDEO PLATFORM</div>
+      <h1>Premiere Bridge</h1>
+      <p>Antrean lokal dari Python ke Adobe Premiere Pro.</p>
+    </header>
+    <section class="status-card">
+      <div class="status-row"><span>Status panel</span><strong id="panelState">Berhenti</strong></div>
+      <div class="status-row"><span>Job aktif</span><strong id="jobState">Tidak ada</strong></div>
+      <div class="status-row"><span>Backend</span><strong id="backendState">Belum diperiksa</strong></div>
+    </section>
+    <div class="buttons">
+      <button id="startButton">Mulai otomatis</button>
+      <button id="stopButton" class="secondary">Hentikan</button>
+      <button id="testButton" class="secondary">Tes koneksi</button>
+    </div>
+    <section class="log-card">
+      <h2>Log aktivitas</h2>
+      <pre id="logBox">Panel siap. Pastikan Python backend aktif.</pre>
+    </section>
+    <footer>Panel harus tetap terbuka selama antrean Premiere diproses.</footer>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>

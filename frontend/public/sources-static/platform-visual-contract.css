@@ -1,0 +1,428 @@
+/* Drone Video Platform — Rev45 shared visual contract.
+   One typography, sizing and responsive-layout contract for every module.
+   Browser zoom is intentionally left to the browser/user; no CSS zoom or scale is applied. */
+:root {
+  --dvp-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dvp-font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  /* Resolve legacy module variables through the shared font contract. */
+  --font: var(--dvp-font-sans) !important;
+  --mono: var(--dvp-font-mono) !important;
+  --dvp-type-2xs: 11px;
+  --dvp-type-xs: 12px;
+  --dvp-type-sm: 13px;
+  --dvp-type-base: 14px;
+  --dvp-type-lead: 15px;
+  --dvp-type-h3: 16px;
+  --dvp-type-h2: 18px;
+  --dvp-type-h1: 22px;
+  --dvp-type-display: 28px;
+  --dvp-line-body: 1.5;
+  --dvp-content-width: 1600px;
+  --dvp-page-gutter: clamp(16px, 2.1vw, 32px);
+  --dvp-page-top: 26px;
+  --dvp-page-bottom: 42px;
+  --dvp-control-height: 38px;
+  --dvp-control-radius: 10px;
+  --dvp-card-radius: 16px;
+  --dvp-accent: #168c9b;
+  --dvp-accent-strong: #126f7a;
+  --dvp-accent-soft: color-mix(in srgb, var(--dvp-accent) 10%, transparent);
+  --dvp-surface: #ffffff;
+  --dvp-surface-muted: #f5f8fa;
+  --dvp-border: #e2e8ee;
+  --dvp-text: #23313d;
+  --dvp-text-muted: #71808c;
+  --dvp-motion-fast: 140ms;
+  --dvp-motion-normal: 220ms;
+  --dvp-focus-ring: 0 0 0 3px color-mix(in srgb, var(--dvp-accent, #147d83) 18%, transparent);
+}
+
+html {
+  /* Explicit 16px rem base prevents modules inheriting different browser defaults.
+     Browser zoom still scales the complete page normally. */
+  font-size: 16px !important;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+html, body {
+  min-width: 320px;
+  font-family: var(--dvp-font-sans) !important;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body { margin: 0; font-size: var(--dvp-type-base) !important; line-height: var(--dvp-line-body) !important; letter-spacing: 0 !important; }
+#root, #source-app { min-width: 0; min-height: 100dvh; }
+
+/* One baseline also covers standalone Sources and Dashboard shells. */
+:where(#root, #source-app, .app-frame, .src-app-shell, .dvp-platform-shell) {
+  font-family: var(--dvp-font-sans) !important; font-size: var(--dvp-type-base) !important;
+  line-height: var(--dvp-line-body) !important; font-synthesis: none; letter-spacing: 0 !important;
+}
+:where(.app-frame, .src-app-shell) :where(button, input, select, textarea) {
+  font-family: var(--dvp-font-sans) !important; font-size: var(--dvp-type-sm); line-height: 1.4;
+}
+:where(.app-frame, .src-app-shell) :where(h1, .page-title, .module-page-title) {
+  font-size: var(--dvp-type-h1); line-height: 1.25; font-weight: 700; letter-spacing: -.025em;
+}
+:where(.app-frame, .src-app-shell) :where(h2, .section-title) {
+  font-size: var(--dvp-type-h2); line-height: 1.35; font-weight: 650; letter-spacing: -.018em;
+}
+
+.dvp-platform-shell {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  font-family: var(--dvp-font-sans) !important;
+  font-size: var(--dvp-type-base) !important;
+  line-height: var(--dvp-line-body) !important;
+  letter-spacing: 0 !important;
+  font-synthesis: none;
+}
+.dvp-platform-shell *,
+.dvp-platform-shell *::before,
+.dvp-platform-shell *::after {
+  box-sizing: border-box;
+  font-family: var(--dvp-font-sans) !important;
+  font-synthesis: none;
+}
+.dvp-platform-shell :is(code, kbd, pre, .mono, .result-box) {
+  font-family: var(--dvp-font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+.dvp-platform-main, .dvp-platform-content { min-width: 0; }
+.dvp-platform-content { width: 100%; overflow-x: clip; }
+.dvp-platform-content.is-full { min-width: 0; }
+
+/* Semantic text scale: titles and section headings match between modules. */
+.dvp-platform-content :is(h1, .page-title, .module-page-title) {
+  font-size: var(--dvp-type-h1) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+.dvp-platform-content :is(h2, .section-title, .card-title > h2, .src-section-head h2, .card-title h2) {
+  font-size: var(--dvp-type-h2) !important;
+  line-height: 1.35 !important;
+  font-weight: 650 !important;
+  letter-spacing: -.018em !important;
+}
+/* Analysis uses an h2 for its page-level title; keep it equal to module h1 titles. */
+.dvp-platform-content .analysis-intro h2 {
+  font-size: var(--dvp-type-h1) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+.dvp-platform-content :is(h3, .panel-title, .analysis-panel > header h3) {
+  font-size: var(--dvp-type-h3) !important;
+  line-height: 1.4 !important;
+  font-weight: 650 !important;
+  letter-spacing: -.01em !important;
+}
+.dvp-platform-content h4 {
+  font-size: var(--dvp-type-base) !important;
+  line-height: 1.4 !important;
+  font-weight: 650 !important;
+}
+.dvp-platform-content :is(p, li, dd, dt) { line-height: var(--dvp-line-body); }
+.dvp-platform-content :is(small, .small, .xs, .hint, .subhint, .field-hint, .muted-cell, .caption, .empty-state) {
+  font-size: var(--dvp-type-xs);
+  line-height: 1.45;
+}
+.dvp-platform-content :is(.text-xs) { font-size: var(--dvp-type-xs) !important; line-height: 1.45 !important; }
+.dvp-platform-content :is(.text-sm) { font-size: var(--dvp-type-sm) !important; line-height: 1.45 !important; }
+.dvp-platform-content :is(.text-base) { font-size: var(--dvp-type-base) !important; line-height: var(--dvp-line-body) !important; }
+.dvp-platform-content :is(.text-lg) { font-size: var(--dvp-type-h3) !important; line-height: 1.4 !important; }
+.dvp-platform-content :is(.text-xl) { font-size: var(--dvp-type-h2) !important; line-height: 1.35 !important; }
+.dvp-platform-content :is(.text-2xl) { font-size: var(--dvp-type-h1) !important; line-height: 1.25 !important; }
+
+/* Native controls inherit the same text scale without affecting icons/range inputs. */
+.dvp-platform-shell .dvp-platform-main .dvp-platform-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.dvp-platform-shell .dvp-platform-main .dvp-platform-content select,
+.dvp-platform-shell .dvp-platform-main .dvp-platform-content textarea {
+  font: 14px/1.4 var(--dvp-font-sans) !important;
+}
+.dvp-platform-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
+  min-height: var(--dvp-control-height);
+  border-radius: var(--dvp-control-radius);
+}
+.dvp-platform-content textarea { border-radius: var(--dvp-control-radius); }
+.dvp-platform-content :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dvp-accent, #147d83) 78%, transparent);
+  outline-offset: 2px;
+}
+
+/* All standard pages use the same maximum width and side gutters. */
+.dvp-platform-content > .analysis-page,
+.dvp-platform-content > .src-shell,
+.dvp-platform-content .trimmer-workspace-content > .page,
+.dvp-platform-content > .page {
+  width: 100%;
+  max-width: var(--dvp-content-width) !important;
+  margin-inline: auto;
+  padding: var(--dvp-page-top) var(--dvp-page-gutter) var(--dvp-page-bottom) !important;
+}
+.dvp-platform-content > .src-shell { box-sizing: border-box; }
+.dvp-platform-content .trimmer-workspace-content { width: 100%; min-width: 0; }
+.dvp-platform-content .trimmer-workspace-content > .page { box-sizing: border-box; }
+.dvp-platform-content > .min-h-full { width: 100%; min-width: 0; }
+.dvp-platform-content > .min-h-full > main.mx-auto.max-w-7xl,
+.dvp-platform-content > .min-h-full > main[class*="max-w-"] {
+  width: 100%;
+  max-width: var(--dvp-content-width) !important;
+  margin-inline: auto;
+  padding: var(--dvp-page-top) var(--dvp-page-gutter) var(--dvp-page-bottom) !important;
+  box-sizing: border-box;
+}
+.dvp-platform-content > .home {
+  width: 100%;
+  max-width: var(--dvp-content-width) !important;
+  margin-inline: auto;
+  padding: var(--dvp-page-top) var(--dvp-page-gutter) var(--dvp-page-bottom) !important;
+  box-sizing: border-box;
+}
+
+/* Static home dashboard uses the content element itself as its page container. */
+.dvp-platform-content.page-content {
+  width: 100%;
+  max-width: var(--dvp-content-width) !important;
+  margin-inline: auto;
+  padding: var(--dvp-page-top) var(--dvp-page-gutter) var(--dvp-page-bottom) !important;
+  box-sizing: border-box;
+}
+
+/* Shared surfaces: consistent radius, border and depth; module semantics remain intact. */
+.dvp-platform-content :is(.src-card, .analysis-panel, .analysis-stat, .analysis-config-note, .home-new, .home-list, .pcard) {
+  border-radius: var(--dvp-card-radius) !important;
+}
+.dvp-platform-content :is(.src-card, .analysis-panel, .analysis-stat, .home-new, .home-list, .pcard) {
+  border-color: var(--dvp-border, #e2e8f0);
+}
+
+/* Tables and dense monitoring data remain compact but readable. */
+.dvp-platform-content :is(table, .table) { font-variant-numeric: tabular-nums; }
+.dvp-platform-content :is(th, .table th) { line-height: 1.4; }
+.dvp-platform-content :is(.analysis-stat small, .analysis-result-kpis small, .analysis-panel > header p) {
+  font-size: var(--dvp-type-xs) !important;
+}
+
+@media (max-width: 1100px) {
+  :root { --dvp-page-top: 22px; --dvp-page-bottom: 34px; }
+  .dvp-platform-content .analysis-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  :root { --dvp-page-gutter: 14px; --dvp-page-top: 17px; --dvp-page-bottom: 28px; }
+  .dvp-platform-content :is(h1, .page-title, .module-page-title) { font-size: 20px !important; }
+  .dvp-platform-content :is(h2, .section-title, .card-title > h2, .src-section-head h2, .card-title h2) { font-size: 17px !important; }
+  .dvp-platform-content .analysis-intro h2 { font-size: 20px !important; }
+  .dvp-platform-content .analysis-intro { flex-direction: column; align-items: stretch; }
+  .dvp-platform-content .analysis-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dvp-platform-content .analysis-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .dvp-platform-content .src-grid.two,
+  .dvp-platform-content .src-grid.three { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 480px) {
+  .dvp-platform-content .analysis-stats { grid-template-columns: minmax(0, 1fr); }
+  .dvp-platform-content .analysis-stat { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvp-platform-shell *, .dvp-platform-shell *::before, .dvp-platform-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Shared interaction sizing: icons stay crisp and controls do not jump between modules. */
+.dvp-platform-shell :where(svg.lucide, .admin-nav-icon svg, .brand-logo svg) { flex: 0 0 auto; vector-effect: non-scaling-stroke; }
+.dvp-platform-shell :where(button, .btn, .button, .dvp-module-header-action) { font-family: var(--dvp-font-sans) !important; line-height: 1.25; }
+.dvp-platform-shell :where(table th, table td) { vertical-align: middle; }
+.dvp-platform-shell :where(input, select, textarea) { max-width: 100%; }
+.dvp-platform-shell :where(.page, .page-content, .analysis-page, .src-shell) { min-width: 0; }
+.dvp-platform-shell :where(.admin-nav-icon svg, .src-admin-link svg, .nav-icon svg) {
+  width: 18px; height: 18px; stroke-width: 1.8;
+}
+.dvp-platform-shell :where(.brand-logo, .brand-logo svg) { width: 38px; height: 38px; }
+
+/* Shared brand, icon, control and motion language across Dashboard, Sources and React modules. */
+.brand-logo { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; overflow: hidden; border-radius: 10px; }
+.brand-logo img { display: block; width: 32px; height: 32px; object-fit: contain; }
+:where(.app-frame, .src-app-shell, .dvp-platform-shell) :where(.admin-nav-icon, .nav-icon, .module-symbol, .stat-icon) { flex: 0 0 auto; }
+:where(.admin-nav-item, .nav-item, .dvp-platform-icon-button, .analysis-quiet-button, .src-shell button, .src-app-shell button) { transition: background-color var(--dvp-motion-fast) ease, border-color var(--dvp-motion-fast) ease, color var(--dvp-motion-fast) ease, box-shadow var(--dvp-motion-fast) ease, transform var(--dvp-motion-fast) ease; }
+:where(.admin-nav-item, .nav-item):focus-visible { outline: 2px solid var(--dvp-accent); outline-offset: 2px; }
+:where(.admin-nav-icon, .nav-icon) svg { width: 18px; height: 18px; stroke-width: 1.8; }
+:where(.dvp-platform-icon-button, .analysis-quiet-button):focus-visible { box-shadow: var(--dvp-focus-ring); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+:where(.stat-icon, .module-symbol) svg { display: block; width: 18px; height: 18px; stroke-width: 1.8; }
+:where(.stat-icon, .module-symbol) { display: inline-grid; place-items: center; line-height: 1; }
+
+/* Rev72 — source inventory density and action-column alignment */
+.src-panel .table-scroll{border:1px solid var(--admin-border);border-radius:11px;background:var(--admin-panel);}
+.src-panel table{table-layout:fixed;min-width:1080px;}
+.src-panel th:nth-child(1){width:25%;}
+.src-panel th:nth-child(2){width:12%;}
+.src-panel th:nth-child(3){width:11%;}
+.src-panel th:nth-child(4){width:22%;}
+.src-panel th:nth-child(5){width:15%;}
+.src-panel th:nth-child(6){width:15%;}
+.src-panel td:first-child{overflow-wrap:anywhere;}
+.src-panel td:last-child{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-width:0;}
+.src-panel td:last-child .mini{white-space:normal;line-height:1.25;padding:7px 9px;max-width:100%;}
+.src-panel .src-card{padding:18px 20px;}
+.src-panel .src-section-head{gap:12px;}
+.src-panel .src-section-head h2{font-size:18px;letter-spacing:-.02em;}
+.src-panel .muted-cell{max-width:none;line-height:1.45;}
+.src-panel .src-alert-list{min-width:0;}
+@media(max-width:760px){
+  .src-panel .src-card{padding:15px;}
+  .src-panel .table-scroll{border-radius:9px;}
+  .src-panel table{min-width:980px;}
+}
+
+
+/* Rev90: identical active, selected, hover and pressed interaction states across modules. */
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(
+  .admin-nav-item.active, .admin-nav-item[aria-current="page"],
+  .nav-item.active, .nav-item[aria-current="page"],
+  [role="tab"][aria-selected="true"], .tab.active, .module-tab.active
+) {
+  color: var(--dvp-accent-strong, #126f7a) !important;
+  background: var(--dvp-accent-soft, rgba(22,140,155,.10)) !important;
+  border-color: color-mix(in srgb, var(--dvp-accent, #168c9b) 30%, transparent) !important;
+  font-weight: 650 !important;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(
+  button, .btn, .src-btn, .admin-nav-item, .nav-item, [role="tab"], .dvp-clickable
+):not(:disabled):not([aria-disabled="true"]) {
+  transition: background-color var(--dvp-motion-fast, 140ms) ease,
+              color var(--dvp-motion-fast, 140ms) ease,
+              border-color var(--dvp-motion-fast, 140ms) ease,
+              box-shadow var(--dvp-motion-fast, 140ms) ease,
+              transform var(--dvp-motion-fast, 140ms) ease;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(
+  button, .btn, .src-btn, .admin-nav-item, .nav-item, [role="tab"], .dvp-clickable
+):not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1px) scale(.985);
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(
+  button, .btn, .src-btn, .admin-nav-item, .nav-item, [role="tab"], .dvp-clickable
+):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  outline: 2px solid var(--dvp-accent, #168c9b);
+  outline-offset: 2px;
+  box-shadow: var(--dvp-focus-ring);
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.admin-nav-icon, .nav-icon, .module-symbol) {
+  transition: color var(--dvp-motion-fast, 140ms) ease, transform var(--dvp-motion-fast, 140ms) ease;
+}
+.brand-logo img { transition: transform 220ms ease, filter 220ms ease; }
+.brand-logo:hover img { transform: rotate(-4deg) scale(1.045); }
+.analysis-page-jump { display:inline-flex; align-items:center; gap:6px; color:var(--dvp-text-muted); font-size:var(--dvp-type-xs); }
+.analysis-page-jump input { width:64px; min-height:30px; padding:3px 7px; border:1px solid var(--dvp-border); border-radius:8px; background:var(--dvp-surface); color:var(--dvp-text); font:inherit; font-variant-numeric:tabular-nums; }
+
+/* Rev95: exact typography/control parity with the Trimmer workspace. */
+:root {
+  --dvp-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dvp-font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --font: var(--dvp-font-sans) !important;
+  --mono: var(--dvp-font-mono) !important;
+}
+html, body, #source-app, .src-app-shell, .src-app-shell * {
+  font-family: var(--dvp-font-sans) !important;
+  font-synthesis: none !important;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.src-app-shell :is(code, pre, .mono, .src-mono) {
+  font-family: var(--dvp-font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+.src-app-shell :is(button, input, select, textarea) {
+  font-family: var(--dvp-font-sans) !important;
+  font-size: 13px;
+  font-synthesis: none;
+}
+.src-app-shell .admin-nav-icon svg,
+.src-app-shell .admin-collapse-toggle svg,
+.src-app-shell .dvp-platform-icon-button svg {
+  width: 18px; height: 18px; stroke-width: 1.8; flex: 0 0 auto;
+}
+.src-app-shell .brand-logo img { width: 32px; height: 32px; object-fit: contain; }
+
+/* Rev115: stable scrollbar, pagination and icon geometry across every module. */
+:where(html, body, .dvp-platform-shell, .src-app-shell) { scrollbar-gutter: stable; }
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) * {
+  scrollbar-width: thin;
+  scrollbar-color: #c7d1d9 transparent;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) *::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) *::-webkit-scrollbar-track { background: transparent; }
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) *::-webkit-scrollbar-thumb {
+  border: 2px solid transparent; border-radius: 999px; background: #c7d1d9; background-clip: content-box;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) *::-webkit-scrollbar-thumb:hover {
+  background: #9eacb7; background-clip: content-box;
+}
+html[data-theme="dark"] :where(.dvp-platform-shell, .src-app-shell, .app-frame) * { scrollbar-color: #4b5966 transparent; }
+html[data-theme="dark"] :where(.dvp-platform-shell, .src-app-shell, .app-frame) *::-webkit-scrollbar-thumb {
+  background: #4b5966; background-clip: content-box;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.analysis-queue-list, .table-scroll, .admin-sidebar-nav, .dvp-platform-content) {
+  overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.analysis-pagination, .yt-pagination) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-width: 0;
+  font-size: var(--dvp-type-xs); font-variant-numeric: tabular-nums;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.analysis-pagination, .yt-pagination) button {
+  min-height: 32px; padding: 6px 10px; border: 1px solid var(--dvp-border);
+  border-radius: 8px; background: var(--dvp-surface); color: var(--dvp-text);
+  font: inherit; font-weight: 600;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.analysis-pagination, .yt-pagination) button:disabled {
+  opacity: .42; cursor: not-allowed; transform: none;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.admin-nav-icon, .nav-icon, .module-symbol) svg {
+  stroke-width: 1.8 !important;
+}
+@media (max-width: 720px) {
+  :where(.dvp-platform-shell, .src-app-shell, .app-frame) :where(.analysis-pagination, .yt-pagination) {
+    align-items: flex-start; justify-content: flex-start;
+  }
+}
+
+/* Rev117: stable, low-profile scrollbars across modules without changing layout
+   metrics, icon glyphs, font loading, or native keyboard scrolling behavior. */
+:where(.dvp-platform-shell, .src-app-shell, .app-frame, .min-h-screen) * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--dvp-text-muted, #71808c) 34%, transparent) transparent;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame, .min-h-screen) *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame, .min-h-screen) *::-webkit-scrollbar-track {
+  background: transparent;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame, .min-h-screen) *::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dvp-text-muted, #71808c) 34%, transparent);
+  background-clip: padding-box;
+}
+:where(.dvp-platform-shell, .src-app-shell, .app-frame, .min-h-screen) *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--dvp-text-muted, #71808c) 55%, transparent);
+  background-clip: padding-box;
+}

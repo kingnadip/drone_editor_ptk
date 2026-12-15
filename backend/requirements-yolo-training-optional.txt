@@ -1,0 +1,6 @@
+# YOLOX-S fine-tuning is installed on demand into an isolated venv by:
+# training/yolox/train_local.py
+# Upstream code + weights are public and require no login/API key.
+# PyTorch 2.5.1 + CUDA 11.8 and YOLOX dependencies are installed only in that venv.
+# Requires NVIDIA CUDA-capable GPU, supported driver, and Python 3.11 or 3.12.
+# The main Drone Video Platform environment is not modified.

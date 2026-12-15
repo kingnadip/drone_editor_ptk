@@ -1,0 +1,39 @@
+{
+  "release": "Rev135.28",
+  "application_version": "2.91.9",
+  "base_release": "Rev135.27",
+  "summary": "Direct Trimmer export independent of AI Editorial, editorial handoff reconciliation, durable export queue retry, and hierarchical Trimmer result folders.",
+  "preservation_policy": {
+    "existing_features_removed": 0,
+    "existing_source_files_deleted": 0,
+    "existing_operational_data_moved_or_deleted": false
+  },
+  "validation": {
+    "backend_focused_tests": "28 passed",
+    "python_compileall": "PASS",
+    "frontend_rev13528_contract": "PASS",
+    "frontend_rev13527_contract": "PASS",
+    "frontend_rev13526_version_contract": "PASS",
+    "frontend_inherited_build_contract": "PASS",
+    "application_import": "PASS",
+    "registered_routes": 430,
+    "full_vite_build": "NOT_RUN_NODE_MODULES_ABSENT",
+    "windows_e2e": "NOT_RUN"
+  },
+  "changed_file_sha256": {
+    "backend/app/services/trimmer_export.py": "86b84524006c938e4dd1fe86a14af69a99a054c28324c596ccf3b7f9bdb74760",
+    "backend/app/services/editorial_pipeline.py": "5b4815c30470aff2738b02b2a8a97575338d55f3f9d92668b9db38b098200785",
+    "backend/app/services/export_service.py": "368e747867ccf676a82bce7d61e6a6436c91df75e2bc91e722d561922919e5b1",
+    "backend/app/api/routes_editorial.py": "c8d47611971b9dd57f26d9b7a8d6a50af0d97791d08a8f100c4c32dba09c2d32",
+    "backend/app/main.py": "d5c2fb593765a19b736bce2eeeb78e5101df07c4ed3a2f6670f2fe99fbf3f7d7",
+    "backend/app/core/config.py": "cd60c60355d64fe8f66aa7d51b76e0cd95a8d738ba2a6354336d90e1a3365ee5",
+    "frontend/src/trimmer/pages/Review.jsx": "03251dfff33d9088b6bec03befd01badad408168628227fb9d3421ea89da35b3",
+    "frontend/scripts_test_rev13528_trimmer_export.mjs": "1c388602aa9b2bc56b9528d7e6c31c526392b9c1e01ea8df2a11e53325353bc3",
+    "frontend/scripts_build_frontend.mjs": "daed79d241892325500758e548010aa3d6e3336d454dd1f82bd196fec05713e4",
+    "frontend/scripts_write_build_manifest.mjs": "534fc88fc405a79dc658b7c05464e89fda4fb38595978155dd4b5f139fc6a2ec",
+    "backend/tests/test_rev13528_trimmer_export.py": "f1edce45cbf1bd4d80ac24a1a6560f3fff4153965ece12a071b782000edbb159",
+    "docs/releases/rev13528/IMPLEMENTATION.md": "686a18b122311098ced1c49ad95678f25de62c8fe0e15fbe45d4c635a417365b",
+    "docs/releases/rev13528/TEST_REPORT.md": "78a9dcdb02118918c10840c7db4b1b0b0fe10b4f88a47c0a05aaa26ccca46be7",
+    "docs/releases/rev13528/MIGRATION.md": "94fe4de37908dd280a366d368bb406aa6d3d8a8af922ffe17abacaa374e81aad"
+  }
+}

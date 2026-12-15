@@ -1,0 +1,30 @@
+{
+  "revision": "135.21",
+  "name": "DroneVideoPlatform Rev135.21 — Compiler Workflow & Template Usability",
+  "base": "Rev135.20",
+  "implementation": [
+    "full_composition_template_export_import",
+    "split_quad_pip_highlights_briefing_auto_open_editor",
+    "persisted_render_admission_wait_reason",
+    "production_studio_accessible_contrast",
+    "proportional_compiler_editor_geometry"
+  ],
+  "storage": {
+    "local_operational_database": "SQLite",
+    "compiler_render_queue": "SQLite",
+    "multipc_job_registry": "SQLite",
+    "external_strategy_connector": "Optional read-only PostgreSQL source"
+  },
+  "validation": {
+    "template_roundtrip": "pass",
+    "rev13521_editor_contract": "pass",
+    "rev13515_layout_contract": "12/12 pass",
+    "rev13518_adaptive_concurrency_contract": "pass",
+    "contrast_contract": "pass",
+    "python_render_compile": "pass",
+    "full_vite_build": "blocked_missing_typescript_dependency",
+    "windows_e2e": "not_run",
+    "live_multipc_failover": "not_run",
+    "real_footage_model_accuracy": "not_run"
+  }
+}

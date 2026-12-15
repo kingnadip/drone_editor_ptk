@@ -1,0 +1,3 @@
+# Optional NVIDIA CUDA provider. This replaces the CPU package; do not install both.
+# Use SETUP_AI_STACK.bat and select the accelerator/runtime profile; CPU fallback remains managed centrally.
+onnxruntime-gpu>=1.20,<2

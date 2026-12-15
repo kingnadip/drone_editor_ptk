@@ -1,0 +1,7 @@
+........................................................................ [ 73%]
+..........................                                               [100%]
+98 passed in 4.53s
+
+Python compileall: passed
+AutoGIS JSX syntax: passed
+Scope: Linux targeted regressions and synthetic fixtures; no Windows, full frontend build, live PBF or drone benchmark.

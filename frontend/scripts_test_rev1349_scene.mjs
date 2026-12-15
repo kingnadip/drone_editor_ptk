@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {valueAt,setKey,evaluatedClip,animated} from './src/compiler/lib/sceneGraph.js';
+import {splitClip} from './src/compiler/lib/model.js';
+const c={id:'a',start:0,duration:2,opacity:1};
+c.keyframes=setKey(c,'opacity',0,0);
+c.keyframes=setKey(c,'opacity',1,1,'smooth');
+assert.equal(valueAt(c.keyframes.opacity,-1,1),0);
+assert.equal(valueAt(c.keyframes.opacity,.25,1),.15625);
+assert.equal(evaluatedClip(c,.5).opacity,.5);
+assert.equal(evaluatedClip(c,2).opacity,1);
+assert.equal(c.opacity,1);
+assert.ok(animated(c));assert.equal(splitClip(c,.5),null);
+assert.throws(()=>setKey(c,'opacity',1,1.1));
+assert.equal(valueAt([{time:0,value:.1},{time:1,value:1,ease:'hold'}],.75,0),.1);
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+for(const [p,needle] of [['./src/shared/DailyMonitoring.jsx','/monitoring/daily/compiler-project'],['./src/compiler/components/Preview.jsx','evaluatedClip(original, local)'],['./src/compiler/components/Inspector.jsx','<KeyframePanel'],['./src/compiler/components/ExportDialog.jsx','c.text || c.shape'],['./src/compiler/App.jsx','captureLayout(sceneName'],['./src/compiler/components/Timeline.jsx','scene-key-marker']])assert.ok(read(p).includes(needle),p);
+console.log('PASS scene graph interpolation, endpoints, key limits, split protection, UI integration contracts');

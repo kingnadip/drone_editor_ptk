@@ -1,0 +1,45 @@
+REV133.3 ACTUAL VALIDATION — focused suites, Linux only
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+backend/app/api/routes_training.py:1281
+  /mnt/data/rev1333_work/DroneVideoPlatform_Rev133.2_UAIP/backend/app/api/routes_training.py:1281: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @router.on_event("startup")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+147 passed, 1 warning in 5.18s
+
+PASS actual FastAPI/Uvicorn run 1: /api/health 200, /api/live 200, / 200; 1.50s to health + probes (isolated test data, provisioning and legacy workers disabled).
+PASS actual FastAPI/Uvicorn run 2: /api/health 200, /api/live 200, / 200; 1.44s to health + probes (isolated test data, provisioning and legacy workers disabled).
+PASS persistent SQLite database reopened after process restart; source and user files untouched.
+PASS run 1: actual HTTP health -> STOP marker -> cooperative exit in 1.42s
+PASS run 2: actual HTTP health -> STOP marker -> cooperative exit in 1.37s
+PASS same SQLite data root opened after cooperative STOP; no user data involved.
+
+Baseline exact ZIP: three historical static assertion failures reproduced before updating assertions.
+    </html>
+FAILED backend/tests/test_rev62_startup_recovery.py::test_startup_opens_backend_before_frontend_repair_and_ai_installs - assert 'perbaikan otomatis terintegrasi' in '"""Reliable Windows launcher for Drone Video Platform.\n\nThe launcher repairs partial Python/npm installations, pres...__main__":\n    try:\n        raise SystemExit(main())\n    except KeyboardInterrupt:\n        raise SystemExit(130)\n'
+FAILED backend/tests/test_rev62_startup_recovery.py::test_no_separate_frontend_repair_batch_files_exist - assert 'DVP_FRONTEND_REPAIR_ATTEMPTS=1' in '@echo off\nsetlocal EnableExtensions DisableDelayedExpansion\ncd /d "%~dp0"\ntitle Drone Video Platform - Autonomous ...: "%BOOTLOG%"\nrem ping works even when Task Scheduler has no console stdin.\nping -n 61 127.0.0.1 >nul\ngoto :retry\n'
+3 failed, 23 deselected, 1 warning in 0.88s
+
+Build command with available global TypeScript/PostCSS: all preflight passed; Vite unavailable.
+  PASS Every authored and static CSS file parses without a syntax error
+  PASS Rev131 palette is exactly white/mint/deep teal with gold and sage accents
+  PASS Rev131 layout contract removes nested module page gutters and keeps editor surface special
+  PASS Rev132 restores local Inter typography and content scale without shrinking major panels
+  PASS Dashboard light palette assigns dark readable text to every major content family
+  PASS WhatsApp parser layout uses a full-width input workspace and right settings rail
+[UAIP-REV133] PASS — frontend route/API contracts and rare non-road transport preservation.
+[ASSET-AUDIT] Mode: source tree; version 2.91.0
+[ASSET-AUDIT] HTML=11 CSS=30 JS/TS=82 resource references=73; shared component/entry checks=20
+[ASSET-AUDIT] PASS — checked local resource resolution, one visual framework, shared static Sources mirror and all rendered module component families.
+[BUILD] All frontend preflight audits passed. Starting Vite production compilation.
+[BUILD] Vite tidak ditemukan. Jalankan npm ci terlebih dahulu.
+
+DNS npm registry: curl could not resolve host registry.npmjs.org. Full build and Windows runtime not tested.

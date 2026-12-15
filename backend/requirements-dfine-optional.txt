@@ -1,0 +1,4 @@
+# Optional D-FINE-S COCO-only primary detector. PyTorch is installed by the
+# existing visual suite bootstrap; do not pull a second independent torch stack.
+transformers>=4.52,<5
+safetensors>=0.4.3

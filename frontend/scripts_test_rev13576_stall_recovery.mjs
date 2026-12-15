@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
+const packageJson = JSON.parse(read("package.json"));
+const version = read("../VERSION.txt");
+const ai = read("../backend/app/services/ai_service.py");
+const video = read("../backend/app/services/video_service.py");
+const worker = read("../backend/app/workers/batch_worker.py");
+const queue = read("../backend/app/services/trimmer_operations.py");
+const main = read("../backend/app/main.py");
+const health = read("../backend/app/api/routes_system.py");
+const batches = read("src/trimmer/pages/Batches.jsx");
+const operations = read("src/trimmer/pages/Operations.jsx");
+
+assert.equal(packageJson.version, "2.93.38");
+assert.match(version, /Release: Rev135\.76\.8 Patch49 HF29/);
+assert.match(ai, /rescan_cap = open_capture\(inp\.path\)/);
+assert.match(ai, /DVP_OPENCV|decoder_timeout_policy|capture_timeout_policy/);
+assert.doesNotMatch(ai, /cv2\.VideoCapture\(/);
+assert.match(video, /CAP_PROP_OPEN_TIMEOUT_MSEC/);
+assert.match(video, /CAP_PROP_READ_TIMEOUT_MSEC/);
+assert.match(video, /def _iter_ffmpeg_pipe_frames/);
+assert.match(video, /timeout_seconds=read_timeout/);
+assert.match(worker, /DVP_TRIMMER_STALL_TIMEOUT_SECONDS/);
+assert.match(worker, /WORKER_PROGRESS_STALLED/);
+assert.match(worker, /reservasi tetap dipegang/);
+assert.match(worker, /def _watchdog_loop/);
+assert.match(queue, /_QUEUE_STATUS_REFRESH_TIMEOUT_SECONDS = 120\.0/);
+assert.match(queue, /_QUEUE_STATUS_MAX_REFRESH_THREADS = 2/);
+assert.match(queue, /_QUEUE_STATUS_REFRESH_GENERATION/);
+assert.match(queue, /def start_queue_status_refresher/);
+assert.match(main, /start_queue_status_refresher\(interval_seconds=30\)/);
+assert.match(health, /worker_activity/);
+assert.match(health, /stall_watchdog/);
+assert.match(batches, /usePolling\(queue\.reload, 60000\)/);
+assert.match(batches, /live\?\.worker_activity/);
+assert.match(batches, /watchdog meminta berhenti aman/);
+assert.match(operations, /Trimmer watchdog/);
+
+console.log("HF17 decoder/watchdog plus HF18 snapshot hard-recovery contract: PASS");

@@ -1,0 +1,167 @@
+.dvp-platform-shell { display:flex; min-height:100dvh; width:100%; background:#f4f6f8; color:#17212b; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.dvp-platform-shell .sidebar.admin-sidebar { position:sticky; top:0; z-index:30; display:flex; flex:0 0 264px; flex-direction:column; width:264px; height:100dvh; min-height:100dvh; margin:0; padding:0 0 10px; overflow:hidden; border:0; border-right:1px solid #e3e8ed; border-radius:0; background:#fff; box-shadow:none; transition:width .25s ease,flex-basis .25s ease; }
+.dvp-platform-shell .admin-brand { display:flex; align-items:center; gap:11px; min-height:76px; padding:16px 15px 13px; border-bottom:1px solid #eef1f4; }
+.dvp-platform-shell .admin-brand .brand-logo { display:grid; flex:0 0 38px; width:38px; height:38px; place-items:center; border-radius:11px; box-shadow:0 5px 13px rgba(15,118,130,.14); }
+.dvp-platform-shell .admin-brand .brand-copy { display:block; min-width:0; flex:1; }
+.dvp-platform-shell .admin-brand .brand-name { overflow:hidden; color:#17212b; font-size:13px; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+.dvp-platform-shell .admin-brand .brand-sub { color:#7b8794; font-size:10.5px; }
+.dvp-platform-shell .admin-collapse-toggle { display:grid; flex:0 0 29px; width:29px; height:29px; place-items:center; border:1px solid #e2e8ee; border-radius:8px; background:#f8fafb; color:#63717e; cursor:pointer; }
+.dvp-platform-shell .admin-collapse-toggle:hover { background:#eef5f5; color:#147d83; }
+.dvp-platform-shell .admin-sidebar-nav { display:flex; flex:1; flex-direction:column; gap:7px; min-height:0; padding:13px 11px 16px !important; overflow:auto; scrollbar-color:#d4dde3 transparent; scrollbar-width:thin; }
+.dvp-platform-shell .admin-nav-cluster { display:flex; flex-direction:column; gap:3px; }
+.dvp-platform-shell .admin-nav-caption,.dvp-platform-shell .admin-nav-group-label { color:#96a1aa; font-size:9.5px; font-weight:800; letter-spacing:.105em; text-transform:uppercase; }
+.dvp-platform-shell .admin-nav-caption { padding:3px 11px 5px; }
+.dvp-platform-shell .admin-nav-divider { height:1px; margin:5px 6px; background:#edf1f3; }
+.dvp-platform-shell .admin-nav-item { position:relative; display:flex; min-height:42px; align-items:center; gap:11px; padding:9px 11px !important; border:1px solid transparent; border-radius:9px; color:#465360; font-size:12.5px; font-weight:580; text-decoration:none; transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease; }
+.dvp-platform-shell .admin-nav-item:hover { transform:translateX(2px); border-color:#e8eff1; background:#f4f8f8 !important; text-decoration:none; }
+.dvp-platform-shell .admin-nav-item:focus-visible,.dvp-platform-shell .admin-nav-group-toggle:focus-visible,.dvp-platform-shell .admin-collapse-toggle:focus-visible { outline:3px solid rgba(20,125,131,.24); outline-offset:2px; }
+.dvp-platform-shell .admin-nav-item.active { border-color:#d9ebea; background:linear-gradient(100deg,#e6f3f2 0%,#f3f8f8 100%) !important; color:#116c72 !important; box-shadow:0 2px 7px rgba(15,90,95,.045),inset 3px 0 #147d83 !important; }
+.dvp-platform-shell .admin-nav-icon { display:grid; flex:0 0 22px; width:22px; place-items:center; color:#70808d; }
+.dvp-platform-shell .admin-nav-item.active .admin-nav-icon { color:#147d83; }
+.dvp-platform-shell .admin-nav-label { overflow:hidden; min-width:0; text-overflow:ellipsis; white-space:nowrap; }
+.dvp-platform-shell .admin-nav-active-dot { width:5px; height:5px; margin-left:auto; border-radius:50%; background:#147d83; }
+.dvp-platform-shell .admin-nav-group { min-width:0; }
+.dvp-platform-shell .admin-nav-group-toggle { display:flex; width:100%; min-height:28px; align-items:center; justify-content:space-between; gap:8px; padding:4px 11px; border:0; border-radius:7px; background:transparent; color:#929da6; text-align:left; cursor:pointer; }
+.dvp-platform-shell .admin-nav-group-toggle:hover { background:#f7f9fa; color:#61717b; }
+.dvp-platform-shell .admin-nav-group.has-active .admin-nav-group-label { color:#637e80; }
+.dvp-platform-shell .admin-group-chevron { transition:transform .2s ease; }
+.dvp-platform-shell .admin-nav-group.is-open .admin-group-chevron { transform:rotate(180deg); }
+.dvp-platform-shell .admin-nav-group-body { display:grid; grid-template-rows:0fr; transform:translateY(-4px); opacity:0; transition:grid-template-rows .24s ease,opacity .2s ease,transform .2s ease; }
+.dvp-platform-shell .admin-nav-group.is-open .admin-nav-group-body { grid-template-rows:1fr; transform:translateY(0); opacity:1; }
+.dvp-platform-shell .admin-nav-group-inner { display:flex; min-height:0; flex-direction:column; gap:3px; margin-left:5px; padding:0 0 3px 7px; overflow:hidden; border-left:1px solid #edf1f3; }
+.dvp-platform-shell .admin-nav-group-inner .admin-nav-item { min-height:39px; padding:8px 10px !important; }
+.dvp-platform-shell .admin-sidebar-foot { display:flex; min-height:68px; flex-direction:column; gap:7px; margin-top:auto; padding:12px 14px; border-top:1px solid #eef1f4; color:#6f7c88; }
+.dvp-platform-shell .admin-health-line { display:flex; align-items:center; gap:7px; font-size:11px; font-weight:650; }
+.dvp-platform-shell .admin-health-detail { display:flex; align-items:center; gap:6px; font-size:10px; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar { flex-basis:82px; width:82px; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-brand { justify-content:center; gap:0; padding:13px 9px 12px; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-brand .brand-copy { display:none; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-collapse-toggle { flex-basis:28px; width:34px; height:28px; margin-top:5px; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-sidebar-nav { padding:12px 9px !important; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-caption,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-group-label,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-group-chevron { display:none; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-group-toggle { min-height:8px; margin:0; padding:0; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-group-body,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-group.is-open .admin-nav-group-body { grid-template-rows:1fr; transform:none; opacity:1; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-group-inner { gap:3px; margin:0; padding:0; border:0; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-item { justify-content:center; padding:10px 4px !important; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-label,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-nav-active-dot,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-health-label,.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-health-detail { display:none !important; }
+.dvp-platform-shell .sidebar-collapsed.admin-sidebar .admin-sidebar-foot { align-items:center; padding:12px 7px; }
+.dvp-platform-shell .dvp-platform-main { display:flex; min-width:0; min-height:100dvh; flex:1; flex-direction:column; }
+.dvp-platform-shell .dvp-platform-topbar { position:sticky; top:0; z-index:25; display:flex; min-height:66px; align-items:center; justify-content:space-between; gap:16px; padding:10px 25px; border-bottom:1px solid #e5e9ed; background:rgba(255,255,255,.96); box-shadow:0 3px 12px rgba(20,35,50,.025); backdrop-filter:blur(12px); }
+.dvp-platform-heading { min-width:0; }
+.dvp-platform-eyebrow { margin-bottom:2px; color:#929da6; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.dvp-platform-heading h1 { margin:0; color:#17212b; font-size:17px; font-weight:750; letter-spacing:-.02em; }
+.dvp-platform-topbar-actions { display:flex; align-items:center; gap:9px; }
+.dvp-platform-status,.dvp-platform-runtime { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid #e8edf0; border-radius:8px; background:#f8fafb; color:#64717c; font-size:10.5px; font-weight:650; white-space:nowrap; }
+.dvp-platform-status.is-ok { color:#28734f; }
+.dvp-platform-status.is-error { border-color:#f0d9d8; background:#fff7f6; color:#b54a42; }
+.dvp-platform-icon-button { display:grid; width:32px; height:32px; place-items:center; border:1px solid #e4e9ed; border-radius:9px; background:#fff; color:#63717e; cursor:pointer; }
+.dvp-platform-icon-button:hover { border-color:#b8d6d4; background:#f2f8f7; color:#147d83; }
+.dvp-platform-content { min-width:0; min-height:calc(100dvh - 66px); flex:1; }
+/* Full-page modules own their scroll area. Locking this shell overflow hid
+   the lower half of long AI/Transport workspaces on desktop. */
+.dvp-platform-content.is-full { height:auto; min-height:calc(100dvh - 66px); overflow-x:clip; overflow-y:auto; scrollbar-gutter:stable; }
+.dvp-platform-content.is-full > .analysis-page { min-height:calc(100dvh - 66px); }
+.dvp-platform-content > .home { min-height:100%; }
+@media (max-width:1050px) { .dvp-platform-shell .sidebar.admin-sidebar { flex-basis:232px; width:232px; } .dvp-platform-shell .sidebar-collapsed.admin-sidebar { flex-basis:72px; width:72px; } .dvp-platform-runtime { display:none; } }
+@media (max-width:760px) {
+  .dvp-platform-shell { display:flex; flex-direction:column; }
+  .dvp-platform-shell .sidebar.admin-sidebar,.dvp-platform-shell .sidebar-collapsed.admin-sidebar { position:sticky; top:0; z-index:40; width:100%; height:auto; min-height:0; flex:0 0 auto; padding:0; border-right:0; border-bottom:1px solid #e3e8ed; }
+  .dvp-platform-shell .admin-brand { display:none; }
+  .dvp-platform-shell .admin-sidebar-nav { flex-direction:row; align-items:stretch; gap:8px !important; padding:7px 10px 9px !important; overflow-x:auto; overflow-y:hidden; white-space:nowrap; }
+  .dvp-platform-shell .admin-nav-cluster { flex-direction:row; align-items:center; gap:5px; }
+  .dvp-platform-shell .admin-nav-caption,.dvp-platform-shell .admin-nav-divider,.dvp-platform-shell .admin-nav-group-toggle,.dvp-platform-shell .admin-sidebar-foot { display:none; }
+  .dvp-platform-shell .admin-nav-group { display:flex; align-items:center; }
+  .dvp-platform-shell .admin-nav-group-body,.dvp-platform-shell .admin-nav-group.is-open .admin-nav-group-body { display:block; transform:none; opacity:1; }
+  .dvp-platform-shell .admin-nav-group-inner { flex-direction:row; align-items:center; gap:5px; margin:0; padding:0; overflow:visible; border:0; }
+  .dvp-platform-shell .admin-nav-item,.dvp-platform-shell .admin-nav-group-inner .admin-nav-item { min-height:37px; flex:0 0 auto; padding:7px 10px !important; }
+  .dvp-platform-shell .admin-nav-label { display:inline !important; }
+  .dvp-platform-shell .dvp-platform-topbar { min-height:60px; padding:9px 13px; }
+  .dvp-platform-heading h1 { font-size:15px; }
+  .dvp-platform-eyebrow { display:none; }
+  .dvp-platform-status { font-size:9.5px; }
+  .dvp-platform-content.is-full { height:auto; min-height:calc(100dvh - 130px); overflow:auto; }
+}
+
+.dvp-module-header-action { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:6px 10px; border:1px solid #dfe6ea; border-radius:9px; background:#fff; color:#52616d; font-size:11px; font-weight:650; cursor:pointer; }
+.dvp-module-header-action:hover { border-color:#b8d6d4; background:#f2f8f7; color:#147d83; }
+
+
+html[data-theme="dark"] .dvp-platform-shell { background:#11161c; color:#e8edf2; }
+html[data-theme="dark"] .dvp-platform-shell .sidebar.admin-sidebar { background:#171d25; border-right-color:#2b3440; }
+html[data-theme="dark"] .dvp-platform-shell .admin-brand { border-bottom-color:#2b3440; }
+html[data-theme="dark"] .dvp-platform-shell .admin-brand .brand-name { color:#edf2f7; }
+html[data-theme="dark"] .dvp-platform-shell .admin-brand .brand-sub,
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-caption,
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-group-label { color:#8c9aaa; }
+html[data-theme="dark"] .dvp-platform-shell .admin-collapse-toggle,
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-icon-button { background:#222b36; border-color:#354150; color:#d4dde6; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-divider,
+html[data-theme="dark"] .dvp-platform-shell .admin-sidebar-foot { border-color:#2b3440; background:transparent; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item { color:#c1cbd6; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item:hover { border-color:#354451; background:#202a34 !important; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item.active { border-color:#285354; background:linear-gradient(100deg,#1b393c 0%,#202f38 100%) !important; color:#8de1db !important; box-shadow:inset 3px 0 #58bcb5 !important; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-item.active .admin-nav-icon { color:#8de1db; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-group-toggle { color:#96a5b4; }
+html[data-theme="dark"] .dvp-platform-shell .admin-nav-group-inner { border-left-color:#2d3945; }
+html[data-theme="dark"] .dvp-platform-shell .admin-health-line { color:#d1d9e2; }
+html[data-theme="dark"] .dvp-platform-shell .admin-health-detail { color:#9caab8; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-topbar { background:rgba(23,29,37,.96); border-bottom-color:#2b3440; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-heading h1 { color:#edf2f7; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-eyebrow { color:#9aa8b6; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-status,
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-runtime { background:#202a34; border-color:#34404d; color:#bec8d3; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-platform-status.is-error { background:#3a2427; border-color:#614044; color:#ff9d97; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-module-header-action { background:#202a34; border-color:#34404d; color:#d5dce4; }
+html[data-theme="dark"] .dvp-platform-shell .dvp-module-header-action:hover { background:#25383a; color:#8de1db; }
+
+/* Trimmer content is hosted by the same platform shell as every other module. */
+.dvp-platform-shell .trimmer-workspace-content { min-width:0; min-height:100%; flex:1; }
+.dvp-platform-shell .trimmer-workspace-content > .page { max-width:1500px; }
+.dvp-platform-shell .trimmer-workspace-content > .page.page-wide { max-width:none; }
+
+
+/* Rev. 41 — one typography contract across every platform entry point.
+   The Trimmer stylesheet is the reference; module styles may still control
+   semantic sizing, but cannot replace the font family or control typography. */
+:root { --font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+html, body, #root { font-family: var(--font) !important; }
+body { font-size: 14px !important; line-height: 1.45 !important; }
+.dvp-platform-shell, .dvp-platform-shell *, .dvp-platform-shell *::before, .dvp-platform-shell *::after {
+  font-family: var(--font) !important;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.dvp-platform-shell button, .dvp-platform-shell input, .dvp-platform-shell select,
+.dvp-platform-shell textarea, .dvp-platform-shell option { font: inherit !important; }
+.dvp-platform-shell .admin-nav-item, .dvp-platform-shell .admin-nav-group-toggle,
+.dvp-platform-shell .admin-health-line, .dvp-platform-shell .admin-health-detail,
+.dvp-platform-shell .dvp-platform-status, .dvp-platform-shell .dvp-platform-runtime {
+  font-family: var(--font) !important;
+}
+.dvp-platform-shell h1 { font-size:22px !important; line-height:1.25 !important; font-weight:700 !important; letter-spacing:normal !important; }
+.dvp-platform-shell .mono, .dvp-platform-shell .result-box, .dvp-platform-shell code, .dvp-platform-shell kbd { font-family:var(--mono,ui-monospace,Consolas,monospace) !important; }
+
+/* Shared source-page geometry: keep standalone Sources identical to React modules. */
+.dvp-platform-shell .dvp-platform-content { min-width:0; flex:1 1 auto; }
+.dvp-platform-shell .src-shell { width:100%; max-width:1600px; margin:0 auto; padding:26px clamp(16px, 2.1vw, 32px) 42px; box-sizing:border-box; }
+.dvp-platform-shell .src-shell > * { min-width:0; }
+@media (max-width:760px) { .dvp-platform-shell .src-shell { padding:17px 14px 28px; } }
+
+/* Rev74: standalone Sources uses the same shared shell geometry as React modules. */
+.src-app-shell { display:flex !important; grid-template-columns:none !important; }
+@media (max-width:900px) { .src-app-shell { display:flex !important; flex-direction:column !important; } .src-app-shell .sidebar.admin-sidebar { position:sticky !important; top:0 !important; left:auto !important; width:100% !important; height:auto !important; min-height:0 !important; flex:0 0 auto !important; transform:none !important; box-shadow:none !important; } }
+
+/* Rev93 typography/icon parity with the active Trimmer module. */
+.dvp-platform-shell, .dvp-platform-shell :is(button,input,select,textarea) { font-family: var(--font) !important; }
+.dvp-platform-shell svg.lucide, .dvp-platform-shell .admin-nav-icon svg { stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+.dvp-platform-shell .admin-nav-item.active { font-weight:650; }
+
+
+/* Keep runtime telemetry from colliding with navigation/actions on narrow windows. */
+.dvp-platform-topbar { flex-wrap: wrap; }
+.dvp-platform-topbar-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+.dvp-platform-auto-refresh { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) {
+  .dvp-platform-auto-refresh { display: none; }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+    <link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts/local-fonts.css" /><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kebijakan Data — Drone Video Platform</title>
+<style>body{font:16px/1.65 "Inter",system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#172033}h1,h2{line-height:1.2}code{background:#eef2f7;padding:2px 5px;border-radius:4px}a{color:#075db8}</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+<h1>Kebijakan Data — Manajemen Sumber Video</h1>
+<p>Drone Video Platform berjalan lokal pada komputer operator. Discovery sumber YouTube publik dilakukan menggunakan <code>yt-dlp</code>; aplikasi tidak menggunakan YouTube Data API, Google Cloud project, API key, OAuth, atau cookies akun.</p>
+<h2>Data publik yang diakses</h2>
+<ul>
+<li>URL/handle channel, URL playlist, URL Streams, atau URL video yang dimasukkan operator.</li>
+<li>Metadata publik yang tersedia dari yt-dlp, seperti ID video, judul, nama/uploader channel, tanggal publikasi, durasi, URL tontonan, status live, dan thumbnail.</li>
+<li>Informasi API instansi terpisah sesuai endpoint, host allowlist, dan pemetaan yang dikonfigurasi operator.</li>
+</ul>
+<h2>Batas data dan ketersediaan</h2>
+<p>Discovery yt-dlp merupakan ekstraksi metadata dari antarmuka publik YouTube, bukan API resmi atau jaminan arsip lengkap. Perubahan teknis YouTube, pembatasan akses, permintaan verifikasi, jaringan, atau rate limit dapat menyebabkan sebagian sumber tidak tersedia. Pencarian nama channel menghasilkan kandidat uploader dari hasil pencarian video publik, bukan direktori channel yang otoritatif; operator harus memverifikasi kandidat.</p>
+<h2>Media dan hak penggunaan</h2>
+<p>Metadata atau URL publik tidak memberikan hak untuk mengunduh, menyalin, mengedit, atau menggunakan ulang video. Unduhan otomatis yt-dlp hanya boleh diaktifkan untuk konten milik operator atau yang telah memperoleh izin/hak yang diperlukan. Aplikasi tidak menggunakan cookies akun, tidak mengakses konten privat/member-only, dan tidak melewati login, DRM, paywall, atau pembatasan akses. Ketersediaan akses publik tidak membuktikan izin penggunaan ulang.</p>
+<h2>Penyimpanan dan penghapusan</h2>
+<p>Konfigurasi sumber, metadata hasil discovery, arsip ID unduhan, antrean, serta berkas yang diunduh disimpan lokal pada folder <code>data/source_manager</code> dan folder data aplikasi terkait. Operator bertanggung jawab mengelola retensi, ruang penyimpanan, backup, dan penghapusan media lokal.</p>
+<h2>Ketentuan pihak ketiga</h2>
+<p>Penggunaan YouTube tunduk pada <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> dan <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Aplikasi ini bukan produk resmi YouTube atau Google.</p>
+<p>Operator bertanggung jawab memastikan hak akses dan izin penggunaan media sebelum memasukkan file ke proses produksi.</p>
+<p><a href="/sources/">Kembali ke Manajemen Sumber Video</a></p>
+</body>
+</html>
